@@ -1,0 +1,36 @@
+Parallel3/PetrowWeylPointwise.lean:27:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Parallel3/PetrowWeylPointwise.lean:27:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Parallel3/PetrowWeylPointwise.lean:42:15: warning: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_sub, Complex.div_ofNat_re,
+    Complex.one_re, Complex.ofReal_im, sub_zero, add_zero, neg_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Parallel3/PetrowWeylPointwise.lean:44:26: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_sub,
+    Complex.div_ofNat_re, Complex.one_re, Complex.ofReal_im, sub_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Parallel3/PetrowWeylPointwise.lean:121:55: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, zsmul_eq_mul, norm_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Parallel3/PetrowWeylPointwise.lean:123:27: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, zsmul_eq_mul, norm_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

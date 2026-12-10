@@ -1,0 +1,17 @@
+# Solving the Lean 4 Proof for `∀ n : ℕ, n ≤ n + 1`
+
+To prove that `∀ n : ℕ, n ≤ n + 1` in Lean 4, we need to show that for any natural number `n`, `n` is less than or equal to `n + 1`. This is a fundamental property of natural numbers.
+
+First, let's think about how to approach this. In Lean, natural numbers are represented using the `ℕ` type, and the `≤` operator is the standard less than or equal to relation.
+
+We can use the `intro` tactic to introduce the universally quantified variable `n`. Then, we need to prove that `n ≤ n + 1` for the specific `n` introduced.
+
+In Lean, proving `n ≤ n + 1` is straightforward because `n + 1` is definitionally equal to `n + 1`. The `Nat.le_refl` lemma states that `n ≤ n`, but we need to show `n ≤ n + 1`. 
+
+Wait, actually, `n ≤ n + 1` is true because `n + 1` is greater than or equal to `n`. In Lean, we can use the `omega` tactic, which is powerful for solving linear arithmetic goals involving natural numbers. Alternatively, we can use the `Nat.le_add_right` lemma, which states that `a ≤ b + c` if `a ≤ b`. 
+
+Wait, let's think more carefully. We need to show `n ≤ n + 1`. This is true because `n + 1` is greater than or equal to `n`. In Lean, we can use the `omega` tactic, which is designed for solving goals involving linear arithmetic over natural numbers and integers. 
+
+Alternatively, we can use the `Nat.le_add_right` lemma, which states that `a ≤ b + c` if `a ≤ b`. But we need to show `n ≤ n + 1`. If we apply `Nat.le_add_right` with `b = n` and `c = 1`, we need to show `n ≤ n`. But `n ≤ n` is true by `Nat.le_refl n`. So `n ≤ n + 1` can be derived from `n ≤ n` using `Nat.le_add_right`. 
+
+Wait, let's think again. `Nat.le_add_right` states that `a ≤ b + c` if `

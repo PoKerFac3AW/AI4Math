@@ -1,0 +1,2 @@
+<user-home>/AppData/Local/Temp/AI4MathP188Checkpoint24.lean:301:8: warning: declaration uses `sorry`
+'PM188.hitLatticeWithOneOutlier' depends on axioms: [propext, Classical.choice, Quot.sound]

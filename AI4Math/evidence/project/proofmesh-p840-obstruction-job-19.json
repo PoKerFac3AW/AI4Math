@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "job_id": "vj_aeae38bae39a4eb1a5294991f9f581ae",
+      "status": "DONE",
+      "pending": false,
+      "operation": "verify_draft",
+      "node_id": "p840_quasi_sidon_linear_loss_core",
+      "node_version": 1,
+      "submission_id": "codex-p840-translate-obstruction-draft-19-20261210",
+      "result": {
+        "ok": true,
+        "guard_ok": true,
+        "errors": [],
+        "lean_error_digest": "",
+        "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+        "duration_ms": 3063,
+        "compiler_checked": true,
+        "diagnostic": "",
+        "retryable": false,
+        "submission_id": "codex-p840-translate-obstruction-draft-19-20261210"
+      }
+    }
+  ]
+}

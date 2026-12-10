@@ -1,0 +1,2 @@
+'RoughFifthSwitch.shortPrimeWeight_nonneg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.shortPrimeWeight_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

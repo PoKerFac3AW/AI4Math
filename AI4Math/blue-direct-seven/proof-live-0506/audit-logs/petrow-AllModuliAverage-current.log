@@ -1,0 +1,16 @@
+PetrowYoungBlueAllModuliAverage.lean:9:38: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PetrowYoungBlueAllModuliAverage.lean:9:74: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PetrowYoungBlueAllModuliAverage.lean:64:126: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PetrowYoungAll.general_average' depends on axioms: [propext, Classical.choice, Quot.sound]

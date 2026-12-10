@@ -1,0 +1,29 @@
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:7:23: error(lean.invalidField): Invalid field `val`: The environment does not contain `Int.val`, so it is not possible to project the field `val` from an expression
+  f 0
+of type `ℤ`
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:25:16: error(lean.invalidField): Invalid field `val`: The environment does not contain `Int.val`, so it is not possible to project the field `val` from an expression
+  f 0
+of type `ℤ`
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:32:12: error: `ring_nf` made no progress on the goal
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:11:12: warning: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:31:30: warning: This simp argument is unused:
+  Fin.val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.val_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\kimina-local-test\pythagoras_erdos195.lean:31:44: warning: This simp argument is unused:
+  Fin.val_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.val_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProofMesh.Node_micro_p195_4ap_forced.goal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

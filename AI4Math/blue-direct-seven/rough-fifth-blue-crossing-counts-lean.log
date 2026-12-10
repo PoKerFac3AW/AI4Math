@@ -1,0 +1,8 @@
+'RoughFifthSwitch.crossing_weight_at_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.crossing_mass_by_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_counted_mass_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.rough_non_prime_power_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_counted_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_two_visible_residual_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_four_prime_offsets_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_four_prime_offsets_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

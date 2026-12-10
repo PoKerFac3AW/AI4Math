@@ -1,0 +1,4 @@
+'RoughFifthSwitch.longModulusMass_eq_primeCofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.longModulusMass_top_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.longModulusMass_even_upper_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_superHalf_factor_range' depends on axioms: [propext, Quot.sound]

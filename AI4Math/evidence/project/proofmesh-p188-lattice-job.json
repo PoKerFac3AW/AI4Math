@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "job_id": "vj_8ebd0daac18b4da495e3bb66b4b7902f",
+      "status": "DONE",
+      "pending": false,
+      "operation": "verify_draft",
+      "node_id": "p188_six_distinct_progression_core",
+      "node_version": 1,
+      "submission_id": "codex-p188-lattice-seed-draft-24-20261210",
+      "result": {
+        "ok": true,
+        "guard_ok": true,
+        "errors": [],
+        "lean_error_digest": "",
+        "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+        "duration_ms": 20808,
+        "compiler_checked": true,
+        "diagnostic": "",
+        "retryable": false,
+        "submission_id": "codex-p188-lattice-seed-draft-24-20261210"
+      }
+    }
+  ]
+}

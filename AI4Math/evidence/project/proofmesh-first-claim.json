@@ -1,0 +1,10 @@
+{
+  "node_id": "micro_p195_4ap_forced",
+  "statement": "∀ f : ℕ ≃ ℤ, ∃ idx : Fin 4 → ℕ, StrictMono idx ∧ ∃ a d : ℤ, d ≠ 0 ∧ ∀ i : Fin 4, f (idx i) = a + (i : ℤ) * d",
+  "imports": [
+    "Mathlib"
+  ],
+  "template": "import Mathlib\nsection\nnamespace ProofMesh.Node_micro_p195_4ap_forced\ntheorem goal : ∀ f : ℕ ≃ ℤ, ∃ idx : Fin 4 → ℕ, StrictMono idx ∧ ∃ a d : ℤ, d ≠ 0 ∧ ∀ i : Fin 4, f (idx i) = a + (i : ℤ) * d :=\n  by\n    sorry\nend ProofMesh.Node_micro_p195_4ap_forced\nend\n",
+  "signature": "theorem goal : ∀ f : ℕ ≃ ℤ, ∃ idx : Fin 4 → ℕ, StrictMono idx ∧ ∃ a d : ℤ, d ≠ 0 ∧ ∀ i : Fin 4, f (idx i) = a + (i : ℤ) * d",
+  "task_id": "L-erdos-p195"
+}

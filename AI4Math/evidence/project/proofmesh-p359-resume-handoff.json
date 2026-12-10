@@ -1,0 +1,7 @@
+{
+  "node_id": "p359_forbidden_mass_estimate",
+  "submission_id": "codex-p359-mesh-resume-222-20261210",
+  "note": "For sums up to X each start l admits at most X/a(l) lengths, also at most sqrt(2X) by strict growth. Greedy coverage represents all positives. Divide the count by X and split starts at M. The initial contribution vanishes for fixed M, so the reciprocal tail has mass at least one for every M. Hence the reciprocal series diverges and p-series comparison yields zero liminf for each superlinear power normalization. Both limits unresolved. Host draft e221-row-1 pending at last poll.",
+  "partial_code": "by sorry",
+  "helpers": "private theorem pm359_row_bound (a : ℕ → ℕ) (ha : Monotone a) (l X K : ℕ)\n    (hp : 0 < a l) :\n    ((Finset.range K).filter (fun n => (∑ t ∈ Finset.range (n+1), a (l+t)) ≤ X)).card ≤ X / a l := by\n  apply le_trans (Finset.card_le_card (s₂ := Finset.range (X / a l)) ?_) (by simp)\n  intro n hn\n  have hs := (Finset.mem_filter.mp hn).2\n  have h : (n+1) * a l ≤ ∑ t ∈ Finset.range (n+1), a (l+t) := by\n    calc\n      _ = ∑ _t ∈ Finset.range (n+1), a l := by simp\n      _ ≤ _ := Finset.sum_le_sum (fun t _ => ha (Nat.le_add_right l t))\n  exact Finset.mem_range.mpr (Nat.lt_of_succ_le ((Nat.le_div_iff_mul_le hp).mpr (h.trans hs)))"
+}

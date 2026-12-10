@@ -1,0 +1,2 @@
+'RoughFifthSwitch.central_prefix_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.sum_abs_weighted_prefix_errors' depends on axioms: [propext, Classical.choice, Quot.sound]

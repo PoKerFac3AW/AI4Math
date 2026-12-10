@@ -1,0 +1,11 @@
+PetrowYoungBlueOddPowerContent.lean:47:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+PetrowYoungBlueOddPowerContent.lean:40:24: warning: Unused tactic linter: `norm_num` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PetrowYoungCoalesced.odd_content' depends on axioms: [propext, Classical.choice, Quot.sound]

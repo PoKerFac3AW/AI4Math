@@ -1,0 +1,12 @@
+{
+  "job_id": "vj_9e76c3fa478047ea8ea0e98fb30107fb",
+  "status": "DONE",
+  "submission_id": "codex-p188-lattice-outlier-draft-24-20261210",
+  "result": {
+    "ok": true,
+    "guard_ok": true,
+    "compiler_checked": true,
+    "errors": [],
+    "verifiable_fact": "Lean elaborated a draft with placeholders permitted"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gap": "L-goldbach-alpoge-route-signed-parity-central-budget",
+  "kind": "prove",
+  "state": "accepted",
+  "verdict": "ACCEPTED",
+  "points": 8,
+  "submission_id": "260ae6b54856fb87c7c9fca34e4a7d7f2848de81",
+  "submitted_at": 1796824182,
+  "checking_at": 1796824183,
+  "diagnostic": "ACCEPTED: authoritative Leck/Lean verification succeeded (eligible for 1h shared reward pool if uploaded within window).",
+  "ci_stage": "superseded"
+}

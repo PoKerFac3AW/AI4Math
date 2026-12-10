@@ -1,0 +1,4 @@
+'RoughFifthSwitch.blue_adjusted_long_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_adjusted_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_adjusted_long_at_unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_uncovered_crossing_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

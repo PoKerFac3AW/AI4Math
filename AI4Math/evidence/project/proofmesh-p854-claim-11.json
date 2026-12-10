@@ -1,0 +1,10 @@
+{
+  "node_id": "p854_rational_gap_ratio",
+  "statement": "(\nletI := Classical.propDecidable;\nlet kthPrimorial (k : ℕ) : ℕ := ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i;\nlet coprimeList (n : ℕ) : List ℕ := ({a ∈ Finset.range n | n.Coprime a}).sort (· ≤ ·);\nlet gapSet (m : ℕ) : Finset ℕ :=\n  ((coprimeList m).zipWith (fun a b => b - a) (coprimeList m).tail).toFinset;\nlet maxGap (m : ℕ) : ℕ := (gapSet m).sup id;\n∃ r : ℚ, (0 : ℚ) < r ∧ ∀ᶠ k : ℕ in Filter.atTop,\n  (r : ℝ) * (maxGap (kthPrimorial k) : ℝ) ≤ ((gapSet (kthPrimorial k)).card : ℝ)\n)",
+  "imports": [
+    "Mathlib"
+  ],
+  "template": "import Mathlib\nsection\nnamespace ProofMesh.Node_p854_rational_gap_ratio\ntheorem goal : (\n  (\n  letI := Classical.propDecidable;\n  let kthPrimorial (k : ℕ) : ℕ := ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i;\n  let coprimeList (n : ℕ) : List ℕ := ({a ∈ Finset.range n | n.Coprime a}).sort (· ≤ ·);\n  let gapSet (m : ℕ) : Finset ℕ :=\n    ((coprimeList m).zipWith (fun a b => b - a) (coprimeList m).tail).toFinset;\n  let maxGap (m : ℕ) : ℕ := (gapSet m).sup id;\n  ∃ r : ℚ, (0 : ℚ) < r ∧ ∀ᶠ k : ℕ in Filter.atTop,\n    (r : ℝ) * (maxGap (kthPrimorial k) : ℝ) ≤ ((gapSet (kthPrimorial k)).card : ℝ)\n  )\n) :=\n  by\n    sorry\nend ProofMesh.Node_p854_rational_gap_ratio\nend\n",
+  "signature": "theorem goal : (\n  (\n  letI := Classical.propDecidable;\n  let kthPrimorial (k : ℕ) : ℕ := ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i;\n  let coprimeList (n : ℕ) : List ℕ := ({a ∈ Finset.range n | n.Coprime a}).sort (· ≤ ·);\n  let gapSet (m : ℕ) : Finset ℕ :=\n    ((coprimeList m).zipWith (fun a b => b - a) (coprimeList m).tail).toFinset;\n  let maxGap (m : ℕ) : ℕ := (gapSet m).sup id;\n  ∃ r : ℚ, (0 : ℚ) < r ∧ ∀ᶠ k : ℕ in Filter.atTop,\n    (r : ℝ) * (maxGap (kthPrimorial k) : ℝ) ≤ ((gapSet (kthPrimorial k)).card : ℝ)\n  )\n)",
+  "task_id": "L-erdos-p854"
+}

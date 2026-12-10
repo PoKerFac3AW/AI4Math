@@ -1,0 +1,39 @@
+RoughFifthSwitch.blue_frozen_iff_counted_balance :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop, Even N → countedBlueBalance N (afterProductEdges N) ≤ ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_two_visible_residual_four {N p q : ℕ} {t : Triple}
+  (ht : t ∈ afterProductEdges N \ matchedRows N (afterProductEdges N) (crossingRepresentations N (afterProductEdges N)))
+  (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p < q) (hqD : q ≤ reverseLevel N) (hcut : logSquareCut N < p)
+  (hc : reverseLevel N < p * q) (hrad : smallPrimeProduct (reflected N t) (reverseLevel N) = p * q)
+  (hpos : 0 < reverseTailRow (reflected N t) (reverseLevel N)) :
+  ∃ r s,
+    Nat.Prime r ∧
+      Nat.Prime s ∧
+        reverseLevel N < r ∧
+          r < s ∧
+            reflected N t = p * q * (r * s) ∧
+              reverseTailRow (reflected N t) (reverseLevel N) = Real.log ↑(r * s) / Real.log ↑(reflected N t)
+RoughFifthSwitch.blue_four_prime_offsets_log_bound :
+  ∀ᶠ (H : ℕ) in Filter.atTop,
+    ∀ {N p q k : ℕ} {t : Triple},
+      H ≤ N →
+        t ∈ switchBox N (blueCut N) →
+          Nat.Prime p →
+            Nat.Prime q →
+              p ≤ reverseLevel N →
+                q ≤ reverseLevel N →
+                  reflected N t = p * q * k →
+                    Even N →
+                      ∀ (s : ℕ),
+                        (∀ j ∈ Finset.Ico s (s + H), t.1 * t.2.1 * j ≤ k) →
+                          have a := t.1 * t.2.1;
+                          have b := p * q;
+                          ↑(fourPrimeOffsets a b t.2.2 k s H (reverseLevel N)).card * Real.log ↑H ^ 2 ≤
+                            4114 * ↑H * CentralSelberg.singular (a * b * N)
+'RoughFifthSwitch.blue_all_crossing_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_counted_mass_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_counted_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_two_visible_residual_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_four_prime_offsets_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

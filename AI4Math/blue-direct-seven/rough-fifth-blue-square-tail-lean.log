@@ -1,0 +1,12 @@
+'RoughFifthSwitch.largeSquareBox_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_square_abs_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_square_abs_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_official_upper_iff_without_large_squares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.blue_log_square_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_log_square_abs_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_official_upper_iff_without_log_squares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_without_log_squares' depends on axioms: [propext, Classical.choice, Quot.sound]

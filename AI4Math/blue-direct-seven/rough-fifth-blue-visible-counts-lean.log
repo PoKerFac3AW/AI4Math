@@ -1,0 +1,4 @@
+'RoughFifthSwitch.blue_two_visible_population_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.two_visible_mass_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_two_visible_count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_visible_count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

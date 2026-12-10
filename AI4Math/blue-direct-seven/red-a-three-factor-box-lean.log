@@ -1,0 +1,3 @@
+'RedAThreeFactorBox.image_tripleBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedAThreeFactorBox.sum_tripleBox_eq_multiplierBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedAThreeFactorBox.reflected_window' depends on axioms: [propext, Classical.choice, Quot.sound]

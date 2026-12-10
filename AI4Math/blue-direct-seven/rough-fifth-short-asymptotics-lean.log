@@ -1,0 +1,5 @@
+'RoughFifthSwitch.short_moments_uniform_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_short_moments_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.switchPairs_totient_reciprocal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_model_density_above_short_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_shortPrimeModel_density_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]

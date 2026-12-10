@@ -1,0 +1,5 @@
+'RoughFifthSwitch.singularFactor_div_mul_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.singularFactor_div_vs_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.short_divisor_coprime_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.shortPrimeModel_eq_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_short_model_range' depends on axioms: [propext, Classical.choice, Quot.sound]

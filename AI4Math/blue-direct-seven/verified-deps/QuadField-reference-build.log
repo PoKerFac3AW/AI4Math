@@ -1,0 +1,69 @@
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:73:38: warning: `X_pow_sub_C_irreducible_of_prime` has been deprecated: Use `irreducible_X_pow_sub_C_of_prime` instead
+
+Hint: Replace the deprecated name:
+  X̵_̵p̵o̵w̵_̵s̵u̵b̵_̵C̵_̵i̵r̵r̵e̵d̵u̵c̵i̵b̵l̵e̵_̵o̵f̵_̵p̵r̵i̵m̵e̵i̲r̲r̲e̲d̲u̲c̲i̲b̲l̲e̲_̲X̲_̲p̲o̲w̲_̲s̲u̲b̲_̲C̲_̲o̲f̲_̲p̲r̲i̲m̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:77:64: error: Type mismatch
+  natDegree_X_pow_sub_C
+has type
+  ∀ (a : ?m.30), (X ^ ?m.31 - C a).natDegree = ?m.31
+but is expected to have type
+  (X ^ 2 - C (-↑d)).natDegree = 2
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:106:2: error(lean.unknownIdentifier): Unknown identifier `map_star_complex`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:113:80: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Star (𝓞 ↥(QuadField d))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:113:90: error: unsolved goals
+d : ℕ
+h : Fact (d % 4 = 3)
+y : 𝓞 ↥(QuadField d)
+⊢ ↑|(Algebra.norm ℤ) y| =
+    ↑((algebraMap (𝓞 ↥(QuadField d)) ↥(QuadField d)) y) * ↑((algebraMap (𝓞 ↥(QuadField d)) ↥(QuadField d)) (sorry ()))
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:114:13: warning: This simp argument is unused:
+  ← coe_norm_int
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← abs_norm_eq_norm_sq, ← cast_abs, mul_conj']
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:114:29: warning: This simp argument is unused:
+  ← abs_norm_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← coe_norm_int, ← cast_abs, mul_conj']
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:114:52: warning: This simp argument is unused:
+  ← cast_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← coe_norm_int, ← abs_norm_eq_norm_sq, mul_conj']
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:114:64: warning: This simp argument is unused:
+  mul_conj'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← coe_norm_int, ← abs_norm_eq_norm_sq, ← cast_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:122:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Star (𝓞 ↥(QuadField d))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\ResearchSupport\GRHSource\Lib\General\NumberTheory\QuadField.lean:122:50: error: unsolved goals
+d : ℕ
+h : Fact (d % 4 = 3)
+⊢ ↑(sorry ()) = 1 / 2 + sqrtNegD d * (-1 / 2)

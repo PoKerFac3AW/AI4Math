@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "job_id": "vj_49ef7fa1e3a34d08ba7ea0466bc96893",
+      "status": "DONE",
+      "pending": false,
+      "operation": "verify_draft",
+      "node_id": "p831_rational_exponent_saving",
+      "node_version": 1,
+      "submission_id": "codex-p831-actual-geometry-v2-draft-8-20261210",
+      "result": {
+        "ok": true,
+        "guard_ok": true,
+        "errors": [],
+        "lean_error_digest": "",
+        "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+        "duration_ms": 16610,
+        "compiler_checked": true,
+        "diagnostic": "",
+        "retryable": false,
+        "submission_id": "codex-p831-actual-geometry-v2-draft-8-20261210"
+      }
+    }
+  ]
+}

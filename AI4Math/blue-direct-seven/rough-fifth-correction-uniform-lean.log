@@ -1,0 +1,32 @@
+RoughFifthCorrectionUniform.lean:141:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RoughFifthCorrectionUniform.lean:141:18: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RoughFifthCorrectionUniform.lean:141:22: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RoughFifthCorrectionUniform.lean:222:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RoughFifthCorrectionUniform.lean:222:43: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RoughFifthCorrectionUniform.lean:222:47: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RoughFifthSwitch.correction_norm_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.correction_norm_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.correction_sum_eq_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.truncatedMoebiusTotient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.truncatedMoebiusTotient_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.correction_weighted_prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.short_moments_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.mobiusMoment_one_eq_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.mobiusMoment_log_eq_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusMoment_one_le_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.harmonic_quotient_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusMoment_log_error_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusPrefix_le_of_davenport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebius_moments_log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

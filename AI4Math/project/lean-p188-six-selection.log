@@ -1,0 +1,17 @@
+'PM188.selectAfterTwoSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.noThreeUnitNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.noCrossUnitFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.hitSixAfterSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.twoUnitNeighborHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.hitCoveredProgressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.transverseBadSeeds_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.existsSeedsWhenTransverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.triangularColor_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+<user-home>/Documents/ChatGPT/AI4Math/work/ProofMeshP188SixSelection.lean:633:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>/Documents/ChatGPT/AI4Math/work/ProofMeshP188SixSelection.lean:633:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PM188.latticeProgression_avoidsSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM188.hitLatticeProgressionsAndSeed' depends on axioms: [propext, Classical.choice, Quot.sound]

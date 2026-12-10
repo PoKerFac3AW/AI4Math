@@ -1,0 +1,72 @@
+[
+  {
+    "commit": "0520bbff1a1c1b17fdb351826b2fa601b35273ed",
+    "subject": "Prove square-root weighted principal convolution error",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteRatiosSqrtPrincipalCumulative.lean"
+    ]
+  },
+  {
+    "commit": "34a28ae8c5de678227291957c0a3786ff37e87b4",
+    "subject": "Bound signed conductor parity correction in the central strip",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteSignedParityCentralBudget.lean"
+    ]
+  },
+  {
+    "commit": "8fbaabf235de330607444029b1aca15188b4711b",
+    "subject": "Use a clean LF proof bundle",
+    "files": [
+      "lean/Conjectures/TwinPrimes/LeeSingularSeriesDirichletExpansion.lean"
+    ]
+  },
+  {
+    "commit": "a089b5d11dbf45c273eecfa44463a67d8e073f42",
+    "subject": "Bound the normalized Dirichlet coefficient mass",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteParityDirichletNormalizedL1.lean"
+    ]
+  },
+  {
+    "commit": "b0d07305c733a1826b400ffee67364d7d4dbed0f",
+    "subject": "Prove signed conductor parity Euler product",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteSignedParityEulerProduct.lean"
+    ]
+  },
+  {
+    "commit": "c70cccbb464561521577353b643f73d2e8d76a76",
+    "subject": "Use explicit bound assembly for proof preflight",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteParityDirichletNormalizedL1.lean"
+    ]
+  },
+  {
+    "commit": "cabe678014f9b023a86f9b76210a5e03327bc8f5",
+    "subject": "Prove explicit Gaussian strip interpolation",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteRatiosExplicitStripInterpolation.lean"
+    ]
+  },
+  {
+    "commit": "d62aa20dc8ee2b5e6745155185a62fe7a7cc29b6",
+    "subject": "Bound the one-sided reciprocal divisor discrepancy",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteParityDivisorSumOneSided.lean"
+    ]
+  },
+  {
+    "commit": "e69a0e653e3f40f2e5272f55554ce30d5ca454ca",
+    "subject": "Reindex the weighted divisor sum over positive factor pairs",
+    "files": [
+      "lean/Conjectures/Goldbach/AlpogeRouteRatiosPrincipalWeightedDivisorReindex.lean"
+    ]
+  },
+  {
+    "commit": "f42bf37835b5edb9342f1c8fdbb36993bf57bfe2",
+    "subject": "Prove the Lee singular-series Dirichlet expansion",
+    "files": [
+      "lean/Conjectures/TwinPrimes/LeeSingularSeriesDirichletExpansion.lean"
+    ]
+  }
+]

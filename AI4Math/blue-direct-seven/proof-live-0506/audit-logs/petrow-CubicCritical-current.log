@@ -1,0 +1,2 @@
+'PetrowYoungHigh.cubic_outside_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.frozen_burgess_iff_cubic_critical' depends on axioms: [propext, Classical.choice, Quot.sound]

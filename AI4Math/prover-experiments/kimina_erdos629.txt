@@ -1,0 +1,21 @@
+# Solving the Lean 4 Theorem
+
+We need to prove the existence of real numbers δ and C such that for all natural numbers k, there exists a finite set of finite sets of size k, such that each set in the collection has cardinality k, and the collection satisfies the property that twice the cardinality of the set is less than or equal to C times k to the power of (2 - δ) times 2 to the power of k.
+
+Let's think about how to construct such δ and C. 
+
+First, we need to find δ and C such that the inequality holds. Let's try to find δ and C such that the inequality is satisfied for all k. 
+
+We need to show that 2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k.
+
+Let's try to find δ and C such that this inequality holds for all k. 
+
+We can try to make the right-hand side independent of k by choosing δ such that the exponent on k is 0. That is, we can choose δ such that 2 - δ = 0, which would mean δ = 2. But then the right-hand side would be C * (k : ℝ) ^ 0 * (2 : ℝ) ^ k = C * 1 * (2 : ℝ) ^ k = C * (2 : ℝ) ^ k. But we need the left side to be 2 * (H.card : ℝ). So we need 2 * (H.card : ℝ) ≤ C * (2 : ℝ) ^ k for all k. But this is not possible for large k unless C is 0. But if C is 0, then the inequality is 2 * (H.card : ℝ) ≤ 0, which is false since H.card is positive. 
+
+So we need a different approach. Let's think. 
+
+We need to show that 2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k for all k. 
+
+Let's try to make the right-hand side independent of k by choosing δ such that the exponent on k is 0. But as we saw, this leads to a problem. 
+
+Alternatively, we can choose δ such that the exponent on k is negative, making (k : ℝ) ^ (2 - δ) small. But we need to make

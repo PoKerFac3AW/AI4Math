@@ -1,0 +1,29 @@
+PetrowYoungBlueFiniteFieldPowers.lean:14:26: warning: This simp argument is unused:
+  coeff_C_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, Ne.symm hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueFiniteFieldPowers.lean:14:44: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_C_mul_X_pow, Ne.symm hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueFiniteFieldPowers.lean:17:10: warning: This simp argument is unused:
+  coeff_C_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne, Ne.symm ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueFiniteFieldPowers.lean:17:28: warning: This simp argument is unused:
+  ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_C_mul_X_pow, Ne.symm ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungField.quartic_euler' depends on axioms: [propext, Classical.choice, Quot.sound]

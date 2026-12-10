@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-alpoge-route-parity-divisor-sum-one-sided",
+    "module": "Conjectures.Goldbach.AlpogeRouteParityDivisorSumOneSided",
+    "file": "lean/Conjectures/Goldbach/AlpogeRouteParityDivisorSumOneSided.lean",
+    "statement": "∀ (W : ℝ → ℝ), AntitoneOn W (Set.Ici 0) →\n  (∀ y : ℝ, 0 ≤ y → 0 ≤ W y) → MeasureTheory.IntegrableOn W (Set.Ioi 0) →\n  ∀ (x : ℝ) (D : ℕ), 0 < x → 1 ≤ D →\n  let a : ℕ → ℝ := fun n => ∑ d ∈ n.divisors, (d : ℝ)⁻¹\n  let b : ℕ → ℝ := fun n => if n=0 then 0 else a n * W ((n : ℝ)/x)\n  let B : ℝ := ∫ y in Set.Ioi (0 : ℝ), W y\n  let M : ℝ := x * (∑' d : ℕ, if d=0 then 0 else ((d : ℝ)^2)⁻¹) * B\n  Summable b ∧ 0 ≤ M-(∑' n, b n) ∧\n    M-(∑' n, b n) ≤\n      W 0 * (∑ d ∈ Finset.Icc 1 D, (d : ℝ)⁻¹) + x/(D : ℝ)*B",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.AlpogeRouteParityDivisorSumOneSided : (∀ (W : ℝ → ℝ), AntitoneOn W (Set.Ici 0) →\n  (∀ y : ℝ, 0 ≤ y → 0 ≤ W y) → MeasureTheory.IntegrableOn W (Set.Ioi 0) →\n  ∀ (x : ℝ) (D : ℕ), 0 < x → 1 ≤ D →\n  let a : ℕ → ℝ := fun n => ∑ d ∈ n.divisors, (d : ℝ)⁻¹\n  let b : ℕ → ℝ := fun n => if n=0 then 0 else a n * W ((n : ℝ)/x)\n  let B : ℝ := ∫ y in Set.Ioi (0 : ℝ), W y\n  let M : ℝ := x * (∑' d : ℕ, if d=0 then 0 else ((d : ℝ)^2)⁻¹) * B\n  Summable b ∧ 0 ≤ M-(∑' n, b n) ∧\n    M-(∑' n, b n) ≤\n      W 0 * (∑ d ∈ Finset.Icc 1 D, (d : ℝ)⁻¹) + x/(D : ℝ)*B) := by\n  sorry\n"
+}

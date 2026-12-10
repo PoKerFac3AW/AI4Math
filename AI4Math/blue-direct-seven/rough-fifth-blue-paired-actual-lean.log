@@ -1,0 +1,3 @@
+'RoughFifthSwitch.blue_joint_paired_actual_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_paired_actual_reflected_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_joint_small_prime_long_tails' depends on axioms: [propext, Classical.choice, Quot.sound]

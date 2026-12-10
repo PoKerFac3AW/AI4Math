@@ -1,0 +1,18 @@
+Conjectures/Goldbach/Ramanujan1916Wilson1922DivisorSquareSummatory.lean:8:88: warning: This simp argument is unused:
+  coe_zeta_mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [liftF, Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conjectures/Goldbach/Ramanujan1916Wilson1922DivisorSquareSummatory.lean:30:59: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Conjectures/Goldbach/Ramanujan1916Wilson1922DivisorSquareSummatory.lean:276:12: warning: This simp argument is unused:
+  Complex.cpow_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, m]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,3 @@
+'Parallel3.Weyl.primitive_local_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parallel3.Weyl.weyl_point_of_sixth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parallel3.Weyl.frozen_weyl_from_size' depends on axioms: [propext, Classical.choice, Quot.sound]

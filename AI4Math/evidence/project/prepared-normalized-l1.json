@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-alpoge-route-parity-dirichlet-normalized-l1",
+    "module": "Conjectures.Goldbach.AlpogeRouteParityDirichletNormalizedL1",
+    "file": "lean/Conjectures/Goldbach/AlpogeRouteParityDirichletNormalizedL1.lean",
+    "statement": "∀ N : ℕ, 2 ≤ N →\n  ((N : ℝ)/(N.totient : ℝ)) * (18 + (if 4 ∣ N then 72 else 18) *\n        ∏ p ∈ N.primeFactors.filter (fun p => 2 < p),\n          2*((p : ℝ)+1)/((p : ℝ)-1)) ≤ 9000 * (N : ℝ)^(1/4 : ℝ)",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.AlpogeRouteParityDirichletNormalizedL1 : (∀ N : ℕ, 2 ≤ N →\n  ((N : ℝ)/(N.totient : ℝ)) * (18 + (if 4 ∣ N then 72 else 18) *\n        ∏ p ∈ N.primeFactors.filter (fun p => 2 < p),\n          2*((p : ℝ)+1)/((p : ℝ)-1)) ≤ 9000 * (N : ℝ)^(1/4 : ℝ)) := by\n  sorry\n"
+}

@@ -1,0 +1,9 @@
+PetrowYoungBlueAllModuliBurgess.lean:11:36: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PetrowYoungAll.general_burgess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungAll.general_induced_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungAll.burgess_two_all' depends on axioms: [propext, Classical.choice, Quot.sound]

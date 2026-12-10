@@ -1,0 +1,35 @@
+RoughFifthSwitch.blue_frozen_iff_paired_count_balance :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            have S := afterSmallTwoVisible N;
+            have U := S \ twoVisibleCrossings N S;
+            have V := roughNegativeRows N U;
+            twoVisibleCountMass N S - ↑V.card + ∑ t ∈ U \ V, pairedReflectionWeight (reflected N t) (reverseLevel N) ≤
+              ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_fixed_prime_progression_columns {N p : ℕ} (hN : 4 ≤ N) (hp : Nat.Prime p)
+  (hpD : p ≤ reverseLevel N) (S : Finset Triple) (hS : S ⊆ switchBox N (blueCut N)) :
+  have D := reverseLevel N;
+  have U := {t ∈ S | p ∣ reflected N t};
+  have L := fun n d => (if p * d ≤ D then Real.log ↑p else Real.log ↑(n / d)) / Real.log ↑n;
+  ∑ t ∈ U, reverseTailRow (reflected N t) D =
+    ∑ t ∈ U, normalizedMangoldt (reflected N t) -
+      ∑ d ∈ Finset.Icc 1 D with ¬p ∣ d,
+        ↑(ArithmeticFunction.moebius d) * ∑ t ∈ S with p * d ∣ reflected N t, L (reflected N t) d
+RoughFifthSwitch.blue_joint_small_prime_column_bv (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (Y : ℕ),
+      ↑Y ≤ ↑N ^ (1 / 100) →
+        ∀ (T : ℕ × ℕ → ℕ),
+          (∀ uv ∈ switchPairs N (blueCut N), N / (3 * (uv.1 * uv.2)) ≤ T uv ∧ uv.1 * uv.2 * T uv ≤ N) →
+            (∑ uv ∈ switchPairs N (blueCut N),
+                ∑ p ∈ Y.primesLE,
+                  have a := uv.1 * uv.2;
+                  ∑ d ∈ Finset.Icc 1 (reverseLevel N) with ¬p ∣ d ∧ (a * N).Coprime (p * d),
+                    |reversePrefixError N a (p * d) (T uv)|) ≤
+              ε * (↑N / Real.log ↑N ^ 2)
+'RoughFifthSwitch.blue_frozen_iff_paired_count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_fixed_prime_progression_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_joint_small_prime_column_bv' depends on axioms: [propext, Classical.choice, Quot.sound]

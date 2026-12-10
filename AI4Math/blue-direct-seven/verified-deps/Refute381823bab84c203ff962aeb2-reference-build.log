@@ -1,0 +1,24 @@
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2044:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2044:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2691:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2691:52: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2750:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2750:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Conjectures/Cuts/Refute381823bab84c203ff962aeb2.lean:2824:640: warning: Variable name `x6` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x6
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

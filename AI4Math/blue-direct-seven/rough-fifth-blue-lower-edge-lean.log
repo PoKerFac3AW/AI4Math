@@ -1,0 +1,6 @@
+'RoughFifthSwitch.bounded_first_product_box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_bounded_ratio_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_bounded_ratio_signed_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_split_at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_above_fixed_ratio_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.red_upper_product_corner_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]

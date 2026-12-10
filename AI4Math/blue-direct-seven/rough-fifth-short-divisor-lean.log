@@ -1,0 +1,13 @@
+'RoughFifthSwitch.modulus_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.switchModulus_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.shortDivisorRows_abs_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.weightedBox_eq_divisor_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.short_reflected_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reflected_row_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.long_divisor_row_eq_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.long_weightedRow_eq_moebiusPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.row_rough_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reflected_prime_coprime_of_square_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reflected_primeIndicator_zero_of_noncoprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+'RoughFifthSwitch.moebiusPrefix_log_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_count_main_reduced_modulus_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_modulus_band_subHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_count_main_subHalf_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

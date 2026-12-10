@@ -1,0 +1,7 @@
+'RoughFifthSwitch.composite_reflection_coprime' depends on axioms: [propext, Quot.sound]
+'RoughFifthSwitch.long_prime_divisor_row_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.divisorPrimeBlock_long_eq_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.long_prime_row_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.divisorPrimeBlock_long_eq_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.long_column_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.long_block_le_column_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]

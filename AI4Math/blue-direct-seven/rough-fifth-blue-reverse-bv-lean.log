@@ -1,0 +1,8 @@
+'RoughFifthSwitch.blue_count_reverse_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reverse_prefix_bv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_bv_log_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_bv_thirteen_fiftieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_bv_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_prime_rows_thirteen_fiftieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_prime_rows_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_quarter_support' depends on axioms: [propext, Classical.choice, Quot.sound]

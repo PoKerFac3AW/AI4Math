@@ -1,0 +1,25 @@
+PetrowYoungBlueQuarticMoment.lean:28:66: error: No goals to be solved
+PetrowYoungBlueQuarticMoment.lean:46:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PetrowYoungBlueQuarticMoment.lean:47:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PetrowYoungBlueQuarticMoment.lean:48:107: error: No goals to be solved
+PetrowYoungBlueQuarticMoment.lean:28:48: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Positions]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueQuarticMoment.lean:48:89: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Positions]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungFourth.quartic_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

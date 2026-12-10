@@ -1,0 +1,34 @@
+Parallel3.Weyl.frozen_weyl_from_size
+  (hmom :
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∃ B,
+          0 < B ∧
+            ∀ (q : ℕ) [inst : NeZero q],
+              2 ≤ q →
+                ∀ (χ : DirichletCharacter ℂ q),
+                  χ.IsPrimitive → ∀ (t : ℝ), Parallel3.Weyl.M χ t ≤ B * Parallel3.Weyl.K q t ^ (1 + δ))
+  (ε : ℝ) :
+  0 < ε →
+    ∃ C,
+      0 < C ∧
+        ∀ (q : ℕ) [NeZero q],
+          2 ≤ q →
+            ∀ (χ : DirichletCharacter ℂ q),
+              χ.IsPrimitive →
+                ∀ (t : ℝ),
+                  ∃ L,
+                    Filter.Tendsto
+                        (fun N =>
+                          ∑ k ∈ Finset.Icc 1 N,
+                            χ ↑k * ↑(↑k ^ (-(1 / 2))) * Complex.exp (-Complex.I * ↑(t * Real.log ↑k)))
+                        Filter.atTop (nhds L) ∧
+                      ‖L‖ ≤ C * (↑q * (1 + |t|)) ^ (1 / 6 + ε)
+PetrowYoungCRT.powerful_induced {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
+        χ ≠ 1 →
+          PetrowYoungCRT.powerful χ.conductor →
+            ∀ (N H : ℕ), ‖∑ k ∈ Finset.Ioc N (N + H), χ ↑k‖ ≤ C * ↑H ^ (1 / 2) * ↑q ^ (3 / 16 + ε)
+'Parallel3.Weyl.frozen_weyl_from_size' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'RoughFifthSwitch.blue_three_visible_negative_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_three_visible_negative_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.visible_balance_le_with_three_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reverse_tail_eq_paired_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_paired_count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_fixed_prime_progression_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_fixed_prime_column_bv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_joint_small_prime_column_bv' depends on axioms: [propext, Classical.choice, Quot.sound]

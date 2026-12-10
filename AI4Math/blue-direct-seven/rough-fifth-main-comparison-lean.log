@@ -1,0 +1,13 @@
+'RoughFifthSwitch.reflectedProgression_weighted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.centralDensityWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.centralDensityWeight_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.centralDensityWeight_row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.theta_prefix_log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.rowPrimes_density_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.rowPrimes_density_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RoughFifthMainComparison.0.RoughFifthSwitch.row_main_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.switchSingularMain_density_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_short_model_main_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_count_minus_main_minus_long' depends on axioms: [propext, Classical.choice, Quot.sound]

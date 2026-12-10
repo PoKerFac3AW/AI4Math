@@ -1,0 +1,5 @@
+{
+  "node_id": "micro_9592de400c6b4a88b32ad87237c1abbe_2",
+  "submission_id": "codex-p669-screen-31-20261209",
+  "note": "Reviewed frozen target and prior checkpoint. Goal is Cauchy convergence of k-rich-line counts/n^2 for k>=4. Random halving retains a 4-point line with probability (n)_4/(2n)_4 -> 1/16, while quadratic density needs 1/4. Distant-scale comparison remains open. No new complete proof or checked draft. Preserve RichGrid checkpoint and release after screening for the user's short-proof priority."
+}

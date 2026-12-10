@@ -1,0 +1,6 @@
+'RoughFifthSwitch.crossing_sum_by_pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.crossing_cell_log_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.upper_crossing_log_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.upper_crossing_rows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.upper_crossing_rows_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_after_upper_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]

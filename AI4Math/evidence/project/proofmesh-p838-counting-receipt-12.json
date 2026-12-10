@@ -1,0 +1,27 @@
+{
+  "verification": {
+    "job_id": "vj_265b390d433e4ff4995bfbf3a42e9201",
+    "status": "DONE",
+    "pending": false,
+    "operation": "verify_draft",
+    "node_id": "p838_erdos_hammer_exponent_core",
+    "node_version": 1,
+    "submission_id": "codex-p838-convex-subset-counting-draft-12-20261210",
+    "result": {
+      "ok": true,
+      "guard_ok": true,
+      "errors": [],
+      "lean_error_digest": "",
+      "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+      "duration_ms": 2440,
+      "compiler_checked": true,
+      "diagnostic": "",
+      "retryable": false,
+      "submission_id": "codex-p838-convex-subset-counting-draft-12-20261210"
+    }
+  },
+  "checkpoint": {
+    "saved": true,
+    "submission_id": "codex-p838-count-transfer-checkpoint-12-20261210"
+  }
+}

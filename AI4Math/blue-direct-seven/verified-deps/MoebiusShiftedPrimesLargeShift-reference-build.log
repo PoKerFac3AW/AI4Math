@@ -1,0 +1,2337 @@
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:307:29: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:322:25: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:362:34: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Complex.dist_eq, k0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:381:36: warning: This simp argument is unused:
+  vn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, norm_zpow, sc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:381:49: warning: This simp argument is unused:
+  sc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, vn, norm_zpow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:387:36: warning: This simp argument is unused:
+  vn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, norm_zpow, sc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:387:49: warning: This simp argument is unused:
+  sc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, vn, norm_zpow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:417:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:508:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:759:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:1132:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:1165:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:1243:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:1511:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2047:17: warning: This simp argument is unused:
+  hA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qfk, q6w, hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2130:17: warning: This simp argument is unused:
+  Nat.choose_zero_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [l]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2218:16: warning: This simp argument is unused:
+  dg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2444:19: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2369:3: warning: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:2756:19: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3063:14: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3001:42: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3104:25: warning: This simp argument is unused:
+  es
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3314:20: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3558:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3559:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:4153:20: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:4216:37: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3962:47: warning: This simp argument is unused:
+  de
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:3969:48: warning: This simp argument is unused:
+  de
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:4295:19: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:4404:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:4453:27: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5157:3: warning: Variable name `vi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _vi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5418:9: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5560:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5321:15: warning: Variable name `hCβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5321:37: warning: Variable name `hBbox` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBbox
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5575:226: warning: This simp argument is unused:
+  lh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5687:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5785:88: warning: This simp argument is unused:
+  de
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [z7, mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5788:37: warning: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5789:27: warning: Variable name `v1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5902:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5924:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5990:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5910:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:5910:14: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6005:30: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6035:21: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6132:48: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6187:39: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6340:38: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [R, yl]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6372:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6420:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6424:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6498:8: warning: This simp argument is unused:
+  i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6519:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6544:17: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6596:60: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6646:14: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:6882:0: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Finset.map_val]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7008:24: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7167:18: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7161:58: warning: This simp argument is unused:
+  mi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Set.indicator, hx, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7174:54: warning: This simp argument is unused:
+  mi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7185:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7197:55: warning: This simp argument is unused:
+  mi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7274:19: warning: Variable name `h6` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h6
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7402:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7430:20: warning: Variable name `h9` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h9
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7494:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7495:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7496:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7485:20: warning: Variable name `hΔ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7644:100: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7644:171: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7644:100: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7644:171: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7787:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:7788:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8056:35: warning: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8086:59: warning: This simp argument is unused:
+  bp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [zl, wz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8086:62: warning: This simp argument is unused:
+  zl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bp, wz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8125:28: warning: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8129:28: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8129:46: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8154:1: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8154:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8154:24: warning: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8202:13: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8175:67: warning: This simp argument is unused:
+  h8
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8184:9: warning: This simp argument is unused:
+  heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8242:17: warning: This simp argument is unused:
+  rm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8430:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8438:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8503:23: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8527:37: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8548:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8560:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8561:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8583:63: warning: This simp argument is unused:
+  kp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8645:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8654:132: warning: This simp argument is unused:
+  yl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8713:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8714:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8742:62: warning: This simp argument is unused:
+  kp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8825:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8846:54: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, hp, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8846:57: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, hp, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8858:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:8876:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9092:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9104:64: warning: This simp argument is unused:
+  yl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9105:21: warning: This simp argument is unused:
+  yl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9178:17: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9352:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9366:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9413:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9455:17: warning: Unused tactic linter: `change _ = _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9583:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9584:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9682:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9683:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9703:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9704:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9732:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9733:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9758:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9759:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9782:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9783:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9795:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9796:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9630:29: warning: Variable name `hb1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9631:29: warning: Variable name `hb2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9804:9: warning: This simp argument is unused:
+  zf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9890:71: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9895:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:9898:68: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10158:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10218:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10239:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10268:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10301:23: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10495:0: warning: automatically included section variable(s) unused in theorem `GoldbachQuasiRh.qpp`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10525:21: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10569:20: warning: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10745:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10759:25: warning: This simp argument is unused:
+  v
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [o, ↓reduceIte, false_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:10763:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11186:42: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11396:54: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11667:17: warning: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11755:16: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11757:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11880:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:11956:14: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12034:16: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12050:59: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12166:10: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12312:13: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12329:16: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12332:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12719:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12908:33: warning: This simp argument is unused:
+  zf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wh, qc4, qz, w4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:12931:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13179:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13179:72: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13195:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13276:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13276:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13276:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13453:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13571:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13728:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13788:238: warning: This simp argument is unused:
+  po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [α_pure, zd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:13841:18: warning: This simp argument is unused:
+  xj.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ve]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14071:223: warning: This simp argument is unused:
+  lh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14168:32: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14169:16: warning: Variable name `k1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14270:34: warning: This simp argument is unused:
+  w4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14307:3: warning: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14307:13: warning: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14322:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14322:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14438:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14438:19: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14452:114: warning: `ENat.coe_lt_top` has been deprecated: Use `ENat.natCast_lt_top` instead
+
+Hint: Replace the deprecated name:
+  E̵N̵a̵t̵.̵c̵o̵e̵_̵l̵t̵_̵t̵o̵p̵E̲N̲a̲t̲.̲n̲a̲t̲C̲a̲s̲t̲_̲l̲t̲_̲t̲o̲p̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14454:114: warning: `ENat.coe_lt_top` has been deprecated: Use `ENat.natCast_lt_top` instead
+
+Hint: Replace the deprecated name:
+  E̵N̵a̵t̵.̵c̵o̵e̵_̵l̵t̵_̵t̵o̵p̵E̲N̲a̲t̲.̲n̲a̲t̲C̲a̲s̲t̲_̲l̲t̲_̲t̲o̲p̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14576:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14668:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:14981:18: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15086:0: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15091:29: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15195:14: warning: Variable name `j2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15195:41: warning: Variable name `ja` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ja
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15195:55: warning: Variable name `u2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15196:3: warning: Variable name `u1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15335:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15336:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15337:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15393:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15394:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15395:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15292:3: warning: Variable name `h0f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15503:47: warning: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15614:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15575:24: warning: Variable name `hCh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15779:34: warning: This simp argument is unused:
+  w4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15835:40: warning: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15835:50: warning: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15835:66: warning: Variable name `hσ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15835:77: warning: Variable name `hσ1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15837:5: warning: Variable name `hCα` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCα
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15837:17: warning: Variable name `hCβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15837:29: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15837:39: warning: Variable name `hBbox` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBbox
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15838:5: warning: Variable name `hαNorm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hαNorm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15839:5: warning: Variable name `hβNorm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβNorm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15840:5: warning: Variable name `hWNorm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWNorm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:15841:5: warning: Variable name `hBox` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBox
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16165:28: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16165:41: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  n̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16233:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16414:36: warning: This simp argument is unused:
+  zf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wh, qc4, qz, w4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16564:28: warning: This simp argument is unused:
+  zj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bg, w8]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16632:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16633:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16628:23: warning: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16768:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:16768:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17021:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17072:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17081:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17037:88: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17039:94: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17050:69: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17052:75: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17099:30: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17099:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17109:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17099:55: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17109:56: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17171:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17206:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17177:206: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17177:372: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17186:168: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17186:315: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17282:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17372:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17385:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17645:13: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17735:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17701:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17701:66: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17832:120: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17839:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17845:24: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17855:24: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17845:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17855:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17845:72: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17855:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17898:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17919:98: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17921:98: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17938:79: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:17940:79: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18277:14: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18285:16: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18303:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18522:21: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18525:9: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18533:23: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18751:3: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18754:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18790:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18823:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18829:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18830:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18834:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18835:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18822:86: warning: This simp argument is unused:
+  wj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [na, Finset.notMem_empty, IsEmpty.forall_iff, implies_true, Finset.filter_true, kd, b8, div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:18894:21: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19016:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19096:22: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19326:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19361:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19455:13: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19458:283: warning: `Finset.one_le_prod'` has been deprecated: Use `Finset.one_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.one_le_prod'̵
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19492:53: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19496:37: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19565:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19703:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19720:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19722:24: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19897:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:19954:31: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20061:14: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20104:0: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20048:3: warning: Variable name `bb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20175:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20364:47: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20478:33: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20711:32: warning: this constant has no effect on the linear combination; it can be dropped from the term
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20823:21: warning: Variable name `h7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:20917:1: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:21174:12: warning: Variable name `h4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:21194:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22043:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22448:37: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22466:214: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Bset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22454:302: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22455:59: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22544:114: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  Set.s̲diff_subset
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22902:92: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:22905:73: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23195:18: warning: This simp argument is unused:
+  dk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [q2o, q16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23261:14: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23447:138: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, h1, h3, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23624:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23633:13: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23648:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23660:11: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23665:13: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23813:149: warning: This simp argument is unused:
+  ey
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, ri, Fin.cons_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23841:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23861:3: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23959:35: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:23979:33: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:24300:12: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:24620:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:24783:33: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25212:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25369:0: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25492:27: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25696:151: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25726:14: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25599:16: warning: This simp argument is unused:
+  uv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [q3d, q0e, q03, Nat.sub_self, zn, dk, vl, q4, qe, bg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25841:135: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25841:386: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25852:55: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25901:53: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:25901:65: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26064:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26085:20: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26093:43: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26093:161: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26105:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26192:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26209:38: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲l̲e̲_̲p̲r̲o̲d̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26254:31: warning: Variable name `h9` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h9
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26282:31: warning: Variable name `o` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _o
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26516:37: warning: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26522:37: warning: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26641:3: warning: Variable name `ji` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ji
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26641:14: warning: Variable name `js` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _js
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26641:38: warning: Variable name `ja` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ja
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:26913:27: warning: Variable name `bb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:27141:41: warning: Variable name `u1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:27329:14: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:27329:29: warning: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:27668:14: warning: Variable name `dq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _dq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:27669:3: warning: Variable name `d3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:28716:18: warning: Variable name `jt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _jt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:28898:98: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:28939:16: warning: Variable name `j0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\MoebiusShiftedPrimesLargeShift.lean:29275:55: warning: This simp argument is unused:
+  w4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qz, sq, w8]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

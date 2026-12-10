@@ -1,0 +1,9 @@
+RoughFifthShortProgression.lean:88:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RoughFifthShortProgression.lean:88:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RoughFifthSwitch.sum_reflected_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.short_prime_divisor_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reflectedProgression_no_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+{
+  "node_id": "p1100_rational_base_above_phi",
+  "statement": "(\nletI := Classical.propDecidable;\nlet tauPerp (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun i : Fin (n.divisors.card - 1) =>\n    Nat.Coprime (Nat.nth (fun x => x ∣ n) i.val) (Nat.nth (fun x => x ∣ n) (i.val + 1))).card;\nlet g (k : ℕ) : ℕ :=\n  sSup {t : ℕ | ∃ n : ℕ, Squarefree n ∧ n.primeFactors.card = k ∧ tauPerp n = t};\n∃ q : ℚ, (0 : ℚ) < q ∧ q + 1 < q ^ 2 ∧ ∀ᶠ k : ℕ in Filter.atTop, ((q : ℝ) ^ k) < (g k : ℝ)\n)",
+  "imports": [
+    "Mathlib"
+  ],
+  "template": "import Mathlib\nsection\nnamespace ProofMesh.Node_p1100_rational_base_above_phi\ntheorem goal : (\n  (\n  letI := Classical.propDecidable;\n  let tauPerp (n : ℕ) : ℕ :=\n    (Finset.univ.filter fun i : Fin (n.divisors.card - 1) =>\n      Nat.Coprime (Nat.nth (fun x => x ∣ n) i.val) (Nat.nth (fun x => x ∣ n) (i.val + 1))).card;\n  let g (k : ℕ) : ℕ :=\n    sSup {t : ℕ | ∃ n : ℕ, Squarefree n ∧ n.primeFactors.card = k ∧ tauPerp n = t};\n  ∃ q : ℚ, (0 : ℚ) < q ∧ q + 1 < q ^ 2 ∧ ∀ᶠ k : ℕ in Filter.atTop, ((q : ℝ) ^ k) < (g k : ℝ)\n  )\n) :=\n  by\n    sorry\nend ProofMesh.Node_p1100_rational_base_above_phi\nend\n",
+  "signature": "theorem goal : (\n  (\n  letI := Classical.propDecidable;\n  let tauPerp (n : ℕ) : ℕ :=\n    (Finset.univ.filter fun i : Fin (n.divisors.card - 1) =>\n      Nat.Coprime (Nat.nth (fun x => x ∣ n) i.val) (Nat.nth (fun x => x ∣ n) (i.val + 1))).card;\n  let g (k : ℕ) : ℕ :=\n    sSup {t : ℕ | ∃ n : ℕ, Squarefree n ∧ n.primeFactors.card = k ∧ tauPerp n = t};\n  ∃ q : ℚ, (0 : ℚ) < q ∧ q + 1 < q ^ 2 ∧ ∀ᶠ k : ℕ in Filter.atTop, ((q : ℝ) ^ k) < (g k : ℝ)\n  )\n)",
+  "task_id": "L-erdos-p1100"
+}

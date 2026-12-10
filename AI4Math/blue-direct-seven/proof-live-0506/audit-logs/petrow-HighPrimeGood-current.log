@@ -1,0 +1,5 @@
+'PetrowYoungHigh.prime_good_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.prime_square_good_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.cubefree_good_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.weighted_moment_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.cubefree_moment_general' depends on axioms: [propext, Classical.choice, Quot.sound]

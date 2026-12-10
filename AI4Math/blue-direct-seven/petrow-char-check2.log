@@ -1,0 +1,2 @@
+'PetrowYoungBlue.ofPeriodic_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungBlue.ofPeriodic_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]

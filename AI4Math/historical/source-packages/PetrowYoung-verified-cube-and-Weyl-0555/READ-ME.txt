@@ -1,0 +1,1 @@
+Partial Petrow-Young research only, pinned Lean 4.36.0. Principal recent theorem: PetrowYoungPrimeCube.cube_burgess and cube_induced for all prime cube conductors. Also previous square_conductor theorems and Weyl-local finite polynomial arithmetic fourth moment. Not a finished solution. Source and machine-portable checked object modules.

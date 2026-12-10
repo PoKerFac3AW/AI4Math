@@ -1,0 +1,9 @@
+Mathlib.NumberTheory.Harmonic.Defs
+Mathlib.NumberTheory.Harmonic.Bounds
+Mathlib.Analysis.Complex.ExponentialBounds
+Mathlib.NumberTheory.Harmonic.EulerMascheroni
+Mathlib.NumberTheory.Harmonic.GammaDeriv
+Mathlib.Analysis.Calculus.FDeriv.Star
+Mathlib.Analysis.Calculus.Deriv.Star
+Mathlib.NumberTheory.Harmonic.ZetaAsymp
+Mathlib.NumberTheory.LSeries.Nonvanishing

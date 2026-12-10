@@ -1,0 +1,65 @@
+[
+  {
+    "key": "farey-dispersion",
+    "task_id": "L-goldbach-alpoge-wang-low-farey-dispersion-large-gcd",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLowFareyDispersionLargeGcd.lean",
+    "source_sha256": "3876bd7ca0f2f8b1f0bc5360d30c477439033ab55de30f7fa1684813b140afb1",
+    "original_sha256": "7fabf19dfd2471fbeadc196f708f17a112340907f007b8f120612e7455612f77",
+    "frozen_statement_sha256": "8517c2640737f977d0510c5d0dd62a7fd18f580ec9a60b077d1d1401ea641c53",
+    "status": "not_sent"
+  },
+  {
+    "key": "farey-scaled-poisson",
+    "task_id": "L-goldbach-alpoge-wang-low-farey-scaled-poisson",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLowFareyScaledPoisson.lean",
+    "source_sha256": "b768c74be80cc2610396fc1d3d4d6cdff8f9c19d0ddad1c20b5b6bfc970a147c",
+    "original_sha256": "8292e0d9366776702cefdd0aea3970e2f90394182126ed2e672a5e451327c3f2",
+    "frozen_statement_sha256": "cce724c1e75bc6082080e0e938244ff307748b38b40c8b4edb38984e6887c8dd",
+    "status": "not_sent"
+  },
+  {
+    "key": "farey-zero-mode",
+    "task_id": "L-goldbach-alpoge-wang-low-farey-zero-mode-large-gcd",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLowFareyZeroModeLargeGcd.lean",
+    "source_sha256": "04cd301608aca56001c35aa83b68cf0a64c1418c0d450fac030bd1f388f0744e",
+    "original_sha256": "2dd1d6547064d84318ed81e77b0cad1d6e6b99f740950a80de70f58d89ae50a5",
+    "frozen_statement_sha256": "d062646c47db336a318f9f75d05dbf6438e54f0492c2cc48e710e4200aaa6fc8",
+    "status": "not_sent"
+  },
+  {
+    "key": "lichtman-determinant",
+    "task_id": "L-goldbach-alpoge-wang-lichtman-divisible-determinant-count",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLichtmanDivisibleDeterminantCount.lean",
+    "source_sha256": "a5b6d30d393b47a52b5c1ef9bcfffeed20a31c93ba60594c4d8fe25ef86a9939",
+    "original_sha256": "c41f59709d59616563e5a8eb1254662a7c0b2d1fd1fe54907c7becf9b6aa49a6",
+    "frozen_statement_sha256": "3f13571f50fd1dd66cb922cb0b8dae68fd2146d6fe029ce56028d3bab2a0d349",
+    "status": "not_sent"
+  },
+  {
+    "key": "lichtman-odd-inverse",
+    "task_id": "L-goldbach-alpoge-wang-lichtman-odd-inverse-phase",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLichtmanOddInversePhase.lean",
+    "source_sha256": "b0530a756b6a643f4ad3aee7a3ad57b948a98bca2dd4780c02cfdc27ffa5c132",
+    "original_sha256": "12a57603b3075a5a297bf2314a841272e699f126f2f15239a10c0b118b13034f",
+    "frozen_statement_sha256": "60a1c9c8eb76d5fdccf132d7c4181a5fbc9b49dbfaa96d86cafdec6666fdd73c",
+    "status": "not_sent"
+  },
+  {
+    "key": "short-prime",
+    "task_id": "L-goldbach-alpoge-wang-short-side-prime-twist-grh",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangShortSidePrimeTwistGrh.lean",
+    "source_sha256": "4b8faf253a0e8453a8842c657551eb609a4f5aa04885b0c8ed53dbc5dafe39ac",
+    "original_sha256": "f66e02276492c3c31f945fa681f0d723f627c18a0ca1175686fbc1095004ae68",
+    "frozen_statement_sha256": "be031e4a8baf392bf064faa5f989c38b8f8d8079afedf7f5f6cd716c9762aa44",
+    "status": "not_sent"
+  },
+  {
+    "key": "wide-farey-geometry",
+    "task_id": "L-goldbach-alpoge-wang-low-farey-wide-chart-geometry",
+    "entry": "lean/Conjectures/Goldbach/AlpogeWangLowFareyWideChartGeometry.lean",
+    "source_sha256": "3bf5ea92205c19fe6249bc1cf5e17bc393d135c800939d7fdcea1fd56b029af3",
+    "original_sha256": "b1b2619443bc2408c7fc2684ea79ebad9fc1019fda7d238b0c0345f852a9cbd9",
+    "frozen_statement_sha256": "de1ac35094e3fb56abaf4cc78ea62b71f852f13e04954dc8e8ff38d15aa638a5",
+    "status": "not_sent"
+  }
+]

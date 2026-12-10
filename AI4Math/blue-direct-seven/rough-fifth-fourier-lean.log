@@ -1,0 +1,1 @@
+'RoughFifthSwitch.weightedBox_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]

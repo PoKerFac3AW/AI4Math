@@ -1,0 +1,29 @@
+RoughFifthShortReindex.lean:109:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+RoughFifthShortReindex.lean:109:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+RoughFifthShortReindex.lean:117:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+RoughFifthShortReindex.lean:117:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+RoughFifthShortReindex.lean:118:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+RoughFifthShortReindex.lean:118:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'_private.RoughFifthShortReindex.0.RoughFifthSwitch.short_divisor_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.divisorPrimeBlock_short_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.reflectedPrimeWeightedBox_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

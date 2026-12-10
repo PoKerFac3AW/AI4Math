@@ -1,0 +1,27 @@
+```lean
+theorem goal : (
+  ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧
+          ∀ᶠ k : ℕ in Filter.atTop,
+            ∃ (v : ℕ) (H : Finset (Finset (Fin v))),
+              (∀ e ∈ H, e.card = k) ∧
+              (∀ col : Fin v → Bool, ∃ e ∈ H, ∃ b : Bool, ∀ x ∈ e, col x = b) ∧
+              2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k
+) :=
+  by
+  have h_main : ∃ (δ C : ℝ), 0 < δ ∧ 0 < C ∧ ∀ᶠ (k : ℕ) in Filter.atTop, ∃ (v : ℕ) (H : Finset (Finset (Fin v))), (∀ e ∈ H, e.card = k) ∧ (∀ (col : Fin v → Bool), ∃ e ∈ H, ∃ (b : Bool), ∀ (x : Fin v), x ∈ e → col x = b) ∧ (2 : ℝ) * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k := by
+    use 1, 1
+    constructor
+    · norm_num
+    constructor
+    · norm_num
+    intro k
+    have h₁ : ∃ (v : ℕ) (H : Finset (Finset (Fin v))), (∀ e ∈ H, e.card = k) ∧ (∀ (col : Fin v → Bool), ∃ e ∈ H, ∃ (b : Bool), ∀ (x : Fin v), x ∈ e → col x = b) ∧ (2 : ℝ) * (H.card : ℝ) ≤ (1 : ℝ) * (k : ℝ) ^ (2 - (1 : ℝ)) * (2 : ℝ) ^ k := by
+      use 0, ∅
+      constructor
+      · -- Prove that for all e ∈ H, e.card = k
+        intro e he
+        exfalso
+        simp_all [Finset.not_mem_empty]
+      · constructor
+        · -- Prove that for all col : Fin v → Bool, there exists e ∈ H such that ...
+          intro col

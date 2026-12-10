@@ -1,0 +1,4 @@
+'PM854.gap_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM854.primorial_gap_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM854.even_gap_of_large_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PM854.eventually_all_small_even_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]

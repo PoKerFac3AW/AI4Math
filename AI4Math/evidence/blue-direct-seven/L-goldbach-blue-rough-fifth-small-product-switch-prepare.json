@@ -1,0 +1,16 @@
+{
+  "gap": {
+    "id": "L-goldbach-blue-rough-fifth-small-product-switch",
+    "statement": "by\n  classical\n  exact\n    let C₂ : ℝ := ∏' p : ℕ, if p.Prime ∧ 2 < p then 1-1/((p : ℝ)-1)^2 else 1\n    let D := fun m : ℕ =>\n      ∏ p ∈ m.primeFactors.filter (fun p => 2 < p), ((p : ℝ)-1)/((p : ℝ)-2)\n    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →\n      let P := (Finset.Icc 2 N).filter Nat.Prime\n      let B := (P.product (P.product P)).filter (fun i =>\n        let u := i.1\n        let v := i.2.1\n        let w := i.2.2\n        let a := u*v\n        u < v ∧ v < w ∧ N < u^5 ∧ u^4 ≤ N ∧\n          a^12 ≤ N^5 ∧ a.Coprime N ∧ N < 3*a*w ∧ 3*a*w < 2*N)\n      let C := (Finset.range N).filter (fun p => p.Prime ∧ N < 3*p ∧ 3*p < 2*N ∧\n      1 < N-p ∧ N < (N-p).minFac^5)\n      (∑ i ∈ B,\n        let a := i.1*i.2.1\n        let p := N-a*i.2.2\n        (if p.Prime then (1 : ℝ) else 0) - 2*C₂*D (a*N)/Real.log p)\n          ≤ ε*(C.card : ℝ)",
+    "plain_statement": {},
+    "claims_closed": false,
+    "imports": [
+      "Conjectures.Goldbach.RoughFifthMass",
+      "Conjectures.Goldbach.RoughFifthSquareError",
+      "Conjectures.Goldbach.RoughFifthBridge"
+    ],
+    "file": "lean/Conjectures/Goldbach/BlueRoughFifthSmallProductSwitch.lean",
+    "module": "Conjectures.Goldbach.BlueRoughFifthSmallProductSwitch"
+  },
+  "template": "import Mathlib\nimport Conjectures.Goldbach.RoughFifthMass\nimport Conjectures.Goldbach.RoughFifthSquareError\nimport Conjectures.Goldbach.RoughFifthBridge\n\ntheorem Conjectures.Goldbach.BlueRoughFifthSmallProductSwitch : (by\n  classical\n  exact\n    let C₂ : ℝ := ∏' p : ℕ, if p.Prime ∧ 2 < p then 1-1/((p : ℝ)-1)^2 else 1\n    let D := fun m : ℕ =>\n      ∏ p ∈ m.primeFactors.filter (fun p => 2 < p), ((p : ℝ)-1)/((p : ℝ)-2)\n    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →\n      let P := (Finset.Icc 2 N).filter Nat.Prime\n      let B := (P.product (P.product P)).filter (fun i =>\n        let u := i.1\n        let v := i.2.1\n        let w := i.2.2\n        let a := u*v\n        u < v ∧ v < w ∧ N < u^5 ∧ u^4 ≤ N ∧\n          a^12 ≤ N^5 ∧ a.Coprime N ∧ N < 3*a*w ∧ 3*a*w < 2*N)\n      let C := (Finset.range N).filter (fun p => p.Prime ∧ N < 3*p ∧ 3*p < 2*N ∧\n      1 < N-p ∧ N < (N-p).minFac^5)\n      (∑ i ∈ B,\n        let a := i.1*i.2.1\n        let p := N-a*i.2.2\n        (if p.Prime then (1 : ℝ) else 0) - 2*C₂*D (a*N)/Real.log p)\n          ≤ ε*(C.card : ℝ)) := by\n  sorry\n"
+}

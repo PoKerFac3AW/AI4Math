@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-kc-omega-major-minor-ineq",
+    "module": "Conjectures.Goldbach.KcOmegaMajorMinorIneq",
+    "file": "lean/Conjectures/Goldbach/KcOmegaMajorMinorIneq.lean",
+    "statement": "by\n  classical\n  exact\n    ∃ C : ℝ, 0 < C ∧ ∀ (f0 g0 : ℤ → ℂ) (M0 : Set ℝ) (H0 : ℝ) (N0 : ℤ), (Function.support f0).Finite → (Function.support g0).Finite → MeasurableSet M0 → (∀ x : ℝ, ∀ n : ℤ, x ∈ M0 ↔ x + (n:ℝ) ∈ M0) → 1 ≤ H0 →\n      let Sf : ℝ → ℂ := fun ϑ => ∑' n : ℤ, f0 n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n:ℂ) * (ϑ:ℂ))\n      let Sg : ℝ → ℂ := fun ϑ => ∑' n : ℤ, g0 n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n:ℂ) * (ϑ:ℂ))\n      let Ups : ℝ := Real.sqrt (sSup {v : ℝ | ∃ ϑ0 : ℝ, v = MeasureTheory.integral (MeasureTheory.volume.restrict (M0ᶜ ∩ Set.Icc (ϑ0 - 1/(2*H0)) (ϑ0 + 1/(2*H0)))) (fun ϑ : ℝ => ‖Sf ϑ‖^2)})\n      ∀ N : ℤ, |(N:ℝ) - (N0:ℝ)| ≤ H0 →\n        ‖(∑' m : ℤ, f0 m * g0 (N - m)) - MeasureTheory.integral (MeasureTheory.volume.restrict (M0 ∩ Set.Ico 0 1)) (fun ϑ : ℝ => Sf ϑ * Sg ϑ * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (N:ℂ) * (ϑ:ℂ)))‖^2 ≤ C * H0 * Ups * Real.sqrt (∑' n : ℤ, ‖f0 n‖^2) * (∑' n : ℤ, ‖g0 n‖^2)",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.KcOmegaMajorMinorIneq : (by\n  classical\n  exact\n    ∃ C : ℝ, 0 < C ∧ ∀ (f0 g0 : ℤ → ℂ) (M0 : Set ℝ) (H0 : ℝ) (N0 : ℤ), (Function.support f0).Finite → (Function.support g0).Finite → MeasurableSet M0 → (∀ x : ℝ, ∀ n : ℤ, x ∈ M0 ↔ x + (n:ℝ) ∈ M0) → 1 ≤ H0 →\n      let Sf : ℝ → ℂ := fun ϑ => ∑' n : ℤ, f0 n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n:ℂ) * (ϑ:ℂ))\n      let Sg : ℝ → ℂ := fun ϑ => ∑' n : ℤ, g0 n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n:ℂ) * (ϑ:ℂ))\n      let Ups : ℝ := Real.sqrt (sSup {v : ℝ | ∃ ϑ0 : ℝ, v = MeasureTheory.integral (MeasureTheory.volume.restrict (M0ᶜ ∩ Set.Icc (ϑ0 - 1/(2*H0)) (ϑ0 + 1/(2*H0)))) (fun ϑ : ℝ => ‖Sf ϑ‖^2)})\n      ∀ N : ℤ, |(N:ℝ) - (N0:ℝ)| ≤ H0 →\n        ‖(∑' m : ℤ, f0 m * g0 (N - m)) - MeasureTheory.integral (MeasureTheory.volume.restrict (M0 ∩ Set.Ico 0 1)) (fun ϑ : ℝ => Sf ϑ * Sg ϑ * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (N:ℂ) * (ϑ:ℂ)))‖^2 ≤ C * H0 * Ups * Real.sqrt (∑' n : ℤ, ‖f0 n‖^2) * (∑' n : ℤ, ‖g0 n‖^2)) := by\n  sorry\n"
+}

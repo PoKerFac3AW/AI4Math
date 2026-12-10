@@ -1,0 +1,14 @@
+PetrowYoungBlueHighBurgessAverage.lean:172:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PetrowYoungBlueHighBurgessAverage.lean:194:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PetrowYoungBlueHighBurgessAverage.lean:172:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PetrowYoungBlueHighBurgessAverage.lean:194:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PetrowYoungHigh.params_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.cubefree_average' depends on axioms: [propext, Classical.choice, Quot.sound]

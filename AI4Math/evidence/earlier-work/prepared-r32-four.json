@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-r32-s0-le-four",
+    "module": "Conjectures.Goldbach.R32S0LeFour",
+    "file": "lean/Conjectures/Goldbach/R32S0LeFour.lean",
+    "statement": "by\n    classical\n    exact ∀ n : ℕ, 2 ≤ n →\n      ∃ l : List ℕ, l.length ≤ 4 ∧ (∀ p ∈ l, p = 0 ∨ p.Prime) ∧ l.sum = n",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.R32S0LeFour : (by\n    classical\n    exact ∀ n : ℕ, 2 ≤ n →\n      ∃ l : List ℕ, l.length ≤ 4 ∧ (∀ p ∈ l, p = 0 ∨ p.Prime) ∧ l.sum = n) := by\n  sorry\n"
+}

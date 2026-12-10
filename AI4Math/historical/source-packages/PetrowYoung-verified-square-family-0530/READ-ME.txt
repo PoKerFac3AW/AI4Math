@@ -1,0 +1,1 @@
+Partial research on the Petrow-Young joint Burgess and Weyl statement. Pinned Lean 4.36.0. Not a complete solution or submission. New main results PetrowYoungAllSquare.square_burgess, square_induced, square_subconvex. Private source and Lean audit logs only.

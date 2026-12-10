@@ -1,0 +1,19 @@
+RoughFifthSwitch.blue_close_two_visible_negligible (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Even N →
+      ∀ S ⊆ RoughFifthSwitch.switchBox N (RoughFifthSwitch.blueCut N),
+        have T := RoughFifthSwitch.closeTwoVisibleRows N S;
+        have A :=
+          ∑ t ∈ T, RoughFifthSwitch.reverseTailRow (RoughFifthSwitch.reflected N t) (RoughFifthSwitch.reverseLevel N);
+        0 ≤ A ∧ A ≤ ↑T.card ∧ ↑T.card ≤ ε * ↑(RoughFifthSwitch.roughWindow N).card
+RoughFifthSwitch.blue_frozen_iff_after_close_two_visible :
+  RoughFifthSwitch.blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            have S := RoughFifthSwitch.afterSmallTwoVisible N;
+            ∑ t ∈ S \ RoughFifthSwitch.closeTwoVisibleRows N S,
+                RoughFifthSwitch.reverseTailRow (RoughFifthSwitch.reflected N t) (RoughFifthSwitch.reverseLevel N) ≤
+              ε * ↑(RoughFifthSwitch.roughWindow N).card
+'RoughFifthSwitch.blue_frozen_iff_after_close_two_visible' depends on axioms: [propext, Classical.choice, Quot.sound]

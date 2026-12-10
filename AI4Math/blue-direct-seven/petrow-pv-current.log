@@ -1,0 +1,26 @@
+PetrowYoungBluePV.lean:79:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PetrowYoungBluePV.lean:79:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PetrowYoungBluePV.lean:88:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PetrowYoungBluePV.lean:137:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PetrowYoungPV.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungPV.chord_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungPV.kernel_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungPV.primitive_polya_vinogradov' depends on axioms: [propext, Classical.choice, Quot.sound]

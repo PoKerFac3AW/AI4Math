@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-alpoge-route-signed-parity-euler-product",
+    "module": "Conjectures.Goldbach.AlpogeRouteSignedParityEulerProduct",
+    "file": "lean/Conjectures/Goldbach/AlpogeRouteSignedParityEulerProduct.lean",
+    "statement": "by\n  classical\n  exact\n    let Delta : ℕ → ℂ := fun q => (ArithmeticFunction.moebius q : ℂ) +\n      if 2 ∣ q then (ArithmeticFunction.moebius (q/2) : ℂ) else 0\n    let D : ℕ → ℂ → ℂ := fun p z => 1 - 2 / (p : ℂ) + (p : ℂ) ^ (-1-z)\n    let R : ℕ → ℂ → ℂ := fun p z => (1 - (p : ℂ) ^ (-1+z)) / D p z\n    let S : ℕ → ℂ → ℂ := fun N z =>\n      ∑ q ∈ N.divisors, Delta q * (q : ℂ) ^ (-z) * (∏ p ∈ q.primeFactors, R p z)\n    ∀ (N : ℕ) (z : ℂ), 2 ≤ N → 0 < z.re →\n      S N z = (if 4 ∣ N then 2 * (1 - (2 : ℂ) ^ (-z)) else 1) *\n        ∏ p ∈ N.primeFactors.filter (fun p => 2 < p),\n          (1 - 1 / (p : ℂ)) * (1 - (p : ℂ) ^ (-z)) / D p z",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.AlpogeRouteSignedParityEulerProduct : (by\n  classical\n  exact\n    let Delta : ℕ → ℂ := fun q => (ArithmeticFunction.moebius q : ℂ) +\n      if 2 ∣ q then (ArithmeticFunction.moebius (q/2) : ℂ) else 0\n    let D : ℕ → ℂ → ℂ := fun p z => 1 - 2 / (p : ℂ) + (p : ℂ) ^ (-1-z)\n    let R : ℕ → ℂ → ℂ := fun p z => (1 - (p : ℂ) ^ (-1+z)) / D p z\n    let S : ℕ → ℂ → ℂ := fun N z =>\n      ∑ q ∈ N.divisors, Delta q * (q : ℂ) ^ (-z) * (∏ p ∈ q.primeFactors, R p z)\n    ∀ (N : ℕ) (z : ℂ), 2 ≤ N → 0 < z.re →\n      S N z = (if 4 ∣ N then 2 * (1 - (2 : ℂ) ^ (-z)) else 1) *\n        ∏ p ∈ N.primeFactors.filter (fun p => 2 < p),\n          (1 - 1 / (p : ℂ)) * (1 - (p : ℂ) ^ (-z)) / D p z) := by\n  sorry\n"
+}

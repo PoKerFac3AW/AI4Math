@@ -1,0 +1,1 @@
+'PetrowYoungField.degree_occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]

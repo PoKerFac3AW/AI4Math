@@ -1,0 +1,8 @@
+'RoughFifthSwitch.reflected_above_cutoff_semiprime_eq_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.reverse_long_le_overflow_minus_semiprimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_count_main_le_overflow_minus_semiprimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RoughFifthSwitch.blue_official_upper_iff_reverse_long' depends on axioms: [propext, Classical.choice, Quot.sound]

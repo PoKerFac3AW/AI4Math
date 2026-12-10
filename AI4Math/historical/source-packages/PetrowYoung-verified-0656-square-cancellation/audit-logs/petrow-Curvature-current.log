@@ -1,0 +1,2 @@
+'PetrowYoungCurvature.jet_cocycle' depends on axioms: [propext, Quot.sound]
+'PetrowYoungCurvature.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+{
+  "node_id": "micro_5cb9d30910f543f3b0271e7dccf13dd9_1",
+  "statement": "∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧\n        ∀ᶠ k : ℕ in Filter.atTop,\n          ∃ (v : ℕ) (H : Finset (Finset (Fin v))),\n            (∀ e ∈ H, e.card = k) ∧\n            (∀ col : Fin v → Bool, ∃ e ∈ H, ∃ b : Bool, ∀ x ∈ e, col x = b) ∧\n            2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k",
+  "imports": [
+    "Mathlib"
+  ],
+  "template": "import Mathlib\nsection\nnamespace ProofMesh.Node_micro_5cb9d30910f543f3b0271e7dccf13dd9_1\ntheorem goal : (\n  ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧\n          ∀ᶠ k : ℕ in Filter.atTop,\n            ∃ (v : ℕ) (H : Finset (Finset (Fin v))),\n              (∀ e ∈ H, e.card = k) ∧\n              (∀ col : Fin v → Bool, ∃ e ∈ H, ∃ b : Bool, ∀ x ∈ e, col x = b) ∧\n              2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k\n) :=\n  by\n    sorry\nend ProofMesh.Node_micro_5cb9d30910f543f3b0271e7dccf13dd9_1\nend\n",
+  "signature": "theorem goal : (\n  ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧\n          ∀ᶠ k : ℕ in Filter.atTop,\n            ∃ (v : ℕ) (H : Finset (Finset (Fin v))),\n              (∀ e ∈ H, e.card = k) ∧\n              (∀ col : Fin v → Bool, ∃ e ∈ H, ∃ b : Bool, ∀ x ∈ e, col x = b) ∧\n              2 * (H.card : ℝ) ≤ C * (k : ℝ) ^ (2 - δ) * (2 : ℝ) ^ k\n)",
+  "task_id": "L-erdos-p629"
+}

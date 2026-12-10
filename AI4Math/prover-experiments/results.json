@@ -1,0 +1,129 @@
+[
+  {
+    "model": "known",
+    "case": "nat_le",
+    "status": "passed",
+    "lean_s": 13.805120500001067,
+    "detail": "'Benchmark.goal' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "model": "known",
+    "case": "square",
+    "status": "passed",
+    "lean_s": 17.621851800002332,
+    "detail": "'Benchmark.goal' depends on axioms: [propext]"
+  },
+  {
+    "model": "kimina",
+    "case": "nat_le",
+    "tokens": 512,
+    "decode_tok_s": 25.906807989740702,
+    "request_s": 19.99,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "kimina",
+    "case": "square",
+    "tokens": 512,
+    "decode_tok_s": 22.26071452624451,
+    "request_s": 23.12,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "kimina",
+    "case": "odd_perfect",
+    "tokens": 512,
+    "decode_tok_s": 17.722913587339335,
+    "request_s": 31.87,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "kimina",
+    "case": "erdos195",
+    "tokens": 512,
+    "decode_tok_s": 34.068217906188664,
+    "request_s": 15.4,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "kimina",
+    "case": "erdos629",
+    "tokens": 512,
+    "decode_tok_s": 35.779761076619316,
+    "request_s": 14.99,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "pythagoras",
+    "case": "nat_le",
+    "tokens": 118,
+    "decode_tok_s": 19.993656713357268,
+    "request_s": 6.34,
+    "finish_reason": "stop",
+    "phase": "lean",
+    "lean_s": 18.35,
+    "status": "passed",
+    "detail": "'Benchmark.goal' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "model": "pythagoras",
+    "case": "square",
+    "tokens": 78,
+    "decode_tok_s": 15.040131759367265,
+    "request_s": 5.54,
+    "finish_reason": "stop",
+    "phase": "lean",
+    "lean_s": 18.64,
+    "status": "passed",
+    "detail": "'Benchmark.goal' depends on axioms: [propext]"
+  },
+  {
+    "model": "pythagoras",
+    "case": "odd_perfect",
+    "tokens": 512,
+    "decode_tok_s": 10.46939845028727,
+    "request_s": 55.95,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  },
+  {
+    "model": "pythagoras",
+    "case": "erdos195",
+    "tokens": 350,
+    "decode_tok_s": 12.530692567069632,
+    "request_s": 28.9,
+    "finish_reason": "stop",
+    "phase": "lean",
+    "lean_s": 39.38,
+    "status": "failed",
+    "detail": "<user-home>\\Documents\\ChatGPT\\AI4Math\\work\\kimina-local-test\\pythagoras_erdos195.lean:32:12: error: `ring_nf` made no progress on the goal"
+  },
+  {
+    "model": "pythagoras",
+    "case": "erdos629",
+    "tokens": 512,
+    "decode_tok_s": 9.798073779227117,
+    "request_s": 54.7,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  }
+]

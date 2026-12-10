@@ -1,0 +1,22 @@
+# Solving the Lean 4 Theorem
+
+We need to prove a complex theorem in Lean 4. Let's analyze the structure and see if we can find a way to approach it.
+
+The theorem states that for a natural number `n` and a prime `π` such that `n` is odd, `n` is a perfect square, and `n` is not divisible by 3, if `π` is a prime factor of `n`, then `n` has an odd exponent for `π` in its prime factorization. Additionally, if `n` has a factorization `p_1^{e_1} \cdots p_k^{e_k}` where `e_i` are the exponents, then if `e_i` is even and `e_i \ge 2`, then `n` has at least two factors of 2 in its prime factorization. Finally, if `n` has a factorization `p_1^{e_1} \cdots p_k^{e_k}` where `e_i` are the exponents, then if `n` has at least two factors of 2 in its prime factorization, then `n` is divisible by 4.
+
+Let's think about how to prove this. The theorem is quite complex, so we need to break it down. Let's see if we can find a contradiction or use some properties of prime factorization.
+
+First, we need to understand the assumptions:
+- `n` is odd
+- `n` is a perfect square
+- `n` is not divisible by 3
+- `π` is a prime factor of `n`
+- `Odd (n.factorization π)`
+- `Even (n.factorization p) ∧ 2 ≤ n.factorization p` for all `p ∈ n.primeFactors.erase π`
+- `1 ≤ ((n.primeFactors.erase π).filter (fun p => n.factorization p = 4)).card + ((n.primeFactors.erase π).filter (fun p => 6 ≤ n.factorization p)).card`
+
+From the assumptions, we need to derive that `n` is divisible by 4.
+
+Wait, the theorem is actually quite strange. Let's look at the assumptions again.
+
+We have `n` is odd, `n` is a perfect square, `n` is not divisible by 3. Then `π` is a prime factor of `n`, `Odd (n.factorization π)

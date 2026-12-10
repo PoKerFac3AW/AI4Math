@@ -1,0 +1,17 @@
+PetrowYoungBlueFiniteFieldCoeff.lean:17:62: warning: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ofFn_eq_sum_monomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueFiniteFieldCoeff.lean:26:134: warning: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadNodes, quadChars, Fin.prod_univ_four, quad, map_mul, MulChar.inv_apply_eq_inv', div_eq_mul_inv,
+    sub_eq_add_neg, add_comm, mul_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungField.quartic_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungField.monic_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

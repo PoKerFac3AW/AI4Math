@@ -1,0 +1,9 @@
+PetrowYoungBlueFiniteFieldTraceRatio.lean:27:46: warning: This simp argument is unused:
+  MulChar.inv_apply_eq_inv'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.prod_univ_four, quadNodes, quadChars, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, div_eq_mul_inv, mul_inv_rev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungStepanov.trace_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

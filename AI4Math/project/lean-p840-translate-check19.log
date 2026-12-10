@@ -1,0 +1,1 @@
+'PM840.separatedTranslates_excludesCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]

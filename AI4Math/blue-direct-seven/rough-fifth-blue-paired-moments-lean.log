@@ -1,0 +1,3 @@
+'RoughFifthSwitch.blue_paired_model_two_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_paired_moment_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_joint_paired_models_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+[
+  {
+    "model": "known",
+    "case": "nat_le",
+    "status": "passed",
+    "lean_s": 19.43141459999606,
+    "detail": "'Benchmark.goal' depends on axioms: [propext, Quot.sound]"
+  },
+  {
+    "model": "known",
+    "case": "square",
+    "status": "passed",
+    "lean_s": 20.447417899995344,
+    "detail": "'Benchmark.goal' depends on axioms: [propext]"
+  },
+  {
+    "model": "kimina_extended",
+    "case": "square",
+    "tokens": 496,
+    "decode_tok_s": 14.290528523505191,
+    "request_s": 35.22,
+    "finish_reason": "stop",
+    "phase": "lean",
+    "lean_s": 39.71,
+    "status": "passed",
+    "detail": "'Benchmark.goal' depends on axioms: [propext]"
+  },
+  {
+    "model": "kimina_extended",
+    "case": "odd_perfect",
+    "tokens": 1536,
+    "decode_tok_s": 19.428585922712404,
+    "request_s": 82.04,
+    "finish_reason": "length",
+    "phase": "extraction",
+    "status": "failed",
+    "detail": "empty, incomplete, or unsupported tactic output"
+  }
+]

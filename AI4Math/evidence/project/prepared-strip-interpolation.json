@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-goldbach-alpoge-route-ratios-explicit-strip-interpolation",
+    "module": "Conjectures.Goldbach.AlpogeRouteRatiosExplicitStripInterpolation",
+    "file": "lean/Conjectures/Goldbach/AlpogeRouteRatiosExplicitStripInterpolation.lean",
+    "statement": "∀ (f : ℂ → ℂ) (h rate T A B R : ℝ) (m : ℕ),\n  0 < h → 0 < rate → 0 ≤ T → 0 < A → 0 < B → 0 < R →\n  ContinuousOn f {z : ℂ | 0 ≤ z.re ∧ z.re ≤ h} →\n  DifferentiableOn ℂ f {z : ℂ | 0 < z.re ∧ z.re < h} →\n  (∀ z : ℂ, 0 ≤ z.re → z.re ≤ h →\n    ‖f z‖ ≤ B*(1+|z.im|)^m) →\n  (∀ y : ℝ, |y| ≤ T → ‖f ((y : ℂ)*Complex.I)‖ ≤ A) →\n  (∀ y : ℝ, ‖f ((h : ℂ)+(y : ℂ)*Complex.I)‖ ≤ R*(1+|y|)^m) →\n  let P : ℝ := (2 : ℝ)^m * (1+((m : ℝ)/(Real.exp 1*rate))^((m : ℝ)/2))\n  ∀ x : ℝ, 0 ≤ x → x ≤ h →\n    ‖f (x : ℂ)‖ ≤ Real.exp (-rate*x^2) *\n      (max A (B*P*Real.exp (-rate*T^2/2)))^(1-x/h) *\n      (R*P*Real.exp (rate*h^2))^(x/h)",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.Goldbach.AlpogeRouteRatiosExplicitStripInterpolation : (∀ (f : ℂ → ℂ) (h rate T A B R : ℝ) (m : ℕ),\n  0 < h → 0 < rate → 0 ≤ T → 0 < A → 0 < B → 0 < R →\n  ContinuousOn f {z : ℂ | 0 ≤ z.re ∧ z.re ≤ h} →\n  DifferentiableOn ℂ f {z : ℂ | 0 < z.re ∧ z.re < h} →\n  (∀ z : ℂ, 0 ≤ z.re → z.re ≤ h →\n    ‖f z‖ ≤ B*(1+|z.im|)^m) →\n  (∀ y : ℝ, |y| ≤ T → ‖f ((y : ℂ)*Complex.I)‖ ≤ A) →\n  (∀ y : ℝ, ‖f ((h : ℂ)+(y : ℂ)*Complex.I)‖ ≤ R*(1+|y|)^m) →\n  let P : ℝ := (2 : ℝ)^m * (1+((m : ℝ)/(Real.exp 1*rate))^((m : ℝ)/2))\n  ∀ x : ℝ, 0 ≤ x → x ≤ h →\n    ‖f (x : ℂ)‖ ≤ Real.exp (-rate*x^2) *\n      (max A (B*P*Real.exp (-rate*T^2/2)))^(1-x/h) *\n      (R*P*Real.exp (rate*h^2))^(x/h)) := by\n  sorry\n"
+}

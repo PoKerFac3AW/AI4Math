@@ -1,0 +1,5 @@
+'RoughFifthSwitch.switchCount_model_plus_long_subHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.switchCount_model_plus_long_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.roughWindow_mass_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_signed_upper_iff_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.red_signed_upper_iff_long' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'RoughFifthSwitch.shortPrimeActual_model_subHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.central_primePrefixError_bv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.shortPrimeActual_model_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]

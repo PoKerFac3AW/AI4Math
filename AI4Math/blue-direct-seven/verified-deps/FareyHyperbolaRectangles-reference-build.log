@@ -1,0 +1,194 @@
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:141:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:379:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:563:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:669:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:696:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:704:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:711:22: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:739:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:1255:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:1257:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2405:11: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2412:11: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2551:8: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_add, coeff_X_pow, coeff_X, hp1] at hm hp'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2551:19: warning: This simp argument is unused:
+  coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_sub, coeff_X_pow, coeff_X, hp1] at hm hp'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2748:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:2770:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3123:67: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3311:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3329:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3330:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3331:6: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3377:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3377:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3381:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3381:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3401:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3655:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3655:46: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3659:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3663:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3663:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3690:33: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3693:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3758:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3774:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3778:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3779:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3783:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:3940:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:4089:28: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:4250:28: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:4376:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:4464:6: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:4464:16: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:5256:8: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵s̵e̵t̵.̵prod_le_prod'̵
+<user-home>\Documents\ChatGPT\AI4Math\work\BlueDirectSeven\petrow-young\lean\Conjectures\Goldbach\FareyHyperbolaRectangles.lean:6163:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

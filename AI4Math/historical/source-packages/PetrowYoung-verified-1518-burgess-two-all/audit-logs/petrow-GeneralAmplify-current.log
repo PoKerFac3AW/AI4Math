@@ -1,0 +1,2 @@
+'PetrowYoungGeneral.amplifiedQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungGeneral.momentQ' depends on axioms: [propext, Classical.choice, Quot.sound]

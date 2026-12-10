@@ -1,0 +1,26 @@
+{
+  "verification": {
+    "job_id": "vj_8a47bb23e5fa4dbcad8a9aafb71e5c5c",
+    "status": "DONE",
+    "pending": false,
+    "operation": "verify_draft",
+    "node_id": "rh_central_zero_density_sum_core",
+    "node_version": 1,
+    "submission_id": "codex-central-zero-height-cutoffs-draft-9-20261210",
+    "result": {
+      "ok": true,
+      "guard_ok": true,
+      "errors": [],
+      "lean_error_digest": "",
+      "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+      "duration_ms": 15471,
+      "compiler_checked": true,
+      "diagnostic": "",
+      "retryable": false,
+      "submission_id": "codex-central-zero-height-cutoffs-draft-9-20261210"
+    }
+  },
+  "checkpoint": {
+    "saved": true
+  }
+}

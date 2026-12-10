@@ -1,0 +1,4 @@
+'RoughFifthSwitch.blue_reverse_short_model_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_short_official_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_reverse_count_minus_main_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_two_kernel_abel' depends on axioms: [propext, Classical.choice, Quot.sound]

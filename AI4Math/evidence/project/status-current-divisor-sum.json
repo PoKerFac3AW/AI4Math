@@ -1,0 +1,12 @@
+{
+  "gap": "L-goldbach-alpoge-route-parity-divisor-sum-one-sided",
+  "kind": "prove",
+  "state": "accepted",
+  "verdict": "ACCEPTED",
+  "points": 6,
+  "submission_id": "f467485a229825621d11ac882230de38451a824e",
+  "submitted_at": 1796824739,
+  "checking_at": 1796824740,
+  "diagnostic": "ACCEPTED: authoritative Leck/Lean verification succeeded; queued for proof merge train.",
+  "ci_stage": "accepted"
+}

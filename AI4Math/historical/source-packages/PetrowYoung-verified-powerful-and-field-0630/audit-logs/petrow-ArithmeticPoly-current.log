@@ -1,0 +1,13 @@
+PetrowYoungBlueArithmeticPoly.lean:11:0: warning: automatically included section variable(s) unused in theorem `PetrowYoungDirichletPoly.arithmetic_collisions`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PetrowYoungBlueArithmeticPoly.lean:54:0: warning: automatically included section variable(s) unused in theorem `PetrowYoungDirichletPoly.asUnit_coe`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'PetrowYoungDirichletPoly.arithmetic_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]

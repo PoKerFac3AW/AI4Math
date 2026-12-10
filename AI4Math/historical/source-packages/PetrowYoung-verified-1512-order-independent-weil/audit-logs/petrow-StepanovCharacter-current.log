@@ -1,0 +1,1 @@
+'PetrowYoungStepanov.character_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

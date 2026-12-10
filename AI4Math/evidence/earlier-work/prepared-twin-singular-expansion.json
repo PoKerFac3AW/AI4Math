@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-twin-primes-lee-singular-series-dirichlet-expansion",
+    "module": "Conjectures.TwinPrimes.LeeSingularSeriesDirichletExpansion",
+    "file": "lean/Conjectures/TwinPrimes/LeeSingularSeriesDirichletExpansion.lean",
+    "statement": "by\n  classical\n  exact let S := fun h : ℕ => (2 : ℝ) * (∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 1)^2 else 1) *\n      ∏ p ∈ h.primeFactors.filter (fun p => 2 < p), ((p : ℝ) - 1) / ((p : ℝ) - 2)\n    ∀ z : ℂ, 1<z.re →\n      let rhs := (2:ℂ)^(1-z)*(∏' p : ℕ, if Nat.Prime p ∧ 2<p then\n        (1-1/((p:ℂ)-1)^2)*(1+(p:ℂ)^(-z)/((p:ℂ)-2)) else 1)*riemannZeta z\n      HasSum (fun h : ℕ => if 0<h ∧ Even h then (S h:ℂ)*(h:ℂ)^(-z) else 0) rhs",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.TwinPrimes.LeeSingularSeriesDirichletExpansion : (by\n  classical\n  exact let S := fun h : ℕ => (2 : ℝ) * (∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 1)^2 else 1) *\n      ∏ p ∈ h.primeFactors.filter (fun p => 2 < p), ((p : ℝ) - 1) / ((p : ℝ) - 2)\n    ∀ z : ℂ, 1<z.re →\n      let rhs := (2:ℂ)^(1-z)*(∏' p : ℕ, if Nat.Prime p ∧ 2<p then\n        (1-1/((p:ℂ)-1)^2)*(1+(p:ℂ)^(-z)/((p:ℂ)-2)) else 1)*riemannZeta z\n      HasSum (fun h : ℕ => if 0<h ∧ Even h then (S h:ℂ)*(h:ℂ)^(-z) else 0) rhs) := by\n  sorry\n"
+}

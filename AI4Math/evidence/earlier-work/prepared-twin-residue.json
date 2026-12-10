@@ -1,0 +1,11 @@
+{
+  "gap": {
+    "id": "L-twin-primes-fq-quadratic-residue-cancellation",
+    "module": "Conjectures.TwinPrimes.FqQuadraticResidueCancellation",
+    "file": "lean/Conjectures/TwinPrimes/FqQuadraticResidueCancellation.lean",
+    "statement": "∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n  (∑ b ∈ Finset.univ.filter (fun b : F => b ≠ 0),\n    (((Finset.univ.filter (fun c : F => c ^ 2 = b)).card : ℤ) - 1)) = 0",
+    "plain_statement": {},
+    "imports": []
+  },
+  "template": "import Mathlib\n\ntheorem Conjectures.TwinPrimes.FqQuadraticResidueCancellation : (∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n  (∑ b ∈ Finset.univ.filter (fun b : F => b ≠ 0),\n    (((Finset.univ.filter (fun c : F => c ^ 2 = b)).card : ℤ) - 1)) = 0) := by\n  sorry\n"
+}

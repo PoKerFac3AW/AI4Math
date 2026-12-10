@@ -1,0 +1,9 @@
+PetrowYoungBlueHighHasseWeights.lean:39:10: warning: This simp argument is unused:
+  coeff_monomial_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungHigh.shifted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungHigh.wt_side' depends on axioms: [propext, Classical.choice, Quot.sound]

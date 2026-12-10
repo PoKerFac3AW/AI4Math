@@ -1,0 +1,1 @@
+Private delta for Petrow-323-critical-line-bridge-compiled.zip; frozen_weyl_from_size has one UNPROVED arithmetic size input. No official submission or full proof of task 323. Three transitive axiom results in frozen-audit.log; all standard only.

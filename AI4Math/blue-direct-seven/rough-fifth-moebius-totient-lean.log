@@ -1,0 +1,5 @@
+'RoughFifthSwitch.moebiusTotientCorrection_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.divideByIndex_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusTotient_eq_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusTotientCorrection_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.moebiusTotientCorrection_local_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

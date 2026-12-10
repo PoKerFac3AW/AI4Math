@@ -1,0 +1,2 @@
+'RoughFifthSwitch.blue_window_comparable_to_singular_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_official_upper_iff_sieve_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

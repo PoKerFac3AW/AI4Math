@@ -1,0 +1,27 @@
+{
+  "verification": {
+    "job_id": "vj_f1973696e0264939897074954600e707",
+    "status": "DONE",
+    "pending": false,
+    "operation": "verify_draft",
+    "node_id": "rh_central_zero_density_sum_core",
+    "node_version": 1,
+    "submission_id": "codex-central-zero-raw-cutoff-assembled-9-20261210",
+    "result": {
+      "ok": true,
+      "guard_ok": true,
+      "errors": [],
+      "lean_error_digest": "",
+      "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+      "duration_ms": 21263,
+      "compiler_checked": true,
+      "diagnostic": "",
+      "retryable": false,
+      "submission_id": "codex-central-zero-raw-cutoff-assembled-9-20261210"
+    }
+  },
+  "checkpoint": {
+    "saved": true,
+    "submission_id": "codex-central-zero-raw-cutoff-phase-checkpoint-9-20261210"
+  }
+}

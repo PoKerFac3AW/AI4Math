@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "job_id": "vj_c43e5f6d52444c03aaf1e50f9ac6ea54",
+      "status": "DONE",
+      "pending": false,
+      "operation": "verify_draft",
+      "node_id": "micro_dc2854a32de141e791c542a7cf3c265d_1",
+      "node_version": 1,
+      "submission_id": "codex-p329-bounded-windows-v2-draft-27-20261210",
+      "result": {
+        "ok": true,
+        "guard_ok": true,
+        "errors": [],
+        "lean_error_digest": "",
+        "verifiable_fact": "Lean elaborated a draft with placeholders permitted",
+        "duration_ms": 7754,
+        "compiler_checked": true,
+        "diagnostic": "",
+        "retryable": false,
+        "submission_id": "codex-p329-bounded-windows-v2-draft-27-20261210"
+      }
+    }
+  ]
+}

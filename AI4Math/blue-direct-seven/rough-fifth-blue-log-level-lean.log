@@ -1,0 +1,4 @@
+'RoughFifthSwitch.central_primePrefixError_bv_logLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.rpow_eventually_le_blueLogLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_count_main_logLevel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_official_upper_iff_middle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
