@@ -1,0 +1,3 @@
+'RoughFifthSwitch.blue_large_outer_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_outer_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_outer_residue_classes' depends on axioms: [propext, Classical.choice, Quot.sound]

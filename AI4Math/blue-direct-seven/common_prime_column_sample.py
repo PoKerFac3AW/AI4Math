@@ -69,9 +69,11 @@ def batch_statistics(n, incidences, lower, upper):
             "largest_positive_endpoint_count": max_endpoint, "largest_positive_rectangle_count": max_prefix}
 
 
-def enumerate_columns(n, batches=()):
+def enumerate_columns(n, batches=(), outer_factors=()):
     if n < 256 or n % 2:
         raise ValueError("Expected an even N at least 256.")
+    if any(j < 1 for j in outer_factors):
+        raise ValueError("Outer-prime factors must be positive integers.")
     d = isqrt(isqrt(n))
     with localcontext() as ctx:
         ctx.prec = 60
@@ -89,6 +91,8 @@ def enumerate_columns(n, batches=()):
     examples = {}
     incidences = []
     counts = Counter()
+    comparable = Counter()
+    reconstructed = Counter()
     for u in primes[bisect_left(primes, first_u):bisect_right(primes, d)]:
         if gcd(u, n) != 1:
             continue
@@ -124,7 +128,16 @@ def enumerate_columns(n, batches=()):
                 else:
                     continue
                 counts[("positive_rows","negative_rows")[sign]] += 1
+                if sign == 0:
+                    for j in outer_factors:
+                        if any(r > d and w <= j*r and r <= j*w for r in powers):
+                            comparable[j] += 1
                 for r in powers:
+                    if outer_factors and r > d and 2*w <= r:
+                        residue = n * pow(r, -1, a) % a
+                        if residue != reflected//r or w != (n-r*residue)//a:
+                            raise ArithmeticError("Reconstructed large-prime incidence differs from the row.")
+                        reconstructed[sign] += 1
                     if r > d and batches:
                         incidences.append((r, reflected, 1 if sign == 0 else -1))
                     if r <= d or 3*r*d*d < 2*n:
@@ -134,6 +147,9 @@ def enumerate_columns(n, batches=()):
                         examples.setdefault(r, (u,v,w,reflected,reflected//r))
     one_sided = sorted(r for r,(t,v) in support.items() if t and not v)
     return {"N":n,"D":d,"small_prime_limit":y,"lower_product_width":width,"upper_crossing_depth":depth,
+            "comparable_positive_rows_by_factor": {j: comparable[j] for j in outer_factors},
+            "reconstructed_incidences_r_at_least_twice_w": (
+                {"positive": reconstructed[0], "negative": reconstructed[1]} if outer_factors else None),
             "batches": [batch_statistics(n, incidences, lower, upper) for lower,upper in batches],
             **counts,"nonempty_high_columns":len(support),"high_columns_with_positive_rows_and_no_negative_rows":len(one_sided),
             "first_exact_witness": ({"r":one_sided[0],"positive_rows":support[one_sided[0]][0],"negative_rows":0,
@@ -144,5 +160,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("N", type=int, nargs="?", default=2**28)
     parser.add_argument("--batch", type=int, nargs=2, action="append", default=[], metavar=("LOW", "HIGH"))
+    parser.add_argument("--outer-factor", type=int, action="append", default=[], metavar="J")
     args = parser.parse_args()
-    print(json.dumps(enumerate_columns(args.N, args.batch), indent=2))
+    print(json.dumps(enumerate_columns(args.N, args.batch, sorted(set(args.outer_factor))), indent=2))

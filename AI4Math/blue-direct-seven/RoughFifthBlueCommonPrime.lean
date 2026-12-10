@@ -238,7 +238,7 @@ theorem blue_frozen_iff_common_prime_balance :
 
 /-- For m=(N-uvw)/r up to D², the positive columns have m=pq exactly.
 The cofactor cannot contain a further prime without passing D². -/
-theorem blue_positive_column_small_cofactor {N r : ℕ} {t : Triple}
+private theorem positive_small_cofactor_data {N r : ℕ} {t : Triple}
     (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N)) (hr : r.Prime)
     (hDr : reverseLevel N < r) (hdr : r ∣ reflected N t)
     (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N))
@@ -246,7 +246,7 @@ theorem blue_positive_column_small_cofactor {N r : ℕ} {t : Triple}
     let D := reverseLevel N
     let m := reflected N t / r
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ q ≤ D ∧ p*smallPrimeLimit D < q ∧
-      D < m ∧ m=p*q ∧ product t+m*r=N := by
+      D < m ∧ m=p*q ∧ product t+m*r=N ∧ smallPrimeProduct (reflected N t) D=m := by
   classical
   let n := reflected N t
   let m := n/r
@@ -284,7 +284,19 @@ theorem blue_positive_column_small_cofactor {N r : ℕ} {t : Triple}
     exact hgt.not_ge hsmall
   have hmeq : m=p*q := by simpa only [hk1,mul_one] using hk
   have hline : product t+m*r=N := by rw [hnr]; dsimp [n,reflected] at hn0 ⊢; omega
-  exact ⟨p,q,hp,hq,hpq,hqD,hfar,hcross.trans_eq hmeq.symm,hmeq,hline⟩
+  exact ⟨p,q,hp,hq,hpq,hqD,hfar,hcross.trans_eq hmeq.symm,hmeq,hline,hrad.trans hmeq.symm⟩
+
+theorem blue_positive_column_small_cofactor {N r : ℕ} {t : Triple}
+    (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N)) (hr : r.Prime)
+    (hDr : reverseLevel N < r) (hdr : r ∣ reflected N t)
+    (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N))
+    (hsmall : reflected N t / r ≤ (reverseLevel N)^2) :
+    let D := reverseLevel N
+    let m := reflected N t / r
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ q ≤ D ∧ p*smallPrimeLimit D < q ∧
+      D < m ∧ m=p*q ∧ product t+m*r=N := by
+  obtain ⟨p,q,hp,hq,hlt,hqD,hfar,hcross,hm,hline,_⟩ := positive_small_cofactor_data ht hr hDr hdr hcut hsmall
+  exact ⟨p,q,hp,hq,hlt,hqD,hfar,hcross,hm,hline⟩
 
 /-- On the negative side the same cofactor interval contains only primes. -/
 theorem blue_negative_column_small_cofactor {N r : ℕ} {S : Finset Triple} {t : Triple}
@@ -652,5 +664,324 @@ theorem blue_split_common_prime_balance :
   rw [← hsplit,hneg,sub_eq_add_neg]
 
 #print axioms blue_split_common_prime_balance
+
+/-- Actual surviving positive rows in a multiplicative interval for pq. -/
+noncomputable def movingProductRowsAt (N H B : ℕ) : Finset Triple :=
+  let D := reverseLevel N
+  (twoVisibleCrossings N (afterCloseTwoVisible N)).filter fun t =>
+    let b := smallPrimeProduct (reflected N t) D
+    b ≤ H ∧ H < B*b
+
+noncomputable def movingProductRows (N H : ℕ) : Finset Triple :=
+  movingProductRowsAt N H (lowerProductWidth (reverseLevel N))
+
+theorem blue_moving_product_rows_negligible (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ H : ℕ,
+      ((movingProductRows N H).card:ℝ) ≤ ε*((roughWindow N).card:ℝ) := by
+  classical
+  let K : ℝ := 16*1152*16402
+  filter_upwards [two_visible_sector_card,blue_moving_multiplier_cover K ε (by norm_num [K]) hε]
+    with N hsec hcover he H
+  obtain ⟨P,hm,hrec⟩ := hcover he H
+  let A := movingProductRows N H
+  have hs : A ⊆ switchBox N (blueCut N) := (filter_subset ..).trans
+    ((filter_subset ..).trans ((remaining_box N).trans sdiff_subset))
+  refine (hsec he A hs P ?_).trans hrec
+  intro t ht
+  obtain ⟨hT,hl,hu⟩ := mem_filter.mp ht
+  obtain ⟨p,q,hp,hq,hlt,hqD,hcross,hsmall,_,hrad⟩ := crossing_survives hT
+  exact ⟨p,q,hp,hq,hlt,hqD,hrad,hm t (hs ht) p q hp hq hlt hqD hcross hsmall (hrad ▸ hl) (hrad ▸ hu)⟩
+
+private theorem high_batch_card {N A J B : ℕ} (hN : 4 ≤ N)
+    (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N)) (hA : 0 < A)
+    (hhigh : 2*N ≤ 3*A*(reverseLevel N)^2) (hJ : 2*J ≤ B)
+    {P : Finset ℕ} (hP : P ⊆ (Nat.primesLE N).filter (reverseLevel N < ·))
+    (hI : ∀ r ∈ P, A ≤ r ∧ r ≤ J*A) :
+    (∑ r ∈ P,largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N))) ≤
+      ((movingProductRowsAt N (2*N/(3*A)) B).card:ℝ) := by
+  classical
+  let D := reverseLevel N
+  let R := (Nat.primesLE N).filter (D < ·)
+  let T := twoVisibleCrossings N (afterCloseTwoVisible N)
+  let H := 2*N/(3*A)
+  let C := movingProductRowsAt N H B
+  have inc {r : ℕ} (hr : r ∈ P) {t : Triple} (ht : t ∈ T) (hd : r ∣ reflected N t) : t ∈ C := by
+    let n := reflected N t
+    let m := n/r
+    obtain ⟨hlo,hhi⟩ := central (mem_filter.mp ht).1
+    obtain ⟨hAr,hrJ⟩ := hI r hr
+    obtain ⟨hpr,hDr⟩ := mem_filter.mp (hP hr)
+    have hnr : m*r=n := Nat.div_mul_cancel hd
+    have h3A : 0 < 3*A := Nat.mul_pos (by decide) hA
+    have hl : m*(3*A) ≤ 2*N := calc
+      _ = 3*(m*A) := by ring
+      _ ≤ 3*(m*r) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left m hAr)
+      _ ≤ _ := by rw [hnr]; exact hhi.le
+    have hmH : m ≤ H := (Nat.le_div_iff_mul_le h3A).mpr hl
+    have hHD : H ≤ D^2 := (Nat.div_le_div_right hhigh).trans_eq (by
+      rw [Nat.mul_comm (3*A),Nat.mul_div_cancel _ h3A])
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,hvis⟩ :=
+      positive_small_cofactor_data ht (Nat.prime_of_mem_primesLE hpr) hDr hd hcut (hmH.trans hHD)
+    have hup : H < B*m := (Nat.div_lt_iff_lt_mul h3A).mpr (calc
+      2*N < 2*(3*n) := Nat.mul_lt_mul_of_pos_left hlo (by decide)
+      _ = 6*(m*r) := by rw [← hnr]; ring
+      _ ≤ 6*(m*(J*A)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left m hrJ)
+      _ = (2*J)*(m*(3*A)) := by ring
+      _ ≤ B*(m*(3*A)) := Nat.mul_le_mul_right _ hJ
+      _ = _ := by ring)
+    exact mem_filter.mpr ⟨ht,hvis.symm ▸ hmH,hvis.symm ▸ hup⟩
+  have hsame (r : ℕ) (hr : r ∈ P) : largePrimeColumn N r T = largePrimeColumn N r C := by
+    have eq : T.filter (fun t => r ∣ reflected N t) = C.filter (fun t => r ∣ reflected N t) := by
+      ext t
+      constructor
+      · intro ht
+        obtain ⟨ht,hd⟩ := mem_filter.mp ht
+        exact mem_filter.mpr ⟨inc hr ht hd,hd⟩
+      · intro ht
+        obtain ⟨ht,hd⟩ := mem_filter.mp ht
+        exact mem_filter.mpr ⟨(mem_filter.mp ht).1,hd⟩
+    simp only [largePrimeColumn,eq]
+  have hn (r) : 0 ≤ largePrimeColumn N r C := sum_nonneg (fun t _ =>
+    div_nonneg (Real.log_natCast_nonneg _) (Real.log_natCast_nonneg _))
+  calc
+    _ = ∑ r ∈ P,largePrimeColumn N r C := sum_congr rfl hsame
+    _ ≤ ∑ r ∈ R,largePrimeColumn N r C := sum_le_sum_of_subset_of_nonneg hP (fun r _ _ => hn r)
+    _ ≤ (C.card:ℝ) := by
+      rw [sum_large_prime_columns]
+      have term (t : Triple) (ht : t ∈ C) :
+          (∑ r ∈ R.filter (· ∣ reflected N t), Real.log (r:ℝ))/Real.log (reflected N t:ℝ) ≤ 1 := by
+        have hT : t ∈ T := (mem_filter.mp ht).1
+        let n := reflected N t
+        have hcent := (central (mem_filter.mp hT).1).1
+        have h2 : 1 < n := by change N < 3*n at hcent; omega
+        have hpos := Nat.zero_lt_one.trans h2
+        rw [large_prime_logs (crossing_squarefree hT hcut) hpos (Nat.sub_le ..)]
+        apply (div_le_one (Real.log_pos (by exact_mod_cast h2))).mpr
+        by_cases hz : n / smallPrimeProduct n D = 0
+        · change Real.log ((n / smallPrimeProduct n D:ℕ):ℝ) ≤ Real.log (n:ℝ)
+          rw [hz,Nat.cast_zero,Real.log_zero]
+          exact Real.log_natCast_nonneg n
+        · exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero hz)
+            (by exact_mod_cast Nat.div_le_self n (smallPrimeProduct n D))
+      simpa only [sum_const,nsmul_eq_mul,mul_one] using sum_le_sum (s:=C) term
+
+/-- A moving high interval may have diverging multiplicative width. -/
+theorem blue_moving_high_batch_negligible (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ A J : ℕ, 0 < A →
+      2*N ≤ 3*A*(reverseLevel N)^2 → 2*J ≤ lowerProductWidth (reverseLevel N) →
+      ∀ P ⊆ (Nat.primesLE N).filter (reverseLevel N < ·),
+        (∀ r ∈ P, A ≤ r ∧ r ≤ J*A) →
+        (∑ r ∈ P,largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N))) ≤
+          ε*((roughWindow N).card:ℝ) := by
+  filter_upwards [blue_moving_product_rows_negligible ε hε,blue_square_cut_le_small_prime_limit,
+    eventually_ge_atTop (4:ℕ)] with N hrows hcut hN he A J hA hhigh hJ P hP hI
+  exact (high_batch_card hN hcut.1 hA hhigh hJ hP hI).trans (hrows he _)
+
+/-- Uniform on a polynomially wide band. The k-dependent saving is explicit
+and its constant is independent of N, k and the location of the band. -/
+theorem blue_high_power_band_bound :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ k A J : ℕ, 2 ≤ k → 0 < A → 0 < J →
+      2*N ≤ 3*A*(reverseLevel N)^2 → (2*J)^(k*k) ≤ reverseLevel N →
+      ∀ P ⊆ (Nat.primesLE N).filter (reverseLevel N < ·), (∀ r ∈ P, A ≤ r ∧ r ≤ J*A) →
+        (∑ r ∈ P,largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N))) ≤
+          ((16*1152*16402*6400)/(k:ℝ))*blueSingularScale N := by
+  classical
+  filter_upwards [two_visible_sector_card,blue_square_cut_le_small_prime_limit,eventually_ge_atTop (4:ℕ)]
+    with N hsec hcut hN he k A J hk hA hJ hhigh hwidth P hP hI
+  let H := 2*N/(3*A)
+  let B := 2*J
+  let C := movingProductRowsAt N H B
+  obtain ⟨Q,hmem,hrec⟩ := blue_power_window_cover (H:=H) (show 1<N by omega) hk (show 2≤B by dsimp [B]; omega) hwidth
+  have hs : C ⊆ switchBox N (blueCut N) := (filter_subset ..).trans
+    ((filter_subset ..).trans ((remaining_box N).trans sdiff_subset))
+  have hc := hsec he C hs Q (by
+    intro t ht
+    obtain ⟨hT,hlo,hhi⟩ := mem_filter.mp ht
+    obtain ⟨p,q,hp,hq,hlt,hqD,hcross,_,_,hrad⟩ := crossing_survives hT
+    exact ⟨p,q,hp,hq,hlt,hqD,hrad,hmem t (hs ht) p q hp hq hlt hqD hcross (hrad ▸ hlo) (hrad ▸ hhi)⟩)
+  have hsg : 0 ≤ blueSingularScale N := by
+    have hl : 0 ≤ singularFactor N := by
+      apply prod_nonneg
+      intro p hp
+      have h : 2 < (p:ℝ) := by exact_mod_cast (mem_filter.mp hp).2
+      exact div_nonneg (by linarith) (by linarith)
+    unfold blueSingularScale
+    positivity
+  refine (high_batch_card hN hcut.1 hA hhigh (le_refl B) hP hI).trans (hc.trans ?_)
+  apply mul_le_mul_of_nonneg_right _ hsg
+  exact (mul_le_mul_of_nonneg_left hrec (by norm_num : (0:ℝ) ≤ 16*1152*16402)).trans_eq (by ring)
+
+theorem blue_high_power_band_official (ε : ℝ) (hε : 0 < ε) :
+    ∃ k : ℕ, 2 ≤ k ∧ ∀ᶠ N : ℕ in atTop, Even N → ∀ A J : ℕ, 0 < A → 0 < J →
+      2*N ≤ 3*A*(reverseLevel N)^2 → (2*J)^(k*k) ≤ reverseLevel N →
+      ∀ P ⊆ (Nat.primesLE N).filter (reverseLevel N < ·), (∀ r ∈ P, A ≤ r ∧ r ≤ J*A) →
+        (∑ r ∈ P,largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N))) ≤
+          ε*((roughWindow N).card:ℝ) := by
+  obtain ⟨c,_,hc,_,hwin⟩ := blue_window_comparable_to_singular_scale
+  let K : ℝ := 16*1152*16402*6400
+  obtain ⟨k,hk⟩ := exists_nat_ge (max 2 (K/(ε*c)))
+  have hk₂ : 2 ≤ k := by exact_mod_cast (le_max_left ..).trans hk
+  have hk₀ : (0:ℝ) < k := by exact_mod_cast (show 0<k by omega)
+  have hcoef : K/(k:ℝ) ≤ ε*c := (div_le_iff₀ hk₀).mpr (by
+    simpa only [mul_comm] using (div_le_iff₀ (mul_pos hε hc)).mp ((le_max_right ..).trans hk))
+  refine ⟨k,hk₂,?_⟩
+  filter_upwards [blue_high_power_band_bound,hwin] with N hb hw he A J hA hJ hh hh' P hP hI
+  have h := hb he k A J hk₂ hA hJ hh hh' P hP hI
+  have hn : 0 ≤ ∑ r ∈ P,largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N)) :=
+    sum_nonneg (fun r _ => sum_nonneg (fun t _ => div_nonneg (Real.log_natCast_nonneg _) (Real.log_natCast_nonneg _)))
+  have hs := nonneg_of_mul_nonneg_right (hn.trans h) (div_pos (by norm_num : 0<K) hk₀)
+  exact h.trans ((mul_le_mul_of_nonneg_right hcoef hs).trans
+    (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (hw he).1 hε.le))
+
+#print axioms blue_moving_product_rows_negligible
+#print axioms blue_moving_high_batch_negligible
+#print axioms blue_high_power_band_bound
+#print axioms blue_high_power_band_official
+
+/-- Positive crossing rows whose original third prime w is within factor J
+of some large prime divisor r of the reflected integer. -/
+noncomputable def comparableOuterRows (N J : ℕ) : Finset Triple := by
+  classical
+  exact (twoVisibleCrossings N (afterCloseTwoVisible N)).filter fun t =>
+    ∃ r : ℕ, r.Prime ∧ reverseLevel N < r ∧ r ∣ reflected N t ∧
+      t.2.2 ≤ J*r ∧ r ≤ J*t.2.2
+
+private theorem cofactor_window_below_square (J : ℕ) :
+    ∀ᶠ N : ℕ in atTop, ∀ t ∈ switchBox N (blueCut N),
+      (2*J)*(t.1*t.2.1) ≤ (reverseLevel N)^2 := by
+  classical
+  filter_upwards [level_grows.eventually_ge_atTop ((2*J)^12*2^20+1)] with N hD t ht
+  let D := reverseLevel N
+  let a := t.1*t.2.1
+  have h₀ : 0 < D := by change (2*J)^12*2^20+1 ≤ D at hD; omega
+  have hfl := Nat.lt_floor_add_one ((N:ℝ)^(1/4:ℝ))
+  change (N:ℝ)^(1/4:ℝ) < (D:ℝ)+1 at hfl
+  have hpow := pow_lt_pow_left₀ hfl (Real.rpow_nonneg (Nat.cast_nonneg _) _) (by decide : 4 ≠ 0)
+  rw [← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg N)] at hpow
+  norm_num at hpow
+  have hN : N ≤ (2*D)^4 := (show N < (D+1)^4 by exact_mod_cast hpow).le.trans
+    (Nat.pow_le_pow_left (by omega) 4)
+  have ha : a^12 ≤ N^5 := (mem_filter.mp ht).2.2.2.1.2.2
+  have hcoef : (2*J)^12*2^20 ≤ D^4 := (Nat.le_of_succ_le hD).trans (Nat.le_self_pow (by decide : 4≠0) D)
+  have h : ((2*J)*a)^12 ≤ (D^2)^12 := calc
+    _ = (2*J)^12*a^12 := mul_pow ..
+    _ ≤ (2*J)^12*((2*D)^4)^5 := Nat.mul_le_mul_left _ (ha.trans (Nat.pow_le_pow_left hN 5))
+    _ = ((2*J)^12*2^20)*D^20 := by ring
+    _ ≤ D^4*D^20 := Nat.mul_le_mul_right _ hcoef
+    _ = _ := by ring
+  exact le_of_not_gt (fun hh => (Nat.pow_lt_pow_left hh (by decide : 12≠0)).not_ge h)
+
+/-- The whole row-dependent diagonal is negligible for each fixed multiplicative
+width. The statement includes its original signed long weight. -/
+theorem blue_comparable_outer_negligible (J : ℕ) (hJ : 0 < J) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, Even N →
+      let C := comparableOuterRows N J
+      let W := ∑ t ∈ C,reverseTailRow (reflected N t) (reverseLevel N)
+      0 ≤ W ∧ W ≤ (C.card:ℝ) ∧ (C.card:ℝ) ≤ ε*((roughWindow N).card:ℝ) := by
+  classical
+  obtain ⟨c,_,hc,_,hscale⟩ := blue_window_comparable_to_singular_scale
+  let K : ℝ := 16*1152*16402*6400
+  let B := (2*J)^2
+  obtain ⟨k,hk⟩ := exists_nat_ge (max 2 (K/(ε*c)))
+  have hk₂ : 2 ≤ k := by exact_mod_cast (le_max_left ..).trans hk
+  have hk₀ : (0:ℝ) < k := by exact_mod_cast (show 0<k by omega)
+  have hcoef : K/(k:ℝ) ≤ ε*c := (div_le_iff₀ hk₀).mpr (by
+    simpa only [mul_comm] using (div_le_iff₀ (mul_pos hε hc)).mp ((le_max_right ..).trans hk))
+  filter_upwards [hscale,two_visible_sector_card,blue_square_cut_le_small_prime_limit,
+    cofactor_window_below_square J,level_grows.eventually_ge_atTop (B^(k*k)),eventually_ge_atTop (4:ℕ)]
+    with N hwin hsec hcut hsq hwidth hN he
+  let C := comparableOuterRows N J
+  let D := reverseLevel N
+  have hB : 2 ≤ B := (show 2 ≤ 2*J by omega).trans (Nat.le_self_pow (by decide) _)
+  have hs : C ⊆ switchBox N (blueCut N) := (filter_subset ..).trans
+    ((filter_subset ..).trans ((remaining_box N).trans sdiff_subset))
+  obtain ⟨P,hmem,hrec⟩ := blue_row_power_window_cover (fun a => (2*J)*a) (show 1<N by omega) hk₂ hB hwidth
+  have hdata (t : Triple) (ht : t ∈ C) :
+      ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p<q ∧ q≤D ∧ D<p*q ∧
+        smallPrimeProduct (reflected N t) D=p*q ∧ (t.1*t.2.1,p*q) ∈ P := by
+    obtain ⟨hT,r,hr,hDr,hd,hwJ,hrJ⟩ := mem_filter.mp ht
+    let n := reflected N t
+    let w := t.2.2
+    let a := t.1*t.2.1
+    let m := n/r
+    have hmr : m*r=n := Nat.div_mul_cancel hd
+    have hNsum : n+a*w=N := Nat.sub_add_cancel (by
+      have hh := (central (mem_filter.mp hT).1).1
+      dsimp [reflected,product] at hh
+      change t.1*t.2.1*t.2.2 ≤ N
+      omega)
+    obtain ⟨hl,hu⟩ := central (mem_filter.mp hT).1
+    change N < 3*n at hl
+    change 3*n < 2*N at hu
+    have hnlt : n < 2*(a*w) := by omega
+    have hawlt : a*w < 2*n := by omega
+    have hlo : m ≤ (2*J)*a := by
+      apply Nat.le_of_mul_le_mul_right (c:=r) _ hr.pos
+      calc
+        m*r = n := hmr
+        _ ≤ 2*(a*(J*r)) := hnlt.le.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hwJ))
+        _ = _ := by ring
+    have hhi : (2*J)*a < B*m := by
+      have hh : a*w < (2*J*m)*w := calc
+        _ < 2*n := hawlt
+        _ = 2*(m*r) := by rw [hmr]
+        _ ≤ 2*(m*(J*w)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hrJ)
+        _ = _ := by ring
+      exact (Nat.mul_lt_mul_of_pos_left (Nat.lt_of_mul_lt_mul_right hh) (show 0<2*J by omega)).trans_eq
+        (by dsimp [B]; ring)
+    obtain ⟨p,q,hp,hq,hlt,hqD,_,hDm,hm,_,hvis⟩ :=
+      positive_small_cofactor_data hT hr hDr hd hcut.1 (hlo.trans (hsq t (hs ht)))
+    exact ⟨p,q,hp,hq,hlt,hqD,hm ▸ hDm,hvis.trans hm,
+      hmem t (hs ht) p q hp hq hlt hqD (hm ▸ hDm) (hm ▸ hlo) (hm ▸ hhi)⟩
+  have hw (t : Triple) (ht : t ∈ C) : 0 ≤ reverseTailRow (reflected N t) D ∧ reverseTailRow (reflected N t) D ≤ 1 := by
+    obtain ⟨p,q,hp,hq,hlt,hqD,hcross,hrad,_⟩ := hdata t ht
+    have hcent := (central (mem_filter.mp (mem_filter.mp ht).1).1).1
+    have hn : 1 < reflected N t := by omega
+    have heq := long_divisor_row_two_primes hn hp hq hlt.ne (hlt.le.trans hqD) hqD hcross hrad
+    change reverseTailRow (reflected N t) D = _ at heq
+    rw [heq]
+    refine ⟨div_nonneg (Real.log_natCast_nonneg _) (Real.log_natCast_nonneg _),?_⟩
+    apply (div_le_one (Real.log_pos (by exact_mod_cast hn))).mpr
+    by_cases hz : reflected N t/(p*q)=0
+    · rw [hz,Nat.cast_zero,Real.log_zero]; exact Real.log_natCast_nonneg _
+    · exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero hz) (by exact_mod_cast Nat.div_le_self _ _)
+  refine ⟨sum_nonneg (fun t ht => (hw t ht).1),?_,?_⟩
+  · simpa only [sum_const,nsmul_eq_mul,mul_one] using sum_le_sum (s:=C) (fun t ht => (hw t ht).2)
+  · have hh := hsec he C hs P (fun t ht => by
+      obtain ⟨p,q,hp,hq,hlt,hqD,_,hrad,hP⟩ := hdata t ht
+      exact ⟨p,q,hp,hq,hlt,hqD,hrad,hP⟩)
+    have hs0 : 0 ≤ blueSingularScale N := by
+      have hl : 0 ≤ singularFactor N := by
+        apply prod_nonneg
+        intro p hp
+        have hh : 2 < (p:ℝ) := by exact_mod_cast (mem_filter.mp hp).2
+        exact div_nonneg (by linarith) (by linarith)
+      unfold blueSingularScale
+      positivity
+    have heq : (16*1152*16402:ℝ)*(6400/(k:ℝ))=K/(k:ℝ) := by dsimp [K]; ring
+    have hc₁ := ((mul_le_mul_of_nonneg_left hrec (by norm_num : (0:ℝ)≤16*1152*16402)).trans_eq heq).trans hcoef
+    exact hh.trans ((mul_le_mul_of_nonneg_right hc₁ hs0).trans (by
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (hwin he).1 hε.le))
+
+theorem blue_frozen_iff_without_comparable_outer (J : ℕ) (hJ : 0<J) :
+    blueFrozenStatement ↔ ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, Even N →
+      (∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N J,
+        reverseTailRow (reflected N t) (reverseLevel N)) ≤ ε*((roughWindow N).card:ℝ) := by
+  classical
+  apply blue_frozen_iff_after_close_two_visible.trans
+  have split (N : ℕ) := sum_sdiff (f:=fun t => reverseTailRow (reflected N t) (reverseLevel N))
+    (show comparableOuterRows N J ⊆ afterCloseTwoVisible N from (filter_subset ..).trans (filter_subset ..))
+  constructor <;> intro h ε hε
+  · filter_upwards [h ε hε,blue_comparable_outer_negligible J hJ ε hε] with N hb hs he
+    have hfull : (∑ t ∈ afterCloseTwoVisible N,reverseTailRow (reflected N t) (reverseLevel N)) ≤ _ := hb he
+    rw [← split N] at hfull
+    exact (le_add_of_nonneg_right (hs he).1).trans hfull
+  · filter_upwards [h (ε/2) (half_pos hε),blue_comparable_outer_negligible J hJ (ε/2) (half_pos hε)] with N hb hs he
+    change (∑ t ∈ afterCloseTwoVisible N,reverseTailRow (reflected N t) (reverseLevel N)) ≤ _
+    rw [← split N]
+    exact (add_le_add (hb he) ((hs he).2.1.trans (hs he).2.2)).trans_eq (by ring)
+
+#print axioms blue_comparable_outer_negligible
+#print axioms blue_frozen_iff_without_comparable_outer
 
 end RoughFifthSwitch

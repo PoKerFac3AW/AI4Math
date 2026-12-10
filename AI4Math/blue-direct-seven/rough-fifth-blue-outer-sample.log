@@ -1,0 +1,34 @@
+{
+  "N": 268435456,
+  "D": 128,
+  "small_prime_limit": 9,
+  "lower_product_width": 4,
+  "upper_crossing_depth": 1,
+  "comparable_positive_rows_by_factor": {
+    "2": 0,
+    "3": 2,
+    "4": 3
+  },
+  "reconstructed_incidences_r_at_least_twice_w": {
+    "positive": 4,
+    "negative": 210
+  },
+  "batches": [],
+  "original_rows": 5295,
+  "negative_rows": 425,
+  "positive_rows": 4,
+  "nonempty_high_columns": 391,
+  "high_columns_with_positive_rows_and_no_negative_rows": 4,
+  "first_exact_witness": {
+    "r": 108917,
+    "positive_rows": 1,
+    "negative_rows": 0,
+    "u_v_w_n_m": [
+      53,
+      59,
+      47147,
+      121006787,
+      1111
+    ]
+  }
+}

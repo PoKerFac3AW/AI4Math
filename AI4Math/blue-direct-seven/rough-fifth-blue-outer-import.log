@@ -1,0 +1,51 @@
+RoughFifthSwitch.blue_high_power_band_official (ε : ℝ) (hε : 0 < ε) :
+  ∃ k,
+    2 ≤ k ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        Even N →
+          ∀ (A J : ℕ),
+            0 < A →
+              0 < J →
+                2 * N ≤ 3 * A * reverseLevel N ^ 2 →
+                  (2 * J) ^ (k * k) ≤ reverseLevel N →
+                    ∀ P ⊆ {x ∈ N.primesLE | reverseLevel N < x},
+                      (∀ r ∈ P, A ≤ r ∧ r ≤ J * A) →
+                        ∑ r ∈ P, largePrimeColumn N r (twoVisibleCrossings N (afterCloseTwoVisible N)) ≤
+                          ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_comparable_outer_negligible (J : ℕ) (hJ : 0 < J) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Even N →
+      have C := comparableOuterRows N J;
+      have W := ∑ t ∈ C, reverseTailRow (reflected N t) (reverseLevel N);
+      0 ≤ W ∧ W ≤ ↑C.card ∧ ↑C.card ≤ ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_frozen_iff_without_comparable_outer (J : ℕ) (hJ : 0 < J) :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            ∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N J, reverseTailRow (reflected N t) (reverseLevel N) ≤
+              ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_large_outer_residue_classes {N r : ℕ} {t : Triple} (ht : t ∈ afterCloseTwoVisible N)
+  (hr : Nat.Prime r) (hDr : reverseLevel N < r) (hd : r ∣ reflected N t) (hl : 2 * t.2.2 ≤ r)
+  (hc : logSquareCut N ≤ smallPrimeLimit (reverseLevel N)) (hc' : logSquareCut N ≤ reverseLevel N)
+  (hm : outerCofactorResidue N (t.1 * t.2.1) r ≤ reverseLevel N ^ 2) :
+  have D := reverseLevel N;
+  have m := outerCofactorResidue N (t.1 * t.2.1) r;
+  have S := afterCloseTwoVisible N;
+  have T := twoVisibleCrossings N S;
+  (t ∈ T ↔ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ q ≤ D ∧ D < m ∧ m = p * q) ∧
+    (t ∈ roughNegativeRows N (S \ T) ↔ D < m ∧ Nat.Prime m)
+'RoughFifthSwitch.blue_row_power_window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_power_window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_moving_multiplier_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_moving_product_rows_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_moving_high_batch_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_high_power_band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_high_power_band_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_comparable_outer_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_without_comparable_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_outer_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_outer_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_large_outer_residue_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_of_coprime_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

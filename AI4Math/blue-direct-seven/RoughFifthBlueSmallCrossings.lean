@@ -536,15 +536,16 @@ private theorem above_reciprocal (D Y : ℕ) (hD : 1 ≤ D) (hY : 1 < Y) :
     _ ≤ _ := (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun p _ _ =>
       div_nonneg (Real.log_natCast_nonneg p) (Nat.cast_nonneg _))).trans (CentralSelberg.weighted_harmonic D hD)
 
-private def lowProducts (D Y B : ℕ) := (((primeAbove D Y).sigma
-  (fun p => windowPrimes D (D*B/p) B)).image (fun x => x.1*x.2))
+private def movingProducts (D Y B H : ℕ) := (((primeAbove D Y).sigma
+  (fun p => windowPrimes D (H/p) B)).image (fun x => x.1*x.2))
+private def lowProducts (D Y B : ℕ) := movingProducts D Y B (D*B)
 private def highProducts (D Y : ℕ) := (((windowPrimes D D Y).product (windowPrimes D D Y)).image
   (fun x => x.1*x.2))
 
-private theorem low_products_recip (D Y B : ℕ) (hD : 1<D) (hY : 1<Y) (hB : 2≤B) :
-    (∑ b ∈ lowProducts D Y B, 1/(b:ℝ)) ≤ 32*Real.log (B:ℝ)/Real.log (Y:ℝ) := by
+private theorem moving_products_recip (D Y B H : ℕ) (hD : 1<D) (hY : 1<Y) (hB : 2≤B) :
+    (∑ b ∈ movingProducts D Y B H, 1/(b:ℝ)) ≤ 32*Real.log (B:ℝ)/Real.log (Y:ℝ) := by
   let U := primeAbove D Y
-  let Q := fun p => windowPrimes D (D*B/p) B
+  let Q := fun p => windowPrimes D (H/p) B
   have hsum := sum_image_le_of_nonneg (s:=U.sigma Q) (g:=fun x => x.1*x.2)
     (f:=fun b : ℕ => 1/(b:ℝ)) (fun _ _ => by positivity)
   refine hsum.trans ?_
@@ -563,6 +564,10 @@ private theorem low_products_recip (D Y B : ℕ) (hD : 1<D) (hY : 1<Y) (hB : 2�
       dsimp [K]
       field_simp
       ring
+
+private theorem low_products_recip (D Y B : ℕ) (hD : 1<D) (hY : 1<Y) (hB : 2≤B) :
+    (∑ b ∈ lowProducts D Y B, 1/(b:ℝ)) ≤ 32*Real.log (B:ℝ)/Real.log (Y:ℝ) :=
+  moving_products_recip D Y B (D*B) hD hY hB
 
 private theorem high_products_recip (D Y : ℕ) (hD : 1<D) (hY : 2≤Y) :
     (∑ b ∈ highProducts D Y, 1/(b:ℝ)) ≤ (16*Real.log (Y:ℝ)/Real.log (D:ℝ))^2 := by
@@ -1097,5 +1102,152 @@ theorem blue_close_multiplier_cover_negligible (K ε : ℝ) (hK : 0 ≤ K) (hε 
     (by simpa only [δ,mul_assoc] using mul_le_mul_of_nonneg_left (hmass he).1 hε.le)⟩
 
 #print axioms blue_close_multiplier_cover_negligible
+
+/-- Uniform over the location H of the multiplicative interval (H/B,H].
+The original multiplier uv and both reflected primes retain their restrictions. -/
+theorem blue_moving_multiplier_cover (K ε : ℝ) (hK : 0 ≤ K) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ H : ℕ, ∃ P : Finset (ℕ × ℕ),
+      (∀ t ∈ switchBox N (blueCut N), ∀ p q : ℕ, p.Prime → q.Prime → p < q →
+        q ≤ reverseLevel N → reverseLevel N < p*q → smallPrimeLimit (reverseLevel N) < p →
+        p*q ≤ H → H < lowerProductWidth (reverseLevel N)*(p*q) → (t.1*t.2.1,p*q) ∈ P) ∧
+      K*(∑ i ∈ P,1/((i.1:ℝ)*(i.2:ℝ)))*blueSingularScale N ≤ ε*((roughWindow N).card:ℝ) := by
+  obtain ⟨c,_,hc,_,hscale⟩ := blue_window_comparable_to_singular_scale
+  let δ := ε*c
+  have hδ := mul_pos hε hc
+  have hv := Real.tendsto_sqrt_atTop.comp (Real.tendsto_sqrt_atTop.comp log_level_tendsto)
+  filter_upwards [hscale,eventually_ge_atTop (2:ℕ),tendsto_level.eventually_ge_atTop 2,
+    hv.eventually_ge_atTop 2,hv.eventually_ge_atTop (6400*K/δ)] with N hm hN hD hv2 hvK he H
+  let D := reverseLevel N
+  let s := Real.sqrt (Real.log (D:ℝ))
+  let v := Real.sqrt s
+  let Y := smallPrimeLimit D
+  let B := lowerProductWidth D
+  change 2 ≤ v at hv2
+  change 6400*K/δ ≤ v at hvK
+  have hv0 : 0 < v := by linarith only [hv2]
+  have hvs : v^2=s := Real.sq_sqrt (Real.sqrt_nonneg _)
+  have hs2 : 2 ≤ s := by nlinarith only [hvs,hv2,sq_nonneg (v-1)]
+  obtain ⟨hY,hYlo,_⟩ := floor_exp_logs hs2
+  obtain ⟨hB,_,hBhi⟩ := floor_exp_logs hv2
+  change s/2 ≤ Real.log (Y:ℝ) at hYlo
+  change Real.log (B:ℝ) ≤ v at hBhi
+  have hYp : 0 < Real.log (Y:ℝ) := by linarith only [hs2,hYlo]
+  let V := movingProducts D Y B H
+  refine ⟨(aProducts N).product V,?_,?_⟩
+  · intro t ht p q hp hq hpq hqD hcross hYp' hpqH hH
+    have hqH : q ≤ H/p := (Nat.le_div_iff_mul_le hp.pos).mpr (by simpa only [mul_comm] using hpqH)
+    have hHq : H/p < B*q := (Nat.div_lt_iff_lt_mul hp.pos).mpr (by simpa only [B,mul_assoc,mul_comm,mul_left_comm] using hH)
+    have hsquare : D ≤ q^2 := by simpa only [pow_two] using hcross.le.trans (Nat.mul_le_mul_right q hpq.le)
+    exact mem_product.mpr ⟨original_product_mem ht,mem_image.mpr ⟨⟨p,q⟩,mem_sigma.mpr
+      ⟨mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hpq.le.trans hqD,hp⟩,hYp'⟩,
+       mem_filter.mpr ⟨mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hqH,hq⟩,hHq⟩,hsquare⟩⟩,rfl⟩⟩
+  · have hlow : 32*Real.log (B:ℝ)/Real.log (Y:ℝ) ≤ 64/v := by
+      apply (div_le_div_iff₀ hYp hv0).mpr
+      nlinarith only [mul_le_mul_of_nonneg_right hBhi hv0.le,hYlo,hvs]
+    have hrec := (moving_products_recip D Y B H hD hY hB).trans hlow
+    rw [product_reciprocal]
+    have hprod := mul_le_mul (a_reciprocal N hN) hrec
+      (sum_nonneg (fun b (_ : b ∈ V) => (show 0 ≤ 1/(b:ℝ) by positivity))) (by norm_num)
+    have hcoef : K*(100*(64/v)) ≤ δ := by
+      rw [show K*(100*(64/v)) = 6400*K/v by ring]
+      exact (div_le_iff₀ hv0).mpr (by simpa only [mul_comm] using (div_le_iff₀ hδ).mp hvK)
+    have hsg : 0 ≤ blueSingularScale N := by
+      have hl : 0 ≤ singularFactor N := by
+        apply prod_nonneg
+        intro p hp
+        have h : 2 < (p:ℝ) := by exact_mod_cast (mem_filter.mp hp).2
+        exact div_nonneg (by linarith) (by linarith)
+      unfold blueSingularScale
+      positivity
+    exact (mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left hprod hK).trans hcoef) hsg).trans
+      (by simpa only [δ,mul_assoc] using mul_le_mul_of_nonneg_left (hm he).1 hε.le)
+
+#print axioms blue_moving_multiplier_cover
+
+/-- A fixed-power interval estimate. Split at Y=B^k. Small p costs log Y/log D
+by the crossing condition, and larger p costs log B/log Y by the interval condition. -/
+private theorem power_cofactor_cover {D k B H : ℕ} (hk : 2 ≤ k) (hB : 2 ≤ B)
+    (hw : B^(k*k) ≤ D) :
+    ∃ Q : Finset ℕ, (∀ p q : ℕ, p.Prime → q.Prime → p < q →
+      q ≤ D → D < p*q → p*q ≤ H → H < B*(p*q) → p*q ∈ Q) ∧
+      (∑ b ∈ Q,1/(b:ℝ)) ≤ 64/(k:ℝ) := by
+  let Y := B^k
+  have hk0 : 0 < k := by omega
+  have hY : 1 < Y := Nat.one_lt_pow (by omega) (by omega)
+  have hYD : Y^k ≤ D := by simpa only [Y,pow_mul] using hw
+  have hsq : Y^2 ≤ D := (Nat.pow_le_pow_right (by omega) hk).trans hYD
+  have hD : 1 < D := (Nat.one_lt_pow (by decide : 2≠0) hY).trans_le hsq
+  let U := bProducts D Y
+  let V := movingProducts D Y B H
+  let f := fun b : ℕ => 1/(b:ℝ)
+  refine ⟨U∪V,?_,?_⟩
+  · intro p q hp hq hpq hqD hcross hpqH hH
+    by_cases hy : p ≤ Y
+    · exact mem_union_left _ (mem_image.mpr ⟨⟨p,q⟩,mem_sigma.mpr
+        ⟨Nat.mem_primesLE.mpr ⟨hy,hp⟩,mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hqD,hq⟩,hcross⟩⟩,rfl⟩)
+    · have hqH := (Nat.le_div_iff_mul_le hp.pos).mpr (show q*p ≤ H by simpa only [mul_comm] using hpqH)
+      have hHq := (Nat.div_lt_iff_lt_mul hp.pos).mpr (show H < (B*q)*p by simpa only [mul_assoc,mul_comm,mul_left_comm] using hH)
+      have hsq' : D ≤ q^2 := by simpa only [pow_two] using hcross.le.trans (Nat.mul_le_mul_right q hpq.le)
+      exact mem_union_right _ (mem_image.mpr ⟨⟨p,q⟩,mem_sigma.mpr
+        ⟨mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hpq.le.trans hqD,hp⟩,lt_of_not_ge hy⟩,
+         mem_filter.mpr ⟨mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hqH,hq⟩,hHq⟩,hsq'⟩⟩,rfl⟩)
+  · have hkp : (0:ℝ) < k := by exact_mod_cast hk0
+    have hDp := Real.log_pos (by exact_mod_cast hD : (1:ℝ) < D)
+    have hYp := Real.log_pos (by exact_mod_cast hY : (1:ℝ) < Y)
+    have hlog := Real.log_le_log (by positivity : (0:ℝ) < (Y:ℝ)^k)
+      (show (Y:ℝ)^k ≤ D by exact_mod_cast hYD)
+    rw [Real.log_pow] at hlog
+    have hu : (∑ b ∈ U,f b) ≤ 32/(k:ℝ) := (b_reciprocal D Y hD hY.le hsq).trans
+      ((div_le_div_iff₀ hDp hkp).mpr (by linarith only [mul_le_mul_of_nonneg_left hlog (by norm_num : (0:ℝ) ≤ 32)]))
+    have hYlog : Real.log (Y:ℝ) = (k:ℝ)*Real.log (B:ℝ) := by simp only [Y,Nat.cast_pow,Real.log_pow]
+    have hv : (∑ b ∈ V,f b) ≤ 32/(k:ℝ) := (moving_products_recip D Y B H hD hY hB).trans
+      ((div_le_div_iff₀ hYp hkp).mpr (by rw [hYlog]; exact le_of_eq (by ring)))
+    have huveq : (∑ b ∈ U∪V,f b)+(∑ b ∈ U∩V,f b) = (∑ b ∈ U,f b)+(∑ b ∈ V,f b) := sum_union_inter
+    have hn : 0 ≤ ∑ b ∈ U∩V,f b := sum_nonneg (fun b _ => by dsimp [f]; positivity)
+    change (∑ b ∈ U∪V,f b) ≤ 64/(k:ℝ)
+    calc
+      _ ≤ (∑ b ∈ U,f b)+(∑ b ∈ V,f b) := by linarith only [huveq,hn]
+      _ ≤ 32/(k:ℝ)+32/(k:ℝ) := add_le_add hu hv
+      _ = _ := by ring
+
+/-- Each original multiplier a=uv can choose its own window endpoint H(a). -/
+theorem blue_row_power_window_cover {N k B : ℕ} (H : ℕ → ℕ)
+    (hN : 1 < N) (hk : 2 ≤ k) (hB : 2 ≤ B) (hw : B^(k*k) ≤ reverseLevel N) :
+    ∃ P : Finset (ℕ × ℕ),
+      (∀ t ∈ switchBox N (blueCut N), ∀ p q : ℕ, p.Prime → q.Prime → p < q →
+        q ≤ reverseLevel N → reverseLevel N < p*q → p*q ≤ H (t.1*t.2.1) →
+        H (t.1*t.2.1) < B*(p*q) → (t.1*t.2.1,p*q) ∈ P) ∧
+      (∑ i ∈ P,1/((i.1:ℝ)*(i.2:ℝ))) ≤ 6400/(k:ℝ) := by
+  classical
+  choose Q hmem hrec using fun a : ℕ => power_cofactor_cover (H:=H a) hk hB hw
+  let A := aProducts N
+  let pair := fun x : (a : ℕ) × ℕ => (x.1,x.2)
+  let f := fun i : ℕ × ℕ => 1/((i.1:ℝ)*(i.2:ℝ))
+  refine ⟨(A.sigma Q).image pair,?_,?_⟩
+  · intro t ht p q hp hq hlt hqD hcross h₁ h₂
+    exact mem_image.mpr ⟨⟨t.1*t.2.1,p*q⟩,mem_sigma.mpr
+      ⟨original_product_mem ht,hmem _ p q hp hq hlt hqD hcross h₁ h₂⟩,rfl⟩
+  · refine (sum_image_le_of_nonneg (s:=A.sigma Q) (g:=pair) (f:=f) (fun i _ => by dsimp [f]; positivity)).trans ?_
+    rw [sum_sigma]
+    calc
+      _ = ∑ a ∈ A,(1/(a:ℝ))*(∑ b ∈ Q a,1/(b:ℝ)) := by
+        simp only [pair,f,mul_sum,one_div,mul_inv_rev,mul_comm]
+      _ ≤ ∑ a ∈ A,(1/(a:ℝ))*(64/(k:ℝ)) :=
+        sum_le_sum (fun a _ => mul_le_mul_of_nonneg_left (hrec a) (by positivity))
+      _ ≤ _ := by
+        rw [← sum_mul]
+        exact (mul_le_mul_of_nonneg_right (a_reciprocal N hN) (by positivity : (0:ℝ) ≤ 64/k)).trans_eq (by ring)
+
+theorem blue_power_window_cover {N k B H : ℕ} (hN : 1 < N) (hk : 2 ≤ k) (hB : 2 ≤ B)
+    (hw : B^(k*k) ≤ reverseLevel N) :
+    ∃ P : Finset (ℕ × ℕ),
+      (∀ t ∈ switchBox N (blueCut N), ∀ p q : ℕ, p.Prime → q.Prime → p < q →
+        q ≤ reverseLevel N → reverseLevel N < p*q → p*q ≤ H → H < B*(p*q) →
+        (t.1*t.2.1,p*q) ∈ P) ∧
+      (∑ i ∈ P,1/((i.1:ℝ)*(i.2:ℝ))) ≤ 6400/(k:ℝ) :=
+  blue_row_power_window_cover (fun _ => H) hN hk hB hw
+
+#print axioms blue_power_window_cover
+#print axioms blue_row_power_window_cover
 
 end RoughFifthSwitch

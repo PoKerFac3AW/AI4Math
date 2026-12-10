@@ -250,3 +250,13 @@
 - 3 个源码模块严格编译退出 0。新进程独立导入两个入口并打印所有 12 个导出结论的传递公理，仅为 propext、Classical.choice、Quot.sound。记录见 `rough-fifth-blue-rectangle-import.log`。
 - `common_prime_column_sample.py 268435456 --batch 65536 131072` 枚举原盒 5295 行。此区间内共有 3 次正关联和 63 次负关联，实际净权重约 −36.5194，冻结分母后约 −35.2434。计数使用整数，对数数值为浮点近似。含该孤立正列的此样本中全部矩形计数均≤0。多组结果留在 `rough-fifth-blue-rectangle-sample.log`。
 - 下一步处理 r 不整除 N 的原始关联。先固定原乘子 a=uv 和反射余因子 m，保留 aw+mr=N 的共同区间与互素剩余类，在已验证的高列小余因子范围对 m=pq 与素数 m 的带符号整数计数作分部或切换。共同模数下的素数相关性，以及其他原行的带符号余额，仍需要统一上界。官方题号 L-goldbach-blue-rough-fifth-small-product-switch，研究报备 21165，open，pending_verifications=0，整题未提交。原 AI4Math 聊天的半小时排程为 ACTIVE，最近一次调用收到 HTTP 403 地区错误。
+
+## 2026-12-11 00:22 蓝队在外侧素因子大小接近的区域绕开奇偶比较
+
+- 官方蓝队题面名为“估计中央五次根筛的小乘积三因子切换余项”。局部模型的系数为 1，误差预算为任意 εM，其中 M=#roughWindow。官方把此盒与 #7989 的大乘积盒并列，全窗 3M/10 预算还涉及主项和其他盒。参考题面位于 petrow-young/research/problems/goldbach/routes/rough-fifth-parity/tasks/L-goldbach-blue-rough-fifth-small-product-switch.json。
+- RoughFifthBlueSmallCrossings.lean 的 blue_moving_multiplier_cover 允许把 pq 的乘法区间移到任意端点 H。更强的 blue_row_power_window_cover 对每个原乘子 a=uv 可独立指定 H(a)。若 k≥2、B≥2、B^(k²)≤D，覆盖 H(a)/B<pq≤H(a)、p<q≤D<pq 的 (a,pq) 对的倒数总和至多 6400/k。按 p≤B^k 与 p>B^k 切分。前一部分利用 pq>D 强制的 q 区间，后一部分利用 q 落在 H(a)/p 附近的窄区间。两部分各给 32/k 的余因子倒数界。
+- RoughFifthBlueCommonPrime.lean 的 blue_high_power_band_official 对任意 ε>0 选定 k。凡 2N≤3AD²、(2J)^(k²)≤D 的素数批次 A≤r≤JA，双可见跨界正关联的总权重≤εM。端点允许随 N 选择。用这个统一估计覆盖整段时仍要计算批次数及其总误差。
+- 同文件的 blue_comparable_outer_negligible 对每个固定 J≥1 无条件证明，在现有双可见跨界正行中，只要有大素数 r 整除 n=N−uvw，且 w≤Jr、r≤Jw，这些实际原行的总数及全部长权重都是 o(M)。中央窗给 aw/2<n<2aw，因此余因子 m=n/r 落在 a/(2J)<m<2Ja；小乘积盒保证充分大的 N 有 2Ja≤D²。此时 m=pq 并等于可见素因子之积。取 H(a)=2Ja、B=(2J)²，应用上一条逐 a 的覆盖。blue_frozen_iff_without_comparable_outer 保留原目标等价性和其他所有原行的符号，可直接剔除这个区域。
+- RoughFifthBlueOuterResidue.lean 的 blue_large_outer_residue 在每个满足 2w≤r 的实际原行给出 (a,r)=1、m<a，以及 m=(N*r⁻¹ mod a)、w=(N−rm)/a。blue_large_outer_fiber_card 证明每个固定 (a,r) 至多产生一条原行。blue_large_outer_residue_classes 在平方截断和 m≤D² 的既有范围用这个可计算的 m 判别正类 p*q 和负类素数。两个类的联合总量仍开放。
+- 以上三个模块严格编译、新进程独立导入退出 0。rough-fifth-blue-outer-import.log 打印本轮 12 个新导出结论、前一轮的蓝队充分条件及全部传递公理。仅见 propext、Classical.choice、Quot.sound。rough-fifth-blue-outer-sample.log 的有限枚举在 N=2²⁸ 的 5295 个原行上重建了 r≥2w 的 4 次正关联与 210 次负关联，4 个选定正行中有 2 个满足 J=3，3 个满足 J=4。样本只用于检验变量切换。
+- 下一轮从 blue_frozen_iff_without_comparable_outer 取 J≥2。优先估计相隔较远的一侧 r>Jw：固定 a 后，m 由 N*r⁻¹ mod a 唯一给出，还须保留 r、w 同为素数、原行属于幸存盒，以及 m=pq 和 m 为素数的相对数量，再和 r<w/J 一侧及其他原行统一计账。分布估计需要控制同一个反射方程中的素数相关性。2026-12-11 本轮官方查询 proved=false，最近研究报备 21267，gap_status=open，pending_verifications=0，尚无整题提交。原 AI4Math 半小时排程为 ACTIVE，上次运行因 HTTP 403 地区限制失败。
