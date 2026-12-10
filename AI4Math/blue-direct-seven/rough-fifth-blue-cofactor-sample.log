@@ -1,0 +1,75 @@
+{
+  "N": 268435456,
+  "D": 128,
+  "outer_condition": "2*w <= r",
+  "integer_solutions": {
+    "positive": 18506,
+    "negative": 22690
+  },
+  "prime_w": {
+    "positive": 2120,
+    "negative": 2131
+  },
+  "both_primes": {
+    "positive": 242,
+    "negative": 210
+  },
+  "survivors": {
+    "positive": 4,
+    "negative": 210
+  },
+  "signed_log_weights_approx": {
+    "both_primes": 26.01727975300178,
+    "survivors": -138.78539699688872
+  }
+}
+{
+  "N": 268435458,
+  "D": 128,
+  "outer_condition": "2*w <= r",
+  "integer_solutions": {
+    "positive": 12725,
+    "negative": 22709
+  },
+  "prime_w": {
+    "positive": 1404,
+    "negative": 2129
+  },
+  "both_primes": {
+    "positive": 346,
+    "negative": 511
+  },
+  "survivors": {
+    "positive": 7,
+    "negative": 511
+  },
+  "signed_log_weights_approx": {
+    "both_primes": -107.9652194688495,
+    "survivors": -339.18501728965396
+  }
+}
+{
+  "N": 268435490,
+  "D": 128,
+  "outer_condition": "2*w <= r",
+  "integer_solutions": {
+    "positive": 14870,
+    "negative": 22706
+  },
+  "prime_w": {
+    "positive": 1733,
+    "negative": 2124
+  },
+  "both_primes": {
+    "positive": 248,
+    "negative": 290
+  },
+  "survivors": {
+    "positive": 4,
+    "negative": 290
+  },
+  "signed_log_weights_approx": {
+    "both_primes": -25.642306260841977,
+    "survivors": -193.80835022012516
+  }
+}

@@ -1,0 +1,5 @@
+'RoughFifthSwitch.blue_outer_line_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_outer_line_local_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_outer_deep_full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_outer_cofactor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_outer_signed_lines' depends on axioms: [propext, Classical.choice, Quot.sound]

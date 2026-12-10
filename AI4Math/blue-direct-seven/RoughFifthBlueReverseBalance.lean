@@ -99,7 +99,7 @@ theorem blue_prime_count_sub_short_exact {N D : ℕ} (hN : 32 ≤ N) (hD : 3*D �
   have hcent : N < 3 * reflected N t := by unfold reflected product; omega
   exact prime_minus_short_eq_visible_minus_cost (by omega) (by omega)
 
-private theorem quarter_pow_bounds (N : ℕ) :
+theorem quarter_pow_bounds (N : ℕ) :
     (reverseLevel N)^4 ≤ N ∧ N < (reverseLevel N + 1)^4 := by
   let x := (N:ℝ)^(1/4:ℝ)
   have hx : 0 ≤ x := Real.rpow_nonneg (Nat.cast_nonneg _) _

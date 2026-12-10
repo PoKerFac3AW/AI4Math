@@ -238,11 +238,11 @@ theorem blue_frozen_iff_common_prime_balance :
 
 /-- For m=(N-uvw)/r up to D², the positive columns have m=pq exactly.
 The cofactor cannot contain a further prime without passing D². -/
-private theorem positive_small_cofactor_data {N r : ℕ} {t : Triple}
-    (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N)) (hr : r.Prime)
-    (hDr : reverseLevel N < r) (hdr : r ∣ reflected N t)
+theorem blue_positive_rough_divisor_data {N r : ℕ} {t : Triple}
+    (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N))
+    (hr : ∀ p : ℕ, p.Prime → p ≤ reverseLevel N → p.Coprime r) (hdr : r ∣ reflected N t)
     (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N))
-    (hsmall : reflected N t / r ≤ (reverseLevel N)^2) :
+    (hsmall : reflected N t / r < (reverseLevel N+1)^2) :
     let D := reverseLevel N
     let m := reflected N t / r
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ q ≤ D ∧ p*smallPrimeLimit D < q ∧
@@ -257,8 +257,7 @@ private theorem positive_small_cofactor_data {N r : ℕ} {t : Triple}
   have hm : 0 < m := Nat.pos_of_mul_pos_right (hnr ▸ hn0)
   have hbn : p*q ∣ n := hrad ▸ visible_product_dvd n D
   have hcop : (p*q).Coprime r := Nat.coprime_mul_iff_left.mpr
-    ⟨(Nat.coprime_primes hp hr).mpr ((hpq.trans_le hqD).trans hDr).ne,
-      (Nat.coprime_primes hq hr).mpr (hqD.trans_lt hDr).ne⟩
+    ⟨hr p hp (hpq.le.trans hqD),hr q hq hqD⟩
   have hbm : p*q ∣ m := hcop.dvd_of_dvd_mul_right (hnr ▸ hbn)
   obtain ⟨k,hk⟩ := hbm
   have hk0 : 0 < k := Nat.pos_of_mul_pos_left (hk ▸ hm)
@@ -278,13 +277,25 @@ private theorem positive_small_cofactor_data {N r : ℕ} {t : Triple}
       exact (Nat.squarefree_iff_prime_squarefree.mp hsq l hl)
         ((show l*l ∣ m from hk ▸ Nat.mul_dvd_mul hlb hlk).trans hmn)
     have hDk := hDl.trans_le (Nat.le_of_dvd hk0 hlk)
-    have hgt : D^2 < m := by
+    have hgt : (D+1)^2 ≤ m := by
       rw [hk,pow_two]
-      exact (Nat.mul_le_mul_right D hcross.le).trans_lt (Nat.mul_lt_mul_of_pos_left hDk (Nat.mul_pos hp.pos hq.pos))
-    exact hgt.not_ge hsmall
+      exact Nat.mul_le_mul hcross hDk
+    exact hsmall.not_ge hgt
   have hmeq : m=p*q := by simpa only [hk1,mul_one] using hk
   have hline : product t+m*r=N := by rw [hnr]; dsimp [n,reflected] at hn0 ⊢; omega
   exact ⟨p,q,hp,hq,hpq,hqD,hfar,hcross.trans_eq hmeq.symm,hmeq,hline,hrad.trans hmeq.symm⟩
+
+private theorem positive_small_cofactor_data {N r : ℕ} {t : Triple}
+    (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N)) (hr : r.Prime)
+    (hDr : reverseLevel N < r) (hdr : r ∣ reflected N t)
+    (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N))
+    (hsmall : reflected N t / r ≤ (reverseLevel N)^2) :
+    let D := reverseLevel N
+    let m := reflected N t / r
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ q ≤ D ∧ p*smallPrimeLimit D < q ∧
+      D < m ∧ m=p*q ∧ product t+m*r=N ∧ smallPrimeProduct (reflected N t) D=m :=
+  blue_positive_rough_divisor_data ht (fun p hp hle => (Nat.coprime_primes hp hr).mpr (hle.trans_lt hDr).ne)
+    hdr hcut (hsmall.trans_lt (Nat.pow_lt_pow_left (Nat.lt_succ_self _) (by decide)))
 
 theorem blue_positive_column_small_cofactor {N r : ℕ} {t : Triple}
     (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N)) (hr : r.Prime)
@@ -846,23 +857,21 @@ noncomputable def comparableOuterRows (N J : ℕ) : Finset Triple := by
     ∃ r : ℕ, r.Prime ∧ reverseLevel N < r ∧ r ∣ reflected N t ∧
       t.2.2 ≤ J*r ∧ r ≤ J*t.2.2
 
-private theorem cofactor_window_below_square (J : ℕ) :
-    ∀ᶠ N : ℕ in atTop, ∀ t ∈ switchBox N (blueCut N),
+theorem blue_cofactor_window_uniform :
+    ∀ᶠ N : ℕ in atTop, ∀ J : ℕ, (2*J)^12 ≤ reverseLevel N → ∀ t ∈ switchBox N (blueCut N),
       (2*J)*(t.1*t.2.1) ≤ (reverseLevel N)^2 := by
   classical
-  filter_upwards [level_grows.eventually_ge_atTop ((2*J)^12*2^20+1)] with N hD t ht
+  filter_upwards [level_grows.eventually_ge_atTop (2^20)] with N hD J hJ t ht
   let D := reverseLevel N
   let a := t.1*t.2.1
-  have h₀ : 0 < D := by change (2*J)^12*2^20+1 ≤ D at hD; omega
-  have hfl := Nat.lt_floor_add_one ((N:ℝ)^(1/4:ℝ))
-  change (N:ℝ)^(1/4:ℝ) < (D:ℝ)+1 at hfl
-  have hpow := pow_lt_pow_left₀ hfl (Real.rpow_nonneg (Nat.cast_nonneg _) _) (by decide : 4 ≠ 0)
-  rw [← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg N)] at hpow
-  norm_num at hpow
-  have hN : N ≤ (2*D)^4 := (show N < (D+1)^4 by exact_mod_cast hpow).le.trans
+  change 2^20 ≤ D at hD
+  have h₀ : 0 < D := by omega
+  have hN : N ≤ (2*D)^4 := (quarter_pow_bounds N).2.le.trans
     (Nat.pow_le_pow_left (by omega) 4)
   have ha : a^12 ≤ N^5 := (mem_filter.mp ht).2.2.2.1.2.2
-  have hcoef : (2*J)^12*2^20 ≤ D^4 := (Nat.le_of_succ_le hD).trans (Nat.le_self_pow (by decide : 4≠0) D)
+  have hcoef : (2*J)^12*2^20 ≤ D^4 := calc
+    _ ≤ D*D^3 := Nat.mul_le_mul hJ (hD.trans (Nat.le_self_pow (by decide) D))
+    _ = _ := by ring
   have h : ((2*J)*a)^12 ≤ (D^2)^12 := calc
     _ = (2*J)^12*a^12 := mul_pow ..
     _ ≤ (2*J)^12*((2*D)^4)^5 := Nat.mul_le_mul_left _ (ha.trans (Nat.pow_le_pow_left hN 5))
@@ -871,25 +880,33 @@ private theorem cofactor_window_below_square (J : ℕ) :
     _ = _ := by ring
   exact le_of_not_gt (fun hh => (Nat.pow_lt_pow_left hh (by decide : 12≠0)).not_ge h)
 
-/-- The whole row-dependent diagonal is negligible for each fixed multiplicative
-width. The statement includes its original signed long weight. -/
-theorem blue_comparable_outer_negligible (J : ℕ) (hJ : 0 < J) (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ N : ℕ in atTop, Even N →
+/-- A single exponent and eventual threshold work for every allowed width,
+including widths that vary with N. -/
+theorem blue_comparable_outer_power_budget (ε : ℝ) (hε : 0 < ε) :
+    ∃ K : ℕ, 0 < K ∧ ∀ᶠ N : ℕ in atTop, Even N → ∀ J : ℕ, 0 < J →
+      (2*J)^K ≤ reverseLevel N →
       let C := comparableOuterRows N J
       let W := ∑ t ∈ C,reverseTailRow (reflected N t) (reverseLevel N)
       0 ≤ W ∧ W ≤ (C.card:ℝ) ∧ (C.card:ℝ) ≤ ε*((roughWindow N).card:ℝ) := by
   classical
   obtain ⟨c,_,hc,_,hscale⟩ := blue_window_comparable_to_singular_scale
   let K : ℝ := 16*1152*16402*6400
-  let B := (2*J)^2
   obtain ⟨k,hk⟩ := exists_nat_ge (max 2 (K/(ε*c)))
   have hk₂ : 2 ≤ k := by exact_mod_cast (le_max_left ..).trans hk
   have hk₀ : (0:ℝ) < k := by exact_mod_cast (show 0<k by omega)
   have hcoef : K/(k:ℝ) ≤ ε*c := (div_le_iff₀ hk₀).mpr (by
     simpa only [mul_comm] using (div_le_iff₀ (mul_pos hε hc)).mp ((le_max_right ..).trans hk))
+  refine ⟨12+2*(k*k),by omega,?_⟩
   filter_upwards [hscale,two_visible_sector_card,blue_square_cut_le_small_prime_limit,
-    cofactor_window_below_square J,level_grows.eventually_ge_atTop (B^(k*k)),eventually_ge_atTop (4:ℕ)]
-    with N hwin hsec hcut hsq hwidth hN he
+    blue_cofactor_window_uniform,eventually_ge_atTop (4:ℕ)]
+    with N hwin hsec hcut hsquare hN he J hJ hpow
+  let B := (2*J)^2
+  have hj₀ : 0 < 2*J := by omega
+  have hsq := hsquare J ((Nat.pow_le_pow_right hj₀ (by omega : 12 ≤ 12+2*(k*k))).trans hpow)
+  have hwidth : B^(k*k) ≤ reverseLevel N := by
+    dsimp only [B]
+    rw [← pow_mul]
+    exact (Nat.pow_le_pow_right hj₀ (by omega)).trans hpow
   let C := comparableOuterRows N J
   let D := reverseLevel N
   have hB : 2 ≤ B := (show 2 ≤ 2*J by omega).trans (Nat.le_self_pow (by decide) _)
@@ -963,25 +980,87 @@ theorem blue_comparable_outer_negligible (J : ℕ) (hJ : 0 < J) (ε : ℝ) (hε 
     exact hh.trans ((mul_le_mul_of_nonneg_right hc₁ hs0).trans (by
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (hwin he).1 hε.le))
 
-theorem blue_frozen_iff_without_comparable_outer (J : ℕ) (hJ : 0<J) :
+theorem blue_comparable_outer_negligible (J : ℕ) (hJ : 0 < J) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, Even N →
+      let C := comparableOuterRows N J
+      let W := ∑ t ∈ C,reverseTailRow (reflected N t) (reverseLevel N)
+      0 ≤ W ∧ W ≤ (C.card:ℝ) ∧ (C.card:ℝ) ≤ ε*((roughWindow N).card:ℝ) := by
+  obtain ⟨K,_,h⟩ := blue_comparable_outer_power_budget ε hε
+  filter_upwards [h,level_grows.eventually_ge_atTop ((2*J)^K)] with N h hK he
+  exact h he J hJ hK
+
+theorem blue_frozen_iff_without_moving_outer (J : ℕ → ℕ)
+    (hJ : ∀ᶠ N : ℕ in atTop, 0 < J N)
+    (hpow : ∀ K : ℕ, ∀ᶠ N : ℕ in atTop, (2*J N)^K ≤ reverseLevel N) :
     blueFrozenStatement ↔ ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, Even N →
-      (∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N J,
+      (∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N (J N),
         reverseTailRow (reflected N t) (reverseLevel N)) ≤ ε*((roughWindow N).card:ℝ) := by
   classical
   apply blue_frozen_iff_after_close_two_visible.trans
   have split (N : ℕ) := sum_sdiff (f:=fun t => reverseTailRow (reflected N t) (reverseLevel N))
-    (show comparableOuterRows N J ⊆ afterCloseTwoVisible N from (filter_subset ..).trans (filter_subset ..))
+    (show comparableOuterRows N (J N) ⊆ afterCloseTwoVisible N from (filter_subset ..).trans (filter_subset ..))
   constructor <;> intro h ε hε
-  · filter_upwards [h ε hε,blue_comparable_outer_negligible J hJ ε hε] with N hb hs he
+  · obtain ⟨K,_,hu⟩ := blue_comparable_outer_power_budget ε hε
+    filter_upwards [h ε hε,hu,hJ,hpow K] with N hb hu hj hp he
+    have hs := hu he (J N) hj hp
     have hfull : (∑ t ∈ afterCloseTwoVisible N,reverseTailRow (reflected N t) (reverseLevel N)) ≤ _ := hb he
     rw [← split N] at hfull
-    exact (le_add_of_nonneg_right (hs he).1).trans hfull
-  · filter_upwards [h (ε/2) (half_pos hε),blue_comparable_outer_negligible J hJ (ε/2) (half_pos hε)] with N hb hs he
+    exact (le_add_of_nonneg_right hs.1).trans hfull
+  · obtain ⟨K,_,hu⟩ := blue_comparable_outer_power_budget (ε/2) (half_pos hε)
+    filter_upwards [h (ε/2) (half_pos hε),hu,hJ,hpow K] with N hb hu hj hp he
+    have hs := hu he (J N) hj hp
     change (∑ t ∈ afterCloseTwoVisible N,reverseTailRow (reflected N t) (reverseLevel N)) ≤ _
     rw [← split N]
-    exact (add_le_add (hb he) ((hs he).2.1.trans (hs he).2.2)).trans_eq (by ring)
+    exact (add_le_add (hb he) (hs.2.1.trans hs.2.2)).trans_eq (by ring)
 
+theorem blue_frozen_iff_without_comparable_outer (J : ℕ) (hJ : 0<J) :
+    blueFrozenStatement ↔ ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, Even N →
+      (∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N J,
+        reverseTailRow (reflected N t) (reverseLevel N)) ≤ ε*((roughWindow N).card:ℝ) :=
+  blue_frozen_iff_without_moving_outer (fun _ => J) (Eventually.of_forall (fun _ => hJ))
+    (fun K => level_grows.eventually_ge_atTop ((2*J)^K))
+
+#print axioms blue_cofactor_window_uniform
+#print axioms blue_comparable_outer_power_budget
+#print axioms blue_frozen_iff_without_moving_outer
 #print axioms blue_comparable_outer_negligible
 #print axioms blue_frozen_iff_without_comparable_outer
+
+/-- An explicit unbounded width floor(exp(sqrt(log D))). Outside this
+diagonal every remaining positive crossing has genuinely separated scales. -/
+theorem blue_frozen_iff_without_sqrt_log_outer :
+    blueFrozenStatement ↔ ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, Even N →
+      (∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N (smallPrimeLimit (reverseLevel N)),
+        reverseTailRow (reflected N t) (reverseLevel N)) ≤ ε*((roughWindow N).card:ℝ) := by
+  apply blue_frozen_iff_without_moving_outer
+  · exact Eventually.of_forall (fun N => Nat.le_floor (by
+      simpa only [Nat.cast_one] using Real.one_le_exp (Real.sqrt_nonneg (Real.log (reverseLevel N:ℝ)))))
+  · intro K
+    have hv := Real.tendsto_sqrt_atTop.comp (Real.tendsto_log_atTop.comp
+      ((tendsto_natCast_atTop_atTop (R:=ℝ)).comp level_grows))
+    filter_upwards [hv.eventually_ge_atTop (2*(K:ℝ)+1),level_grows.eventually_ge_atTop 1] with N hv hD
+    let D := reverseLevel N
+    let s := Real.sqrt (Real.log (D:ℝ))
+    let J := smallPrimeLimit D
+    change 2*(K:ℝ)+1 ≤ s at hv
+    have hs : 0 ≤ s := Real.sqrt_nonneg _
+    have hK : 0 ≤ (K:ℝ) := Nat.cast_nonneg _
+    have hsq : s*s=Real.log (D:ℝ) := Real.mul_self_sqrt (Real.log_natCast_nonneg _)
+    have harg : (K:ℝ)*(1+s) ≤ s*s := calc
+      _ ≤ (K:ℝ)*(2*s) := mul_le_mul_of_nonneg_left (by linarith only [hv,hK]) hK
+      _ = (2*(K:ℝ))*s := by ring
+      _ ≤ s*s := mul_le_mul_of_nonneg_right (by linarith only [hv]) hs
+    have hJ : (J:ℝ) ≤ Real.exp s := Nat.floor_le (Real.exp_pos _).le
+    have hbase : 2*(J:ℝ) ≤ Real.exp (1+s) := by
+      rw [Real.exp_add]
+      exact mul_le_mul (by linarith only [Real.add_one_le_exp 1]) hJ (Nat.cast_nonneg _) (Real.exp_pos _).le
+    have hval : (2*(J:ℝ))^K ≤ (D:ℝ) := calc
+      _ ≤ (Real.exp (1+s))^K := pow_le_pow_left₀ (by positivity) hbase K
+      _ = Real.exp ((K:ℝ)*(1+s)) := (Real.exp_nat_mul ..).symm
+      _ ≤ Real.exp (Real.log (D:ℝ)) := Real.exp_le_exp.mpr (harg.trans_eq hsq)
+      _ = _ := Real.exp_log (by exact_mod_cast (show 0<D from hD))
+    exact_mod_cast hval
+
+#print axioms blue_frozen_iff_without_sqrt_log_outer
 
 end RoughFifthSwitch

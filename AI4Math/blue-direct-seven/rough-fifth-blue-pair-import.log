@@ -1,0 +1,137 @@
+RoughFifthSwitch.blue_comparable_outer_power_budget (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        Even N →
+          ∀ (J : ℕ),
+            0 < J →
+              (2 * J) ^ K ≤ reverseLevel N →
+                have C := comparableOuterRows N J;
+                have W := ∑ t ∈ C, reverseTailRow (reflected N t) (reverseLevel N);
+                0 ≤ W ∧ W ≤ ↑C.card ∧ ↑C.card ≤ ε * ↑(roughWindow N).card
+'RoughFifthSwitch.blue_comparable_outer_power_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_frozen_iff_without_moving_outer (J : ℕ → ℕ) (hJ : ∀ᶠ (N : ℕ) in Filter.atTop, 0 < J N)
+  (hpow : ∀ (K : ℕ), ∀ᶠ (N : ℕ) in Filter.atTop, (2 * J N) ^ K ≤ reverseLevel N) :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            ∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N (J N),
+                reverseTailRow (reflected N t) (reverseLevel N) ≤
+              ε * ↑(roughWindow N).card
+'RoughFifthSwitch.blue_frozen_iff_without_moving_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_frozen_iff_without_sqrt_log_outer :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            ∑ t ∈ afterCloseTwoVisible N \ comparableOuterRows N (smallPrimeLimit (reverseLevel N)),
+                reverseTailRow (reflected N t) (reverseLevel N) ≤
+              ε * ↑(roughWindow N).card
+'RoughFifthSwitch.blue_frozen_iff_without_sqrt_log_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_positive_rough_divisor_data {N r : ℕ} {t : Triple}
+  (ht : t ∈ twoVisibleCrossings N (afterCloseTwoVisible N))
+  (hr : ∀ (p : ℕ), Nat.Prime p → p ≤ reverseLevel N → p.Coprime r) (hdr : r ∣ reflected N t)
+  (hcut : logSquareCut N ≤ smallPrimeLimit (reverseLevel N)) (hsmall : reflected N t / r < (reverseLevel N + 1) ^ 2) :
+  have D := reverseLevel N;
+  have m := reflected N t / r;
+  ∃ p q,
+    Nat.Prime p ∧
+      Nat.Prime q ∧
+        p < q ∧
+          q ≤ D ∧
+            p * smallPrimeLimit D < q ∧
+              D < m ∧ m = p * q ∧ product t + m * r = N ∧ smallPrimeProduct (reflected N t) D = m
+'RoughFifthSwitch.blue_positive_rough_divisor_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_cofactor_window_uniform :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (J : ℕ), (2 * J) ^ 12 ≤ reverseLevel N → ∀ t ∈ switchBox N (blueCut N), 2 * J * (t.1 * t.2.1) ≤ reverseLevel N ^ 2
+'RoughFifthSwitch.blue_cofactor_window_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_outer_signed_lines :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (P : Finset ℕ),
+      (∀ r ∈ P, Nat.Prime r ∧ reverseLevel N < r) →
+        ∀ S ⊆ afterCloseTwoVisible N,
+          ∀ (W : ℕ → Triple → ℝ),
+            have T := twoVisibleCrossings N (afterCloseTwoVisible N);
+            have V := roughNegativeRows N (afterCloseTwoVisible N \ T);
+            ∑ t ∈ S,
+                ∑ r ∈ P with r ∣ reflected N t ∧ 2 * t.2.2 ≤ r,
+                  ((if t ∈ T then 1 else 0) - if t ∈ V then 1 else 0) * W r t =
+              ∑ a ∈ Finset.image (fun t => t.1 * t.2.1) S,
+                ∑ m ∈ Finset.Ico 1 a,
+                  outerCofactorSign (reverseLevel N) m *
+                    ∑ t ∈ {t ∈ S | t.1 * t.2.1 = a} with
+                      m ∣ reflected N t ∧ reflected N t / m ∈ P ∧ (a + 2 * m) * t.2.2 ≤ N, W (reflected N t / m) t
+'RoughFifthSwitch.blue_outer_signed_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_outer_line_primitive {N r : ℕ} (hN : 3 ^ 12 ≤ N) {t : Triple} (ht : t ∈ switchBox N (blueCut N))
+  (hd : r ∣ reflected N t) (hl : 2 * t.2.2 ≤ r) :
+  have a := t.1 * t.2.1;
+  have m := reflected N t / r;
+  a * t.2.2 + m * r = N ∧
+    a.Coprime m ∧ (a * m).Coprime N ∧ singularFactor (a * m * N) = singularFactor (a * N) * singularFactor m
+'RoughFifthSwitch.blue_outer_line_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_outer_line_local_roots {N r ℓ : ℕ} (hN : 3 ^ 12 ≤ N) {t : Triple}
+  (ht : t ∈ switchBox N (blueCut N)) (hd : r ∣ reflected N t) (hl : 2 * t.2.2 ≤ r) (hℓ : Nat.Prime ℓ) :
+  have a := t.1 * t.2.1;
+  have m := reflected N t / r;
+  switchRootCount ℓ a m t.2.2 r = if ℓ ∣ a * m * N then 1 else 2
+'RoughFifthSwitch.blue_outer_line_local_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_outer_deep_full_window {N m r : ℕ} {t : Triple} (ht : t ∈ switchBox N (blueCut N)) (hm : 0 < m)
+  (hfac : m * r = reflected N t) (hdeep : 4 * m ≤ t.1 * t.2.1) : 2 * t.2.2 ≤ r
+'RoughFifthSwitch.blue_outer_deep_full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_outer_cofactor_sum {N : ℕ} (P : Finset ℕ) (hP : ∀ r ∈ P, Nat.Prime r) (S : Finset Triple)
+  (hS : S ⊆ switchBox N (blueCut N)) (F : ℕ → Triple → ℝ) :
+  ∑ t ∈ S, ∑ r ∈ P with r ∣ reflected N t ∧ 2 * t.2.2 ≤ r, F r t =
+    ∑ a ∈ Finset.image (fun t => t.1 * t.2.1) S,
+      ∑ m ∈ Finset.Ico 1 a,
+        ∑ t ∈ {t ∈ S | t.1 * t.2.1 = a} with m ∣ reflected N t ∧ reflected N t / m ∈ P ∧ (a + 2 * m) * t.2.2 ≤ N,
+          F (reflected N t / m) t
+'RoughFifthSwitch.blue_outer_cofactor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_three_blocks_separated {N m r s J : ℕ} {t : Triple} (ht : t ∈ switchBox N (blueCut N))
+  (hfac : m * s * r = reflected N t) (hm : reverseLevel N < m) (hs : reverseLevel N < s) (hJ : (3 * J) ^ 12 ≤ N) :
+  J * r < t.2.2
+'RoughFifthSwitch.blue_three_blocks_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_pair_cofactor_classes {N r s : ℕ} {t : Triple} (ht : t ∈ afterCloseTwoVisible N)
+  (hr : Nat.Prime r) (hs : Nat.Prime s) (hrs : r < s) (hDr : reverseLevel N < r) (hrn : r ∣ reflected N t)
+  (hsn : s ∣ reflected N t) (hc : logSquareCut N ≤ smallPrimeLimit (reverseLevel N))
+  (hc' : logSquareCut N ≤ reverseLevel N) :
+  have D := reverseLevel N;
+  have m := reflected N t / (r * s);
+  have S := afterCloseTwoVisible N;
+  have T := twoVisibleCrossings N S;
+  m < (D + 1) ^ 2 ∧
+    (t ∈ T ↔ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ q ≤ D ∧ D < m ∧ m = p * q) ∧
+      (t ∈ roughNegativeRows N (S \ T) ↔ m = 1 ∨ D < m ∧ Nat.Prime m)
+'RoughFifthSwitch.blue_pair_cofactor_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_paired_row_mass (n : ℕ) (A : Finset ℕ) (hp : ∀ r ∈ A, Nat.Prime r) (hA : 2 ≤ A.card) :
+  ∑ r ∈ A, Real.log ↑r / Real.log ↑n =
+    (∑ r ∈ A, ∑ s ∈ A, if r < s then Real.log ↑(r * s) / Real.log ↑n else 0) / ↑(A.card - 1)
+'RoughFifthSwitch.blue_paired_row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_paired_column_mass (N : ℕ) (P : Finset ℕ) (hP : ∀ r ∈ P, Nat.Prime r) (S : Finset Triple) :
+  ∑ r ∈ P, largePrimeColumn N r S = pairedColumnMass N P S
+'RoughFifthSwitch.blue_paired_column_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_frozen_iff_paired_columns :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N →
+            have S := afterCloseTwoVisible N;
+            have T := twoVisibleCrossings N S;
+            have V := roughNegativeRows N (S \ T);
+            have P := {x ∈ N.primesLE | reverseLevel N < x};
+            pairedColumnMass N P T - pairedColumnMass N P V +
+                ∑ t ∈ (S \ T) \ V, reverseTailRow (reflected N t) (reverseLevel N) ≤
+              ε * ↑(roughWindow N).card
+'RoughFifthSwitch.blue_frozen_iff_paired_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_model_cofactor_density {s : ℝ} (hs : 1 < s) (hs₂ : s ≤ 2) :
+  ∫ (x : ℝ) in s - 1..s / 2, s / (x * (s - x)) = -Real.log (s - 1)
+'RoughFifthSwitch.blue_model_cofactor_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_model_outer_lower {y : ℝ} (hy : 0 < y) :
+  -(y * Real.log y) / (1 + Real.exp (-1)) ≤ outerReciprocalModel y
+'RoughFifthSwitch.blue_model_outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoughFifthSwitch.blue_model_outer_positive {y : ℝ} (hy : 0 < y) (hy₁ : y < 1) : 0 < outerReciprocalModel y
+'RoughFifthSwitch.blue_model_outer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

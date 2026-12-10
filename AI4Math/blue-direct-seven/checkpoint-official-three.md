@@ -260,3 +260,14 @@
 - RoughFifthBlueOuterResidue.lean 的 blue_large_outer_residue 在每个满足 2w≤r 的实际原行给出 (a,r)=1、m<a，以及 m=(N*r⁻¹ mod a)、w=(N−rm)/a。blue_large_outer_fiber_card 证明每个固定 (a,r) 至多产生一条原行。blue_large_outer_residue_classes 在平方截断和 m≤D² 的既有范围用这个可计算的 m 判别正类 p*q 和负类素数。两个类的联合总量仍开放。
 - 以上三个模块严格编译、新进程独立导入退出 0。rough-fifth-blue-outer-import.log 打印本轮 12 个新导出结论、前一轮的蓝队充分条件及全部传递公理。仅见 propext、Classical.choice、Quot.sound。rough-fifth-blue-outer-sample.log 的有限枚举在 N=2²⁸ 的 5295 个原行上重建了 r≥2w 的 4 次正关联与 210 次负关联，4 个选定正行中有 2 个满足 J=3，3 个满足 J=4。样本只用于检验变量切换。
 - 下一轮从 blue_frozen_iff_without_comparable_outer 取 J≥2。优先估计相隔较远的一侧 r>Jw：固定 a 后，m 由 N*r⁻¹ mod a 唯一给出，还须保留 r、w 同为素数、原行属于幸存盒，以及 m=pq 和 m 为素数的相对数量，再和 r<w/J 一侧及其他原行统一计账。分布估计需要控制同一个反射方程中的素数相关性。2026-12-11 本轮官方查询 proved=false，最近研究报备 21267，gap_status=open，pending_verifications=0，尚无整题提交。原 AI4Math 半小时排程为 ACTIVE，上次运行因 HTTP 403 地区限制失败。
+
+## 2026-12-11 00:38 蓝队移动分界、真实余因子直线与双素因子配对
+
+- RoughFifthBlueCommonPrime.lean 的 blue_comparable_outer_power_budget 对每个 ε>0 给出统一 K 和 N₀。凡 N≥N₀ 为偶数且 (2J)^K≤D，双可见跨界正行中有某个大素因子 r 与 w 相差至多 J 倍的整批行，其行数和长权重都 ≤ εM。blue_frozen_iff_without_sqrt_log_outer 取实际的 J=⌊exp(√log D)⌋ 并证明删行后的命题等价于官方题面。D=⌊N^(1/4)⌋，M=#roughWindow N。
+- RoughFifthBlueOuterLines.lean 的 blue_outer_signed_lines 对任意幸存行子集、任意大素数批次、任意权重，按 (a,m) 重排 r≥2w 一侧的两类真实关联，保留原始素数 w、r=(N−aw)/m 为批内素数、整除性、删行条件与精确端点 (a+2m)w≤N。实际符号只依赖 m。blue_outer_deep_full_window 证明 4m≤a 时这个端点自动满足。blue_outer_line_primitive 和 blue_outer_line_local_roots 给出原直线的互素性、奇异因子分解和逐素数坏剩余类的精确个数。
+- RoughFifthBlueOuterPairs.lean 的 blue_pair_cofactor_classes 处理集合中共同整除 n 的一对不同大素数 r<s。令 b=n/(rs)，从 N<(D+1)^4 得 b<(D+1)^2。正类恰为 b=pq 且 p<q≤D<pq；负类恰为 b=1 或 b 是大于 D 的素数。blue_three_blocks_separated 对 n=msr、s,m>D 的真实行证明 (3J)^12≤N 时 Jr<w。对双大因子正行和三大因子负行，互换 r,s 同样适用。
+- 同模块 blue_paired_row_mass、blue_paired_column_mass、blue_frozen_iff_paired_columns 已把不重复的大素数对接回冻结题面。含 k≥2 个选定大素数的实际行，将每对的 log(rs)/log n 除以 k−1 后加总，恰好保留原列总权；单因子行保留原权。固定同一对 r,s 可比较余因子 pq、1 和大素数 P。对三大素因子负行，每对系数为 1/2。
+- RoughFifthBlueCofactorModel.lean 的 blue_model_cofactor_density、blue_model_outer_lower、blue_model_outer_positive 证明了连续倒数密度模型的公式与正下界。原盒上的联合素数分布仍待证明。outer_cofactor_sample.py 独立按 (a,m) 枚举并与原枚举核对。N=2²⁸ 的原始双素数关联为正 242、负 210，原始净对数权约 +26.02；删行后变为正 4、负 210，净权约 −138.79。N=2²⁸+2、2²⁸+34 在删行前就有负净权。整数计数为穷举，对数为浮点值。记录在 rough-fifth-blue-cofactor-sample.log。
+- 下一步以 blue_frozen_iff_paired_columns 进入低 r 区域。对同一批 rs 在 aw+b·rs=N 中合计 b=pq、b=1、b=P 的原行和系数。保留单大素因子的行及两类以外的有符号余项，再证明对所有充分大偶数的共同单侧上界。模逆与区间的参考是 Goldbach 的 TwinPrimes/SwitchThroughSquareRoot/IncompleteKloosterman 和 DeepMind 的 Sieve/Kloosterman；SemiprimeSieve/BilinearApprox 处理 Selberg 双线性模型。OpenAI 的 WeightedPartialSumBound 可在获得前缀界后恢复权重。Anthropic zeta23 的临界线零点比例目前尚无接入本盒联合素数估计的推论。官方研究报备 21353，gap_status=open、pending_verifications=0。尚无整题提交。
+
+- Lean 4.36.0 在 --tstack=131072 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true 下严格编译通过。另一进程一起导入 OuterLines、OuterPairs、CofactorModel，核验 18 个导出定理的类型和传递公理，只有 propext、Classical.choice、Quot.sound。详见 rough-fifth-blue-pair-import.log。

@@ -1,0 +1,5 @@
+'RoughFifthSwitch.blue_pair_cofactor_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_three_blocks_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_paired_row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_paired_column_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_paired_columns' depends on axioms: [propext, Classical.choice, Quot.sound]

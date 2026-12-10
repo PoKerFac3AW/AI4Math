@@ -1,0 +1,3 @@
+'RoughFifthSwitch.blue_model_cofactor_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_model_outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_model_outer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
