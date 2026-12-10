@@ -231,3 +231,22 @@
 - 接下来聚合余下的双可见跨界正行（q>Bp），用 b=pq 给同一 N 的实际行分组，以权重 1−log b/log N 比较反射粗合数非素数幂的 −1 贡献，保留其他行的带符号余项。能否达到任意 ε 界仍开放。
 - 本轮官方目录 proved=false，研究报备 21011，gap_status=open，pending_verifications=0。当前官方工作树无本题整题直传回执。原 AI4Math 每半小时跟进已开启。
 
+## 2026-12-10 23:47 蓝队共同大素因子列
+
+- `RoughFifthBlueCommonPrime.lean` 在上轮删去接近因子的原行集合上，证明双可见跨界正行和粗合数非素数幂负行都可按同一个整除反射数 n=N−uvw 的素数 r>D 汇总。D=⌊N^(1/4)⌋。每次关联的权重恰为 log r/log n。`blue_square_cut_le_small_prime_limit` 联结对数平方截断与小素因子截断，保证这两类余行平方自由。`blue_common_prime_balance_exact` 是有限总和的精确等式，对所有充分大的 N 成立。`blue_frozen_iff_common_prime_balance` 接入原官方题面，保留两类以外原行的带符号和。
+- `blue_common_column_classes` 对每条实际关联将两类的判别降到 m=n/r。正类的可见根基为 p*q，其中 p<q≤D<pq；负类满足 m>1 且 minFac(m)>D。在 m≤D² 时正类恰为 m=pq，负类恰为素数 m>D。`blue_small_cofactor_classes` 给出两个方向；`blue_high_column_by_cofactor` 对 2N≤3rD² 的整列给出实际对数权和式。
+- 设 B=⌊exp((log D)^(1/4))⌋。`blue_top_prime_columns_nonpositive` 无条件证明对充分大的 N，若 r>D 为素数且 2N≤3rDB，则上面这两类的第 r 列正质量等于零，正负差非正。`blue_split_common_prime_balance` 在精确总余额中扣除这整段真实负质量。中段 r 的总差以及另外保留的原行仍需共同估计。
+- 本机 Lean 4.36.0 严格编译通过，十个导出定理只使用 propext、Classical.choice、Quot.sound。记录在 `rough-fifth-blue-common-prime-lean.log` 与 `rough-fifth-blue-common-prime-import.log`。官方目录仍为 proved=false，本题尚无整题提交。实际研究报备 21098，gap_status=open，pending_verifications=0。
+- `common_prime_column_sample.py` 的整数枚举在 N=2²⁸ 走遍原盒 5295 行，在 391 个非空高列中找出 4 个含双可见跨界正行且没有对应粗合数负行的列。r=108917 时，原行 (53,59,47147) 反射到 121006787=11·101·108917。下一步对中段 r 作成组比较，并保留其余原行的实际符号。有限样本只说明该量级存在正列。
+- 用户指定 GitHub 使用私有仓库 PoKerFac3AW/AI4Math。初始源码与核验快照已推送，公开的 PoKerFac3AW/01 未推送研究文件。后续以本检查点继续蓝队。
+
+
+## 2026-12-11 00:02 蓝队的成组素因子计数与特殊列
+
+- `RoughFifthBlueColumnWitness.lean` 已修复并严格编译。`blue_concrete_prime_column` 与 `blue_concrete_column_positive` 证明 N=2²⁸、r=108917 的整个原盒仅有 (53,59,47147) 落入此列，实际反射长权为 log(108917)/log(121006787)>0。
+- `RoughFifthBlueRectangleCounts.lean` 的 `blue_prime_batch_rectangle_exact` 将任意素数批次的实际关联，按 r>k 与 n≤x 两个条件，写成带符号整数计数的非负线性组合。`blue_rectangle_weight_mono` 保留原符号的单侧单调性。`blue_frozen_iff_rectangle_balance` 保留其他全部原行，将精确恒等式接回冻结题面。思路来源为 OpenAI 的加权分部求和，原文件见 https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/NumberTheory/OrdinaryCorrelations/AbsoluteDefect/WeightedPartialSumBound.lean 。
+- 同文件的 `blue_batch_endpoint_error` 与 `blue_batch_endpoint_negligible` 将分母由 log n 冻结到 log N。一个正行的全部选定素因子的对数之和至多 log n，因此误差最多 log 3/log N。负行的替换只抬高上界。一次处理任意一整批 r，截断点允许随 N 选取，实际总误差上界为任意 ε 乘官方粗数窗。逐批累加该 ε 上界需要另行分配误差。
+- `RoughFifthBlueExceptionalColumn.lean` 的 `blue_third_prime_above_sqrt` 证明对 N≥3¹² 原盒第三素数 w>√N。`blue_ramified_incidence` 证明同时整除 N 和 n=N−uvw 的素数 r 必等于 w。两个超过 √N 的不同素数不能同时整除 N。把原行映到余因子 m=n/r 后得到单射，`blue_ramified_batch_card` 给出整批关联数至多 ⌊√N⌋。`blue_ramified_batch_negligible` 得到任意两个原盒子集的该批带符号质量绝对值为 o(#roughWindow)。`blue_frozen_of_coprime_endpoint` 给出回到官方题面的充分条件，尚需证明其中的输入 `coprimeEndpointBalance` 单侧界。
+- 3 个源码模块严格编译退出 0。新进程独立导入两个入口并打印所有 12 个导出结论的传递公理，仅为 propext、Classical.choice、Quot.sound。记录见 `rough-fifth-blue-rectangle-import.log`。
+- `common_prime_column_sample.py 268435456 --batch 65536 131072` 枚举原盒 5295 行。此区间内共有 3 次正关联和 63 次负关联，实际净权重约 −36.5194，冻结分母后约 −35.2434。计数使用整数，对数数值为浮点近似。含该孤立正列的此样本中全部矩形计数均≤0。多组结果留在 `rough-fifth-blue-rectangle-sample.log`。
+- 下一步处理 r 不整除 N 的原始关联。先固定原乘子 a=uv 和反射余因子 m，保留 aw+mr=N 的共同区间与互素剩余类，在已验证的高列小余因子范围对 m=pq 与素数 m 的带符号整数计数作分部或切换。共同模数下的素数相关性，以及其他原行的带符号余额，仍需要统一上界。官方题号 L-goldbach-blue-rough-fifth-small-product-switch，研究报备 21165，open，pending_verifications=0，整题未提交。原 AI4Math 聊天的半小时排程为 ACTIVE，最近一次调用收到 HTTP 403 地区错误。

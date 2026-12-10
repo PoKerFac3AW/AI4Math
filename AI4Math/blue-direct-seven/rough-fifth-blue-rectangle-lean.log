@@ -1,0 +1,5 @@
+'RoughFifthSwitch.blue_rectangle_weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_prime_batch_rectangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_rectangle_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_batch_endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_batch_endpoint_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]

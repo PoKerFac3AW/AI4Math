@@ -1,0 +1,37 @@
+RoughFifthSwitch.blue_frozen_iff_rectangle_balance :
+  blueFrozenStatement ↔
+    ∀ (ε : ℝ), 0 < ε → ∀ᶠ (N : ℕ) in Filter.atTop, Even N → rectangleBalance N ≤ ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_batch_endpoint_negligible (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Even N →
+      ∀ (P : Finset ℕ),
+        (∀ r ∈ P, Nat.Prime r) →
+          have S := afterCloseTwoVisible N;
+          have T := twoVisibleCrossings N S;
+          have V := roughNegativeRows N (S \ T);
+          ∑ r ∈ P, (largePrimeColumn N r T - largePrimeColumn N r V) ≤ batchEndpoint N P T V + ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_ramified_batch_card {N : ℕ} (hN : 3 ^ 12 ≤ N) (P : Finset ℕ) (hP : ∀ r ∈ P, Nat.Prime r ∧ r ∣ N)
+  {S : Finset Triple} (hS : S ⊆ switchBox N (blueCut N)) : (columnIncidences N P S).card ≤ N.sqrt
+RoughFifthSwitch.blue_ramified_batch_negligible (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Even N →
+      ∀ (P : Finset ℕ),
+        (∀ r ∈ P, Nat.Prime r ∧ r ∣ N) →
+          ∀ T ⊆ switchBox N (blueCut N),
+            ∀ V ⊆ switchBox N (blueCut N),
+              |∑ r ∈ P, (largePrimeColumn N r T - largePrimeColumn N r V)| ≤ ε * ↑(roughWindow N).card
+RoughFifthSwitch.blue_frozen_of_coprime_endpoint
+  (h : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (N : ℕ) in Filter.atTop, Even N → coprimeEndpointBalance N ≤ ε * ↑(roughWindow N).card) :
+  blueFrozenStatement
+'RoughFifthSwitch.blue_concrete_prime_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_concrete_column_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_rectangle_weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_prime_batch_rectangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_iff_rectangle_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_batch_endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_batch_endpoint_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_third_prime_above_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_batch_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_batch_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_of_coprime_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

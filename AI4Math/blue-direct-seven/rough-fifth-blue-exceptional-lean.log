@@ -1,0 +1,5 @@
+'RoughFifthSwitch.blue_third_prime_above_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_batch_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_ramified_batch_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_frozen_of_coprime_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

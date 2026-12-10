@@ -1,0 +1,82 @@
+{
+  "N": 268435456,
+  "D": 128,
+  "small_prime_limit": 9,
+  "lower_product_width": 4,
+  "upper_crossing_depth": 1,
+  "batches": [
+    {
+      "prime_range": [
+        108917,
+        108918
+      ],
+      "positive_incidences": 1,
+      "negative_incidences": 0,
+      "direct_balance": 0.6231862235003414,
+      "endpoint_balance": 0.5976024866077375,
+      "prefix_correction": 0.02558373689260382,
+      "peak_upper_bound": 0.6334599986339017,
+      "largest_positive_endpoint_count": 1,
+      "largest_positive_rectangle_count": 1
+    },
+    {
+      "prime_range": [
+        65536,
+        131072
+      ],
+      "positive_incidences": 3,
+      "negative_incidences": 63,
+      "direct_balance": -36.5194368111814,
+      "endpoint_balance": -35.24339030373189,
+      "prefix_correction": -1.2760465074495009,
+      "peak_upper_bound": -35.24339030373189,
+      "largest_positive_endpoint_count": 0,
+      "largest_positive_rectangle_count": 0
+    },
+    {
+      "prime_range": [
+        10923,
+        349526
+      ],
+      "positive_incidences": 4,
+      "negative_incidences": 292,
+      "direct_balance": -169.24177497347333,
+      "endpoint_balance": -163.06237591215887,
+      "prefix_correction": -6.179399061314444,
+      "peak_upper_bound": -163.06237591215887,
+      "largest_positive_endpoint_count": 0,
+      "largest_positive_rectangle_count": 0
+    },
+    {
+      "prime_range": [
+        129,
+        268435457
+      ],
+      "positive_incidences": 4,
+      "negative_incidences": 891,
+      "direct_balance": -422.50175751191165,
+      "endpoint_balance": -407.20210368279885,
+      "prefix_correction": -15.299653829112732,
+      "peak_upper_bound": -407.20210368279885,
+      "largest_positive_endpoint_count": 0,
+      "largest_positive_rectangle_count": 0
+    }
+  ],
+  "original_rows": 5295,
+  "negative_rows": 425,
+  "positive_rows": 4,
+  "nonempty_high_columns": 391,
+  "high_columns_with_positive_rows_and_no_negative_rows": 4,
+  "first_exact_witness": {
+    "r": 108917,
+    "positive_rows": 1,
+    "negative_rows": 0,
+    "u_v_w_n_m": [
+      53,
+      59,
+      47147,
+      121006787,
+      1111
+    ]
+  }
+}

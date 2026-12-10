@@ -1,0 +1,2 @@
+'RoughFifthSwitch.blue_concrete_prime_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughFifthSwitch.blue_concrete_column_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

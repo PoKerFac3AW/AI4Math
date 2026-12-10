@@ -1,0 +1,21 @@
+RoughFifthSwitch.blue_frozen_iff_common_prime_balance :
+  RoughFifthSwitch.blueFrozenStatement ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          Even N → RoughFifthSwitch.commonPrimeBalance N ≤ ε * ↑(RoughFifthSwitch.roughWindow N).card
+RoughFifthSwitch.blue_top_prime_columns_nonpositive :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (r : ℕ),
+      Nat.Prime r →
+        RoughFifthSwitch.reverseLevel N < r →
+          2 * N ≤
+              3 * r *
+                (RoughFifthSwitch.reverseLevel N *
+                  RoughFifthSwitch.lowerProductWidth (RoughFifthSwitch.reverseLevel N)) →
+            have S := RoughFifthSwitch.afterCloseTwoVisible N;
+            have T := RoughFifthSwitch.twoVisibleCrossings N S;
+            have V := RoughFifthSwitch.roughNegativeRows N (S \ T);
+            RoughFifthSwitch.largePrimeColumn N r T = 0 ∧
+              RoughFifthSwitch.largePrimeColumn N r T - RoughFifthSwitch.largePrimeColumn N r V ≤ 0
+'RoughFifthSwitch.blue_split_common_prime_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

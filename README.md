@@ -6,6 +6,8 @@
 | --- | --- |
 | 蓝队及 Red A 的现行 Lean 研究稿 | [源码](AI4Math/blue-direct-seven/) |
 | 两个大小接近的可见素因子所产生的正项估计 | [Lean 证明](AI4Math/blue-direct-seven/RoughFifthBlueTwoVisible.lean) · [独立导入记录](AI4Math/blue-direct-seven/rough-fifth-blue-close-import.log) |
+| 蓝队正负项的共同大素因子与最高区间的符号 | [Lean 证明](AI4Math/blue-direct-seven/RoughFifthBlueCommonPrime.lean) · [独立导入记录](AI4Math/blue-direct-seven/rough-fifth-blue-common-prime-import.log) |
+| 蓝队素因子批次的精确计数、对数分母误差与整除 N 的特殊列 | [批次计数](AI4Math/blue-direct-seven/RoughFifthBlueRectangleCounts.lean) · [特殊列](AI4Math/blue-direct-seven/RoughFifthBlueExceptionalColumn.lean) · [原盒正列实证](AI4Math/blue-direct-seven/RoughFifthBlueColumnWitness.lean) · [独立导入](AI4Math/blue-direct-seven/rough-fifth-blue-rectangle-import.log) |
 | Weyl、Petrow–Young 与 Burgess 的本机研究记录 | [Lean 模块与核验日志](AI4Math/blue-direct-seven/proof-live-0506/) |
 | ProofMesh 子题及其他独立证明 | [项目源码](AI4Math/project/) · [核验和提交记录](AI4Math/evidence/project/) |
 | 早期 Goldbach、Four、有限范围计算与 Lee 路线 | [早期工作区](AI4Math/earlier-work/) |
@@ -19,7 +21,7 @@
 使用 Lean 4.36.0 和 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从配置好这两项依赖的 Lake 项目运行下列命令，把脚本路径换成本仓库的实际路径。脚本在临时目录编译所选模块的本地依赖。
 
 ```sh
-lake env python /path/to/AI4Math/AI4Math/blue-direct-seven/verify.py RoughFifthBlueTwoVisible RoughFifthBlueAdjustedLong
+lake env python /path/to/AI4Math/AI4Math/blue-direct-seven/verify.py RoughFifthBlueExceptionalColumn RoughFifthBlueColumnWitness
 ```
 
 ## 参考代码
