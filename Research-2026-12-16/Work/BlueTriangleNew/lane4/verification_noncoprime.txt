@@ -1,0 +1,4 @@
+prime-by-prime exact label expansion passed for 3 cuts and 350 integers each
+4352 Ramanujan diagonal/off-diagonal checks passed
+400 weighted exact gcd inversions passed
+5 rational uniform scale checks passed

@@ -1,0 +1,5 @@
+N 12 Q 6 max kernel error 1.52e-14 box off -0.654 full diagonal 4.9287 S 2.4276
+N 25 Q 9 max kernel error 7.21e-14 box off 3.6537 full diagonal -6.1976 S -2.2729
+N 50 Q 15 max kernel error 5.51e-13 box off 11.449 full diagonal 21.416 S 20.037
+N 96 Q 22 max kernel error 4.8e-12 box off -6.4361 full diagonal 67.177 S 68.196
+N 150 Q 29 max kernel error 1.36e-11 box off 6.7961 full diagonal 144.11 S 161.4

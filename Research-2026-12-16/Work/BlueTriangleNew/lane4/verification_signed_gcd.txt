@@ -1,0 +1,6 @@
+exact gcd filters 31205
+rational derivative exponent checks 5
+true-prime two DFT identity d G M 1 5 5 error 1.1e-13
+true-prime two DFT identity d G M 2 4 4 error 2.7e-14
+true-prime two DFT identity d G M 3 3 1 error 2.2e-14
+true-prime two DFT identity d G M 2 6 3 error 1.9e-14

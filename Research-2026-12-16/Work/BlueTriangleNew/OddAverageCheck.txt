@@ -1,0 +1,15 @@
+X 1024 all-scale/all-center reconstruction error 4.441e-16
+B 1 max sum abs high tails 0.11026171 normalized by L^3/B^2 0.00024875
+B 2 max sum abs high tails 0.02773556 normalized by L^3/B^2 0.00025029
+B 4 max sum abs high tails 0.00688350 normalized by L^3/B^2 0.00024847
+B 8 max sum abs high tails 0.00189612 normalized by L^3/B^2 0.00027377
+X 4096 all-scale/all-center reconstruction error 6.661e-16
+B 1 max sum abs high tails 0.15903749 normalized by L^3/B^2 0.00021737
+B 2 max sum abs high tails 0.03306644 normalized by L^3/B^2 0.00018078
+B 4 max sum abs high tails 0.00871266 normalized by L^3/B^2 0.00019053
+B 8 max sum abs high tails 0.00203698 normalized by L^3/B^2 0.00017818
+X 16384 all-scale/all-center reconstruction error 8.882e-16
+B 1 max sum abs high tails 0.14394303 normalized by L^3/B^2 0.00012807
+B 2 max sum abs high tails 0.03657144 normalized by L^3/B^2 0.00013015
+B 4 max sum abs high tails 0.00980759 normalized by L^3/B^2 0.00013961
+B 8 max sum abs high tails 0.00210365 normalized by L^3/B^2 0.00011979

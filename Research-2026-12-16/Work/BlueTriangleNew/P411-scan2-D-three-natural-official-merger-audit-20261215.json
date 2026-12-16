@@ -1,0 +1,26 @@
+{
+  "parent_id": "blue_p411_scan2_312703_313200",
+  "parent_version": 1,
+  "parent_manifest": "P411-scan2-D-three-natural-local-windows-20261215.json",
+  "parent_manifest_sha256": "803a2adc9bda916b7e18905f974b2fc86c9845bbca79a9a05f035144e49f0d79",
+  "parent_actual_merged_sha256": "4306ff4250e384ad6efc3936ea08ebf46c8f935303b6eaa7d60bc66ae2f1ea41",
+  "parent_actual_merged_utf8_bytes": 11423,
+  "parent_installed_guard": true,
+  "child_id": "blue_p411_scan2_312703_312839_self",
+  "child_version": "Not created (proposal only)",
+  "child_source": "P411-scan2-D-self-contained-312703-312839-v2-20261215.lean",
+  "child_source_sha256": "69e13397d9980d8f09836a0f17c8fdaa93c9853879a9f5dbf58e95afbcc78a8a",
+  "child_helpers_sha256": "52542bfb3d85c1bef494bcb0c714a263c10839eff376149f2fe5eafa65063dca",
+  "child_proof_body": "by\n  exact pmScanDWindowFrozenExact",
+  "child_actual_merged_sha256": "a00dfafbe7578e6106049ba887784dd0df2ed81503ed7bcf2279619f1cf2767b",
+  "child_actual_merged_utf8_bytes": 683841,
+  "child_installed_guard": true,
+  "child_strict_exit": 0,
+  "child_strict_seconds": 77.1771,
+  "child_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "official_writes": false
+}

@@ -1,0 +1,2 @@
+390 exact upper sieve quadratic form checks
+138 shifted hard-block Fourier checks

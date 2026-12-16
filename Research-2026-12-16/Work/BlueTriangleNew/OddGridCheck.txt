@@ -1,0 +1,6 @@
+64 phase tests 576 max error 4.263e-14 max trim/(X L^2) 0
+128 phase tests 2304 max error 8.527e-14 max trim/(X L^2) 0.0017168
+256 phase tests 9216 max error 2.842e-13 max trim/(X L^2) 0.0034454
+512 phase tests 36864 max error 1.137e-12 max trim/(X L^2) 0.0047205
+1024 phase tests 251904 max error 2.728e-12 max trim/(X L^2) 0.0081054
+2048 phase tests 903168 max error 1.774e-11 max trim/(X L^2) 0.0054445

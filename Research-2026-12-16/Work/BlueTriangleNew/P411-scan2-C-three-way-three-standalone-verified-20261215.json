@@ -1,0 +1,102 @@
+{
+  "parent_id": "blue_p411_scan2_312209_312703",
+  "owner": "Seat 2 at last scoped check",
+  "parent_version": 1,
+  "manifest": "P411-scan2-C-three-natural-local-windows-20261215.json",
+  "manifest_sha256": "0b0e928e47f559332408676407ef908c4b487c57f9fc0cf499541cff0083fd6b",
+  "official_parent_merger_sha256": "f7e317c4cd09ee939c9ea9da28d5ebf8572d030c99017785880048fb77d9f348",
+  "official_parent_merger_utf8_bytes": 11423,
+  "parent_glue_lean": "Not yet Lean checked for C; exact named-child range holds by visible range addition, installed full and scoped guards only.",
+  "verified_closed": [
+    {
+      "node_id": "blue_p411_scan2_312209_312349_self",
+      "proposed_interval": [
+        312209,
+        312349
+      ],
+      "verified_J": 71602,
+      "source": "P411-scan2-C-self-contained-312209-312349-v2-20261215.lean",
+      "source_sha256": "195f350dfe2b9b3f6d30aeb084cd424246cfd45fa9eb4efa211a6488f647ca6a",
+      "source_utf8_bytes": 701186,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "740cae3b68e03b1bb4bd91aa993921c734852c5f9b0015809330f56023ec6db0",
+      "official_merger_sha256": "c26fffe2281140bffed39d4a12f1bd3139ee0e0a63147e499b90de287b6d0953",
+      "official_merger_utf8_bytes": 700862,
+      "example_args_json_ascii_bytes": 705742,
+      "verified_local_seconds": 80.6264,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-C-self-contained-312209-312349-v2-20261215.jsonl",
+      "verification_log_sha256": "aacb53ea3ca0ca0e1fcffb982e72bbeea052882b38b71d0dcc3dddae40cdecd0",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    },
+    {
+      "node_id": "blue_p411_scan2_312349_312563_self",
+      "proposed_interval": [
+        312349,
+        312563
+      ],
+      "verified_J": 77318,
+      "source": "P411-scan2-C-self-contained-312349-312563-v1-20261215.lean",
+      "source_sha256": "809d7848f8520be07e5230270d1179d6c6960130c2ac339224d42e0cc5364262",
+      "source_utf8_bytes": 769271,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "622e27b9c4e331a5b8100b73b47760f51644da1086afe92b76d22778e1a4403b",
+      "official_merger_sha256": "aacc2cd29b2e2d6e0331556332092f3e4287bea3b70c3fb8437c4ed550ecde94",
+      "official_merger_utf8_bytes": 768947,
+      "example_args_json_ascii_bytes": 774229,
+      "verified_local_seconds": 93.7564,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-C-self-contained-312349-312563-v1-20261215.jsonl",
+      "verification_log_sha256": "a79417ee58e690e4acb95cca0ed5c1b0439bcc5651df7c4be0747690c418aa3f",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    },
+    {
+      "node_id": "blue_p411_scan2_312563_312703_self",
+      "proposed_interval": [
+        312563,
+        312703
+      ],
+      "verified_J": 74358,
+      "source": "P411-scan2-C-self-contained-312563-312703-v1-20261215.lean",
+      "source_sha256": "27f5cec4de261188376c25892bc80ebf8777e2a72ec58e4883ac2379a6bca9d3",
+      "source_utf8_bytes": 762010,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "b3505156673f53995f8f0e1e7468c238a67a99957c47fa42201e6315e7e73333",
+      "official_merger_sha256": "6ec1ac3245eb6d710dd5edeafbef10d6b33bdf4559ddc8f9957ecd643fe98f98",
+      "official_merger_utf8_bytes": 761686,
+      "example_args_json_ascii_bytes": 766968,
+      "verified_local_seconds": 96.2271,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-C-self-contained-312563-312703-v1-20261215.jsonl",
+      "verification_log_sha256": "d934f89f9941783d689c83072ddf8275f19c401f64f64336e43bfe9658f6a860",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    }
+  ],
+  "verified_total_J": 223278,
+  "unproven": [],
+  "status": "The three standalone exact child propositions pass separately; parent named-child glue generated with unchanged frozen proposition and installed static guards but not Lean run; no integrated parent compilation or official write."
+}

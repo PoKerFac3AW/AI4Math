@@ -1,0 +1,2 @@
+{"event": "begin", "source": "P411-scan2-D-self-contained-313009-313200-20261215.lean", "elapsed": 0}
+{"event": "end", "seconds": 83.8034, "status": 0, "evidence": ["'ProofMesh.Node_blue_p411_scan2_313009_313200_self.goal' depends on axioms: [propext, Classical.choice, Quot.sound]"]}

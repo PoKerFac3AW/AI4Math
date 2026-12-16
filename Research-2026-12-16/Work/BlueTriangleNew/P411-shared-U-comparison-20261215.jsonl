@@ -1,0 +1,4 @@
+{"event": "begin", "name": "blue_p411_comparison_two_rows_old", "nbytes": 408189, "sha256": "91211f824501051311911f54fbde74b4d45be62b392b37ed979e0923f27e879c"}
+{"event": "end", "name": "blue_p411_comparison_two_rows_old", "seconds": 86.7786, "exit_code": 0, "lean_lines": ["'ProofMesh.Node_blue_p411_comparison_two_rows_old.goal' depends on axioms: [propext, Classical.choice, Quot.sound]"]}
+{"event": "begin", "name": "blue_p411_comparison_two_rows_reuse", "nbytes": 461543, "sha256": "5b256e8685469ee4edf17e4d05bc959a45c5741626572a0aa1d41070d647a168"}
+{"event": "end", "name": "blue_p411_comparison_two_rows_reuse", "seconds": 32.5058, "exit_code": 0, "lean_lines": ["'ProofMesh.Node_blue_p411_comparison_two_rows_reuse.goal' depends on axioms: [propext, Classical.choice, Quot.sound]"]}

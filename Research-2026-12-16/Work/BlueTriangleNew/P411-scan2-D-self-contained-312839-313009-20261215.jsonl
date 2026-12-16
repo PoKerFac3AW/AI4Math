@@ -1,0 +1,2 @@
+{"event": "begin", "source": "P411-scan2-D-self-contained-312839-313009-20261215.lean", "elapsed": 0}
+{"event": "end", "seconds": 82.5448, "status": 1, "evidence": ["C:\\Users\\56488\\Documents\\ChatGPT\\AI4Math\\work\\BlueTriangleNew\\P411-scan2-D-self-contained-312839-313009-20261215.lean:2994:52: error: Application type mismatch: The argument", "'ProofMesh.Node_blue_p411_scan2_312839_313009_self.goal' depends on axioms: [propext,"]}

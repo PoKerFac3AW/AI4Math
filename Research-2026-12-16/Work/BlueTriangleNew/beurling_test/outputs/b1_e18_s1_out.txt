@@ -1,0 +1,39 @@
+
+=== model REAL, N0=2^18, A=2.5, #zeros=54 (active at N0: 51, fully active: 8), locked bands T=[32.0]  [21s]
+ positivity: min dpsi_c/dx over x>=2 = 0.6667;  max|psi_c-x|/sqrt x (x>=1e3) = 0.563;  max_y |D(y)| = 0.263 (sum 1/g = 0.77)
+ discrete: #primes=25119, F monotone=True, max|psi_P-x|/sqrt x = 0.613, max|psi_P-psi_c| = 15.88
+ zeta_c residue G(1) = 0.999688, rho_P = 0.746343
+ N-count error  k: max|N_c-G(1)x|/sqrt x , max|N_P-rho_P x|/sqrt x  on [2^k,2^k+1):
+   10:0.026/0.173  11:0.041/0.164  12:0.026/0.155  13:0.038/0.188  14:0.038/0.146  15:0.055/0.139  16:0.032/0.143  17:0.040/0.115  18:0.019/0.116
+ at N0: S_c/N = -0.1096, S_P/N = -0.0437, ideal pair sum (X<=N0) = -0.1703, ideal (X<=N0/20) = -0.1048
+ locked-band self-pair 2Re kappa_T at N0: T=32:-0.016 (log^2T=12.0)
+ window |log N - log N0| <= 0.02: S_c/N  mean -0.077 sd 0.107 max +0.089 min -0.200
+   (S_P - S_c)/N over 51 N in window: mean -0.0106 sd 0.0293 max|.| 0.0714
+   corr(S_c/N, ideal) = 0.981, rms(S_c/N - ideal) = 0.029
+ wide range N in [N0/8, 1.1 N0]: max|S_c/N| = 0.445 at N/N0 = 0.4441; rms 0.120
+
+=== model A2, N0=2^18, A=2.5, #zeros=54 (active at N0: 51, fully active: 8), locked bands T=[32.0]  [21s]
+ positivity: min dpsi_c/dx over x>=2 = 0.6667;  max|psi_c-x|/sqrt x (x>=1e3) = 0.620;  max_y |D(y)| = 0.283 (sum 1/g = 0.79)
+ discrete: #primes=25119, F monotone=True, max|psi_P-x|/sqrt x = 0.738, max|psi_P-psi_c| = 15.27
+ zeta_c residue G(1) = 0.999713, rho_P = 0.746890
+ N-count error  k: max|N_c-G(1)x|/sqrt x , max|N_P-rho_P x|/sqrt x  on [2^k,2^k+1):
+   10:0.033/0.252  11:0.031/0.226  12:0.059/0.224  13:0.059/0.219  14:0.044/0.205  15:0.042/0.185  16:0.047/0.184  17:0.048/0.169  18:0.022/0.132
+ at N0: S_c/N = +0.2283, S_P/N = +0.2437, ideal pair sum (X<=N0) = +0.1748, ideal (X<=N0/20) = +0.1933
+ locked-band self-pair 2Re kappa_T at N0: T=32:+0.153 (log^2T=12.0)
+ window |log N - log N0| <= 0.02: S_c/N  mean +0.242 sd 0.014 max +0.263 min +0.199
+   (S_P - S_c)/N over 51 N in window: mean +0.0053 sd 0.0336 max|.| 0.0779
+   corr(S_c/N, ideal) = 0.569, rms(S_c/N - ideal) = 0.032
+ wide range N in [N0/8, 1.1 N0]: max|S_c/N| = 0.596 at N/N0 = 0.9146; rms 0.167
+
+=== model SLIP, N0=2^18, A=2.5, #zeros=54 (active at N0: 51, fully active: 8), locked bands T=[32.0]  [21s]
+ positivity: min dpsi_c/dx over x>=2 = 0.6667;  max|psi_c-x|/sqrt x (x>=1e3) = 0.490;  max_y |D(y)| = 0.247 (sum 1/g = 0.77)
+ discrete: #primes=25114, F monotone=True, max|psi_P-x|/sqrt x = 0.645, max|psi_P-psi_c| = 17.61
+ zeta_c residue G(1) = 0.999359, rho_P = 0.745053
+ N-count error  k: max|N_c-G(1)x|/sqrt x , max|N_P-rho_P x|/sqrt x  on [2^k,2^k+1):
+   10:0.025/0.251  11:0.033/0.196  12:0.033/0.185  13:0.037/0.163  14:0.034/0.157  15:0.041/0.156  16:0.028/0.145  17:0.043/0.135  18:0.022/0.109
+ at N0: S_c/N = -0.1110, S_P/N = -0.1229, ideal pair sum (X<=N0) = -0.1510, ideal (X<=N0/20) = -0.0911
+ locked-band self-pair 2Re kappa_T at N0: T=32:+0.009 (log^2T=12.0)
+ window |log N - log N0| <= 0.02: S_c/N  mean -0.060 sd 0.061 max +0.129 min -0.130
+   (S_P - S_c)/N over 51 N in window: mean +0.0162 sd 0.0332 max|.| 0.0920
+   corr(S_c/N, ideal) = 0.949, rms(S_c/N - ideal) = 0.025
+ wide range N in [N0/8, 1.1 N0]: max|S_c/N| = 0.358 at N/N0 = 0.9651; rms 0.126

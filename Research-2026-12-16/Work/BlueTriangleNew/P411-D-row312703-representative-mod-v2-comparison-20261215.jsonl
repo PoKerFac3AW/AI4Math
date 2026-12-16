@@ -1,0 +1,4 @@
+{"event": "begin", "name": "P411-D-row312703-full-U-original-boxes-mod-v2", "nbytes": 187218, "sha256": "e382f9e08aa663e65c38736ca2c1003521d1f201e44004733a9f7ed6403b0fab"}
+{"event": "end", "name": "P411-D-row312703-full-U-original-boxes-mod-v2", "seconds": 38.6774, "exit_code": 0, "lean_lines": ["'q312703' depends on axioms: [propext, Classical.choice, Quot.sound]"]}
+{"event": "begin", "name": "P411-D-row312703-sparse-U-late-boxes-mod-v2", "nbytes": 153526, "sha256": "6e742d73558888a73b128edb5a23dbd396337cbc3821cd51961952b50de9d8e5"}
+{"event": "end", "name": "P411-D-row312703-sparse-U-late-boxes-mod-v2", "seconds": 30.9182, "exit_code": 0, "lean_lines": ["'q312703' depends on axioms: [propext, Classical.choice, Quot.sound]"]}

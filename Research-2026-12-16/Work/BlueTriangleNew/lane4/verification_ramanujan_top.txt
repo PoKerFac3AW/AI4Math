@@ -1,0 +1,2 @@
+8940 inverse-to-Ramanujan and divisor expansions passed
+54 exact Haar zero-average and numerical double Mobius factorization checks passed

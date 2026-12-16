@@ -1,0 +1,5 @@
+exact integer mirror checks 180
+12 4096 max mirror error 2.33e-14, variance 1.280811, mean Q 1.280811, max score 2.4988, max |S|/X 3.98952
+15 32768 max mirror error 4.79e-13, variance 1.315839, mean Q 1.315839, max score 2.7698, max |S|/X 4.14075
+18 262144 max mirror error 1.09e-12, variance 1.338039, mean Q 1.338039, max score 3.0483, max |S|/X 5.15548
+translated paths and odd square checks 8

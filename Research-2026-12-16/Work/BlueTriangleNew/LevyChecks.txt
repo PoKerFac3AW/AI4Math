@@ -1,0 +1,4 @@
+N 8388608 cell 1024 steps_per_block 128 active 11 changed 22528
+checks 0 0 0 0 0
+Q 1081344 predicted 1081344
+delta_plus 251814.7067015 delta_minus 1910873.293299

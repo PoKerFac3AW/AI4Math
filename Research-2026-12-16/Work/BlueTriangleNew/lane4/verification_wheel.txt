@@ -1,0 +1,4 @@
+19950 exact conductor reductions passed
+15048 complete additive lifts passed
+19120 exact wheel union tests passed
+209484 scaled Mobius intersection tests passed

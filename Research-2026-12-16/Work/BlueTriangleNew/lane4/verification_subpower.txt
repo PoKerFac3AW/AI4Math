@@ -1,0 +1,2 @@
+1497 exact Euler coefficient identities passed
+5584 Haar second differences and pole subtraction passed

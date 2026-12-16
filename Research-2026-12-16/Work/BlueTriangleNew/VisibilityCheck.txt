@@ -1,0 +1,11 @@
+packets 73 points 889 cross beta mirror 0.16795506150335907 control 9.856106103358177e-08
+mirror-shell A=1 889 min sampled density -1.620777
+mirror-shell A=1.1 889 min sampled density -0.98368
+mirror-shell A=2.5 889 min sampled density 0.986993
+mirror-shell log^2 K=1 889 min sampled density 0.746894
+mirror-shell log^3 889 min sampled density 0.868375
+real-prefix A=1 1561 min sampled density -1.632656
+real-prefix A=1.1 1561 min sampled density -1.201586
+real-prefix A=2.5 1561 min sampled density 0.904575
+real-prefix log^2 K=1 1561 min sampled density 0.467749
+real-prefix log^3 1561 min sampled density 0.726033

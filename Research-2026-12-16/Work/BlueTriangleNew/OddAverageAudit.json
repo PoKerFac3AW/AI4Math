@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "input_archive": "OddArc-20261213.zip",
+  "paper": "OddAverage.md",
+  "formal_file": "OddAverage.lean",
+  "formal_verification": "PASS",
+  "printed_theorems": 5,
+  "allowed_axioms_observed": ["propext", "Classical.choice", "Quot.sound"],
+  "formal_scope": [
+    "finite inverse geometric sum",
+    "finite signed translation sum",
+    "exact fourth-power kernel",
+    "complex unit-circle high-frequency norm bound",
+    "conditional finite geometric tail budget"
+  ],
+  "numerical_verification": "PASS",
+  "numerical_X": [1024, 4096, 16384],
+  "maximum_reconstruction_error": 8.882e-16,
+  "paper_new_bounds": [
+    "per-scale high tail O(log(X)^2/B^2)",
+    "all-scale high tail O(log(X)^3/B^2)",
+    "full contribution of h >= X exp(-log(2X)^(2/3)) is O(X log(X)^2)"
+  ],
+  "inherited_paper_inputs": [
+    "RH box mean-square estimate in lane5/TruePersistence.md",
+    "RH Cramer prefix mean-square estimate in MirrorTree.md",
+    "noncentral major arcs and exceptional short scales in OddArc.md"
+  ],
+  "remaining": [
+    "continuous integral and RH applications are paper-level",
+    "signed middle-frequency sum remains unbounded at target scale",
+    "exceptional centers retain unresolved short scales",
+    "full RH-only Goldbach triangle theorem remains open in this work"
+  ],
+  "external_submission": false
+}

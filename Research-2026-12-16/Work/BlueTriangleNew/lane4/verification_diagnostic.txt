@@ -1,0 +1,11 @@
+DFT, alias, phase and quadratic identities passed at N 80
+DFT, alias, phase and quadratic identities passed at N 107
+DFT, alias, phase and quadratic identities passed at N 192
+smooth main sign, N, ratio 0.393 500 1.1119
+smooth main sign, N, ratio -0.393 500 0.9823
+smooth main sign, N, ratio 0.393 1000 1.0675
+smooth main sign, N, ratio -0.393 1000 0.9685
+smooth main sign, N, ratio 0.393 2000 1.0449
+smooth main sign, N, ratio -0.393 2000 0.9703
+smooth main sign, N, ratio 0.393 4000 1.0315
+smooth main sign, N, ratio -0.393 4000 0.9749

@@ -1,0 +1,1 @@
+83892 disjoint cell, whole-cell local average and coverage checks passed

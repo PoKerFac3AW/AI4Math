@@ -1,6 +1,8 @@
 # AI4Math 证明与核验记录
 
-这个私有仓库保存本机 AI4Math 项目的 Lean 源码、研究检查点、历史证明稿和已有核验记录。蓝队当前研究的是官方题目 `L-goldbach-blue-rough-fifth-small-product-switch`。2026-12-10 的官方目录显示整题仍开放。最新检查点记录了已证明的部分、所用假设和剩余义务。[蓝队检查点](AI4Math/blue-direct-seven/checkpoint-official-three.md)
+[研究总览](Research-2026-12-16/) · [核验回执](Research-2026-12-16/Receipts.md) · [本地分支证明稿](AI4Math/historical/local-commits/) · [中心化三角和](Research-2026-12-16/Work/BlueTriangleNew/)
+
+这个公开仓库收录 AI4Math 项目的 Lean 源码、研究检查点、历史证明稿和已有核验记录。蓝队早期研究的官方题目是 `L-goldbach-blue-rough-fifth-small-product-switch`。2026-12-10 的官方目录显示整题仍开放。当时的检查点记录了已证明的部分、所用假设和剩余义务。[蓝队检查点](AI4Math/blue-direct-seven/checkpoint-official-three.md)
 
 | 内容 | 入口 |
 | --- | --- |

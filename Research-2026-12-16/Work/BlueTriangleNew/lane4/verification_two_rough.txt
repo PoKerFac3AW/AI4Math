@@ -1,0 +1,3 @@
+4938 Gauss inductions including nonsquarefree conductors passed
+11948 two-sided wheel and singleton sign tests passed
+6 scale inequalities passed

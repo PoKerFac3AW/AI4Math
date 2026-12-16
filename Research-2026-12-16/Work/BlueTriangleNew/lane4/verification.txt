@@ -1,0 +1,9 @@
+R powers at H=N^(1/32): 15/32 201/416
+H^14 magnitude: 7/16 < 15/32
+base-N coefficient exponent upper bound: 7/8
+Type I maximum power: 2303/2496
+Type II powers: both branches 1; log remainders after all dyadic sums: -24 -29/4
+Signed multiset products verified: 3060
+Nonzero product difference has at most 44 prime factors > N^(1/3) for N>2^15.
+Vaughan identity checked exactly on 2,000 (threshold,n) pairs.
+All elementary checks passed. Analysis remains a paper derivation, not Lean.

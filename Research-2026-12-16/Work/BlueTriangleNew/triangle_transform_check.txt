@@ -1,0 +1,7 @@
+PASS exact modular coefficient/PV tests: 400
+PASS explicit boundary stress vectors: 100
+PASS true von Mangoldt tests (including prime powers, floating point): 15
+Maximum scaled real/imaginary error: 5.65e-17 / 2.13e-16
+PASS exact integer dyadic kernel checks: 804
+PASS dyadic frequency partition and transition checks: 2664
+Scope: finite bookkeeping and identities, not a zero-ordinate bound or a proof of the target.

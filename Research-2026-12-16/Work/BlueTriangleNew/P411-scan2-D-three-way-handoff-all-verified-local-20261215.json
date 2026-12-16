@@ -1,0 +1,108 @@
+{
+  "parent_id": "blue_p411_scan2_312703_313200",
+  "owner": "Seat 2 at last scoped check",
+  "parent_version": 1,
+  "manifest": "P411-scan2-D-three-natural-local-windows-20261215.json",
+  "manifest_sha256": "803a2adc9bda916b7e18905f974b2fc86c9845bbca79a9a05f035144e49f0d79",
+  "official_parent_merger_sha256": "4306ff4250e384ad6efc3936ea08ebf46c8f935303b6eaa7d60bc66ae2f1ea41",
+  "official_parent_merger_utf8_bytes": 11423,
+  "parent_narrow_same_body_seconds": 8.0706,
+  "parent_narrow_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "parent_mathlib_run": "50.1145s local timeout with no diagnostics; no claim of production runtime",
+  "verified_closed": [
+    {
+      "node_id": "blue_p411_scan2_312703_312839_self",
+      "proposed_interval": [
+        312703,
+        312839
+      ],
+      "verified_J": 63996,
+      "source": "P411-scan2-D-self-contained-312703-312839-v2-20261215.lean",
+      "source_sha256": "69e13397d9980d8f09836a0f17c8fdaa93c9853879a9f5dbf58e95afbcc78a8a",
+      "source_utf8_bytes": 684165,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "52542bfb3d85c1bef494bcb0c714a263c10839eff376149f2fe5eafa65063dca",
+      "official_merger_sha256": "a00dfafbe7578e6106049ba887784dd0df2ed81503ed7bcf2279619f1cf2767b",
+      "official_merger_utf8_bytes": 683841,
+      "example_args_json_ascii_bytes": 688728,
+      "verified_local_seconds": 77.1771,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-D-self-contained-312703-312839-v2-20261215.jsonl",
+      "verification_log_sha256": "7e50b81450b05c0e03f2a080f3fbacc8c976bc1236290da72b0bde6ed10bad23",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    },
+    {
+      "node_id": "blue_p411_scan2_312839_313009_self",
+      "proposed_interval": [
+        312839,
+        313009
+      ],
+      "verified_J": 69230,
+      "source": "P411-scan2-D-self-contained-312839-313009-v2-20261215.lean",
+      "source_sha256": "2d78cb0947ba743f9f4a42ede64d6c9bc58569b010175003509a8db0ac1a88e4",
+      "source_utf8_bytes": 748087,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "fb2ac06677257482fb38aef9c2a5bdd26c8d43a65c84f4b2554f5bc2a66f9d0a",
+      "official_merger_sha256": "80eca4a9a16fbd77b1afbeec2b1b53741de0213214843055650e1fbeb4f68a79",
+      "official_merger_utf8_bytes": 747763,
+      "example_args_json_ascii_bytes": 753052,
+      "verified_local_seconds": 84.5166,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-D-self-contained-312839-313009-v2-20261215.jsonl",
+      "verification_log_sha256": "22b821c58ff9b3662357f1cfd44b1fe69dc25f3ce10b440ca4f5b8d8369db754",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    },
+    {
+      "node_id": "blue_p411_scan2_313009_313200_self",
+      "proposed_interval": [
+        313009,
+        313200
+      ],
+      "verified_J": 66647,
+      "source": "P411-scan2-D-self-contained-313009-313200-20261215.lean",
+      "source_sha256": "9aa3071e72b75e797acdb083284376b0c86f19110a570c2617b15f5f134a08ed",
+      "source_utf8_bytes": 741054,
+      "proof_body": "by\n  exact pmScanDWindowFrozenExact",
+      "helper_sha256": "2168652576287c75e50855b699cbce5a5434710f39cc83c2a676f9a597c6abec",
+      "official_merger_sha256": "12da94989f088c794f2fd0002e8ff73098062353fd0819c085126b249ecd8c6c",
+      "official_merger_utf8_bytes": 740730,
+      "example_args_json_ascii_bytes": 746019,
+      "verified_local_seconds": 83.8034,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_log": "P411-scan2-D-self-contained-313009-313200-20261215.jsonl",
+      "verification_log_sha256": "ce653874032d3bbf0b7039ac36073765b2398eb240d21206c66525d30c985570",
+      "installed_guards": [
+        "full",
+        "scoped"
+      ],
+      "release_or_submit": false
+    }
+  ],
+  "verified_total_J": 199873,
+  "unproven": [],
+  "status": "The three standalone exact child propositions pass separately; parent named-child glue checked with unchanged body and narrow imports; no integrated parent compilation or official write."
+}

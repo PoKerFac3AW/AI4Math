@@ -25,3 +25,9 @@
 [回执摘要](Receipts.md) 中 Goldbach 的 Hardy 前缀 Gram 反驳记录为 ACCEPTED，27 分。[对应源码](Goldbach-Relay/completed/L-goldbach-alpoge-li-liu-hardy-prefix-gram__refute__v2.lean)
 
 [Petrow–Young 1518 批次](Work/BlueDirectSeven/PetrowYoung-1518/) 包含同一压缩包中的 114 份 Lean 源文件和 90 份历史日志，保留模块名以便复核。
+
+## 补充实验与协作稿
+
+- [数值实验数据](Work/BlueTriangleNew/Strategy20261213/data/) 包含零点和不同尺度下的中心点数组。可用 NumPy 的 `load` 读取，保持 `allow_pickle=False`。
+- [分尺度统计](Work/BlueTriangleNew/NewTools20261213/data/) 和 [Beurling 实验输出](Work/BlueTriangleNew/beurling_test/outputs/) 可供复核数值观察。有限数值实验不能证明渐近估计。
+- [Erdős 411 和 778 协作稿](Supplement/Relay/ProofMesh-Relay/server-queue/) 包含 19 份 411 草稿和 6 份 778 草稿。部分文件含有未完成的证明步骤，归档时未重新核验。

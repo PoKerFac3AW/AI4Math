@@ -1,0 +1,8 @@
+X samples Qodd signed_sieve abs_error negative_terms
+32 93 283.10403639 319.35892514 62.99038674 16.0
+64 63 0.27161303 0.33666292 0.08351767 22.0
+128 127 0.31754358 0.3856533 0.12194128 51.0
+256 255 0.72786129 1.2415806 0.57434513 100.0
+prime-power check 64 diagonal-removed absolute change 0.16075393
+prime-power check 128 diagonal-removed absolute change 0.05141064
+prime-power check 256 diagonal-removed absolute change 0.13847843

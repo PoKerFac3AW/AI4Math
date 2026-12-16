@@ -1,0 +1,2 @@
+392 common-origin telescope, endpoint certificates and expectation checks passed
+16 real-window reflected Haar versus parent exact integral checks passed

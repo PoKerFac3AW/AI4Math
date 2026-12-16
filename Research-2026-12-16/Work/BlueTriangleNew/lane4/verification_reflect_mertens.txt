@@ -1,0 +1,2 @@
+1800 exact Euler-convolution checks
+81 exact reflected Haar separation checks

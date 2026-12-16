@@ -1,0 +1,1 @@
+4949 exact Cramer identities; 384 half-tent sign, center and exponential tests passed

@@ -1,0 +1,4 @@
+strict endpoints and exact harmonic identities: 11700
+local gcd factors versus direct unit-residue pair counts: 124416
+uniform exponents checked at both endpoints, power margin 1/32
+PASS. No claim that actual primes satisfy a Hardy-Littlewood asymptotic.

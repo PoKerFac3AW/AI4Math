@@ -1,0 +1,14 @@
+X 4096 R 5 grid 65536
+1 max abs W, major, minor, major envelope 4.5564162 3.0406204 1.5334357 4.8417613
+4 max abs W, major, minor, major envelope 2.1333025 0.1869274 1.9758501 0.3220883
+16 max abs W, major, minor, major envelope 1.3591293 0.0661614 1.3289253 0.1165096
+64 max abs W, major, minor, major envelope 0.8996544 0.0117106 0.8996292 0.0202215
+256 max abs W, major, minor, major envelope 0.9116623 0.0041166 0.9076871 0.0073165
+worst reconstruction 3.164135620181696e-15
+X 16384 R 6 grid 262144
+1 max abs W, major, minor, major envelope 4.7698674 3.3008214 1.7448824 5.5746163
+4 max abs W, major, minor, major envelope 2.6772859 0.3742326 2.3348775 0.8729784
+16 max abs W, major, minor, major envelope 1.6517116 0.1130542 1.5482327 0.2539026
+64 max abs W, major, minor, major envelope 0.7907324 0.0234393 0.77108 0.0545836
+256 max abs W, major, minor, major envelope 0.7156921 0.0071142 0.7089241 0.0158737
+worst reconstruction 8.43769498715119e-15

@@ -1,0 +1,5 @@
+X 64 pairs 7232 identity error 7.11e-15 RMS(M)/X 0.1951 max(M)/X 0.27748
+X 128 pairs 28800 identity error 2.84e-14 RMS(M)/X 0.2683 max(M)/X 0.38948
+X 256 pairs 114944 identity error 2.84e-14 RMS(M)/X 0.30339 max(M)/X 0.42476
+X 512 pairs 459264 identity error 1.14e-13 RMS(M)/X 0.25608 max(M)/X 0.37194
+X 1024 pairs 1836032 identity error 4.55e-13 RMS(M)/X 0.30264 max(M)/X 0.46088

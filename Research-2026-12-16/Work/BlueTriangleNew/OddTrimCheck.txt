@@ -1,0 +1,6 @@
+32 m 23 absolute reconstruction error 2.22e-14 max trimmed cost/(XL^2) 0.0861378
+64 m 38 absolute reconstruction error 7.105e-14 max trimmed cost/(XL^2) 0.096082
+128 m 62 absolute reconstruction error 1.421e-13 max trimmed cost/(XL^2) 0.0915857
+256 m 99 absolute reconstruction error 7.39e-13 max trimmed cost/(XL^2) 0.0933172
+512 m 156 absolute reconstruction error 2.558e-12 max trimmed cost/(XL^2) 0.0810168
+1024 m 243 absolute reconstruction error 7.276e-12 max trimmed cost/(XL^2) 0.0772151

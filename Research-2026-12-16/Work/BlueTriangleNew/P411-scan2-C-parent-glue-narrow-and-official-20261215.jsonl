@@ -1,0 +1,3 @@
+{"event": "begin", "parent_source_sha256": "f7e317c4cd09ee939c9ea9da28d5ebf8572d030c99017785880048fb77d9f348"}
+{"event": "kernel", "kind": "narrow", "seconds": 7.024, "status": 0, "message": "'ProofMesh.Node_blue_p411_scan2_312209_312703.goal' depends on axioms: [propext, Classical.choice, Quot.sound]", "verification_input_sha256": "c188833c3a1b9e62c654bd8d58df1847769551b9bcea71d7d3ece9a57eb5b99c"}
+{"event": "timeout", "kind": "official_import_Mathlib", "seconds": 12401.1668, "message": "", "verification_input_sha256": "8dc8cd9e0bb6d3693c0d50d04373c0b671ce2027d6123eb264719e6ec4673a56"}

@@ -1,0 +1,3 @@
+sign 1 ordinates 153 minimum aligned cosine 0.9999690169 last activation 3.0284594
+sign -1 ordinates 153 minimum aligned cosine 0.9999690188 last activation 3.02835381
+local moment 71.70050923118544 inversion 71.70050923118478 relative error 9.103828801926284e-15

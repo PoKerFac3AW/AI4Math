@@ -1,0 +1,12 @@
+4096 levels 2 mixed/amp^2 3.5
+4096 smooth max S/B^2, max sum X|g|/B^2, identity error: 0.00212297 0.00210181 1.1571e-16
+4096 rounded max S/B^2, max sum X|g|/B^2, identity error: 0.0724955 0.0725878 3.22689e-16
+4096 Lambda chains max S/B^2, max sum X|g|/B^2, identity error: 0.000283845 0.000283503 6.38999e-18
+16384 levels 3 mixed/amp^2 6.75
+16384 smooth max S/B^2, max sum X|g|/B^2, identity error: 0.00369395 0.00367318 8.17376e-16
+16384 rounded max S/B^2, max sum X|g|/B^2, identity error: 0.0650188 0.0651824 5.13508e-16
+16384 Lambda chains max S/B^2, max sum X|g|/B^2, identity error: 0.000479696 0.000479143 6.11355e-17
+65536 levels 4 mixed/amp^2 10.375
+65536 smooth max S/B^2, max sum X|g|/B^2, identity error: 0.00515978 0.00514089 3.08518e-15
+65536 rounded max S/B^2, max sum X|g|/B^2, identity error: 0.0580113 0.0581887 3.21111e-15
+65536 Lambda chains max S/B^2, max sum X|g|/B^2, identity error: 0.000399629 0.0003994 1.7527e-16

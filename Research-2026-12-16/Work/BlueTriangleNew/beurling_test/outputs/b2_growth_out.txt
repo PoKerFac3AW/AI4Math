@@ -1,0 +1,20 @@
+ell=  20 REAL #zeros=   42 Tmax=  128 max X*g/N=4.8e-02 sum 2Re kappa =  +0.406  (0.052*sum log^2 T over locked shells =   2.12) cutoff corr = +2.7e-04  max|D| = 0.25
+      per shell 2Re kappa_T/log^2T: +0.014 +0.004
+ell=  20 A2   #zeros=   48 Tmax=  128 max X*g/N=4.7e-02 sum 2Re kappa =  +2.199  (0.052*sum log^2 T over locked shells =   2.12) cutoff corr = +7.9e-06  max|D| = 0.47
+      per shell 2Re kappa_T/log^2T: +0.067 +0.038
+ell=  25 REAL #zeros=  278 Tmax=  512 max X*g/N=4.2e-02 sum 2Re kappa =  -0.155  (0.052*sum log^2 T over locked shells =   5.75) cutoff corr = -7.1e-06  max|D| = 0.30
+      per shell 2Re kappa_T/log^2T: +0.001 -0.003 -0.001 -0.001
+ell=  25 A2   #zeros=  292 Tmax=  512 max X*g/N=4.1e-02 sum 2Re kappa =  +4.607  (0.052*sum log^2 T over locked shells =   5.75) cutoff corr = -1.2e-04  max|D| = 0.61
+      per shell 2Re kappa_T/log^2T: +0.044 +0.033 +0.039 +0.046
+ell=  30 REAL #zeros= 1561 Tmax= 2048 max X*g/N=3.6e-02 sum 2Re kappa =  +0.126  (0.052*sum log^2 T over locked shells =  11.27) cutoff corr = +3.4e-05  max|D| = 0.34
+      per shell 2Re kappa_T/log^2T: -0.003 +0.005 -0.003 +0.001 +0.002 +0.001
+ell=  30 A2   #zeros= 1563 Tmax= 2048 max X*g/N=3.6e-02 sum 2Re kappa =  +8.717  (0.052*sum log^2 T over locked shells =  11.27) cutoff corr = +2.3e-05  max|D| = 0.63
+      per shell 2Re kappa_T/log^2T: +0.006 +0.035 +0.034 +0.031 +0.046 +0.058
+ell=  40 REAL #zeros= 3573 Tmax= 4096 max X*g/N=1.9e-05 sum 2Re kappa =  -0.197  (0.052*sum log^2 T over locked shells =  14.87) cutoff corr = -1.1e-07  max|D| = 0.39
+      per shell 2Re kappa_T/log^2T: -0.001 +0.000 -0.001 -0.001 +0.001 +0.000 -0.001
+ell=  40 A2   #zeros= 3524 Tmax= 4096 max X*g/N=1.9e-05 sum 2Re kappa = +13.165  (0.052*sum log^2 T over locked shells =  14.87) cutoff corr = -2.8e-09  max|D| = 0.69
+      per shell 2Re kappa_T/log^2T: +0.014 +0.050 +0.031 +0.045 +0.049 +0.051 +0.056
+ell=  60 REAL #zeros= 3573 Tmax= 4096 max X*g/N=3.8e-14 sum 2Re kappa =  -0.342  (0.052*sum log^2 T over locked shells =  14.87) cutoff corr = -4.1e-11  max|D| = 0.42
+      per shell 2Re kappa_T/log^2T: +0.004 +0.003 -0.001 -0.003 -0.001 -0.002 +0.000
+ell=  60 A2   #zeros= 3592 Tmax= 4096 max X*g/N=3.8e-14 sum 2Re kappa = +13.349  (0.052*sum log^2 T over locked shells =  14.87) cutoff corr = +4.6e-12  max|D| = 0.65
+      per shell 2Re kappa_T/log^2T: +0.016 +0.042 +0.034 +0.042 +0.052 +0.051 +0.058

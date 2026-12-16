@@ -1,0 +1,2 @@
+120 shifted DFT and exact periodic-class corrections passed
+32340 progression density checks passed

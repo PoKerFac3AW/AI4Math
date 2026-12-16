@@ -1,0 +1,2 @@
+218 moduli: exact class means, unequal periods, triangle expansion and signed Fourier endpoint passed
+99 denominator multiplicity budgets passed
