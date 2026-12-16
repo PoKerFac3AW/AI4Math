@@ -1,0 +1,4 @@
+'BluePeakFourth.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BluePeakFourth.high_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BluePeakFourth.mid_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BluePeakFourth.low_test' depends on axioms: [propext, Classical.choice, Quot.sound]

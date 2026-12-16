@@ -1,0 +1,3 @@
+'BlueMirrorGL1.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorGL1.local_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorGL1.local_match' depends on axioms: [propext, Classical.choice, Quot.sound]

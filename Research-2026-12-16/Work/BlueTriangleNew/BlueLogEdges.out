@@ -1,0 +1,8 @@
+BlueLogEdges.lean:41:28: warning: Variable name `hu'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'BlueLogEdges.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueLogEdges.right' depends on axioms: [propext, Classical.choice, Quot.sound]

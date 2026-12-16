@@ -1,0 +1,190 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\ctexset{section={format=\large\bfseries\color{teal}}}
+\setlength{\parskip}{4pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\begin{document}\sloppy
+{\large\color{teal} Goldbach \quad / \quad Discussion 7112 更新复核 \quad / \quad 2026.12.14}\par
+{\huge\bfseries 固定端点只需控制邻近尺度的镜像相关}\par
+依据 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7112\#discussioncomment-20379946}{Hongyi-Du 12 月 14 日更新的第 1--3 节}。纸面推导，未经过 Lean 核验。本文中原题仍只假设普通 RH。组合构造与有限恒等式无须 RH。
+
+\section{从更新稿保留什么}
+取 $Y=N$，$H=\lceil\log^2(2N)\rceil$，$M=\lceil2N/H\rceil$，$m=\lfloor N/H\rfloor$。用原帖光滑权 $w$，在 $[0,1]$ 等于 1，在 $[2,\infty)$ 等于零，且 $0\le w\le1$。按原帖置
+\[
+ b_i=H^{-1}\!\sum_{(i-1)H<n\le iH}(\Lambda(n)-1)w(n/N),\quad
+ \tau=M^{-1}\sum b_i,\qquad S_i=\left\lfloor\sum_{j\le i}\frac{b_j-\tau}{1+\tau}\right\rfloor .
+\]
+记 $\beta_i=S_i-S_{i-1}=c_i-1$，$D=\sum\beta_i^2$，$S_0=S_M=0$。设
+$R_m(v)=\sum_{i,j\ge1,\ i+j\le m}v_iv_j$，$T(N)=R_N(\Lambda-1)$。
+
+更新稿中的 $d_M=\log(M/(M-1))$ 正确，$d_1=0$ 由 $W_2,W_3$ 补回。两条被切反对角线及单位圆界也成立。原帖走到 $|T(N)|\ll H^2(M+\log(A/B))$。这里保留第 3 节的符号，先证明
+\[
+ \boxed{\ T(N)=H^2(1+\tau)^2R_{m'}(\beta)+O(N\log^2 N),\quad
+ m'=2\lfloor(m-1)/2\rfloor+1.\ } \tag{1}
+\]
+再将右侧分解成不同尺度的整数乘积和。最后证明原题等价于第 3 页的 (5)，其中只留下 $O(\log\log N)$ 种尺度差，每种仍含多个位置和尺度。
+
+\textbf{为何值得保留符号。} 第 4--5 页给出两族具有相同逐尺度 Haar 系数绝对值的实序列。取整后，两族都满足 $c_i\in\{0,1,2\}$，$D\ll M^{7/8}$ 及 $\log(A/B)\asymp M\log M$。一族对所有端点同时有 $|R_m|=o(M)$，另一族在指定端点有 $R_m\gg M\log M$。它们是一般整数序列，展示了真实素数还需提供的信息。
+\newpage
+\section{逐个端点的误差}
+令 $U_i=\sum_{n\in I_i}(\Lambda(n)+1)$。有 $\sum_i U_i^2\ll NH$。事实上，对角线贡献 $O(N\log N)$，素数对按距离 $1\le d\le H$ 使用 Selberg 上界筛
+\[
+ \#\{p\le 3N:p+d\text{ 为素数}\}\ll
+ \frac{N}{\log^2 N}\prod_{p\mid2d}(1+2/p).
+\]
+因 $\prod_p(1+2/p^2)$ 收敛，最后乘积对 $d$ 的前 $H$ 项和为 $O(H)$。高次幂总质量为 $O(\sqrt N)$，块质量平方和为 $O(N)$，常数列贡献 $O(NH)$。筛界细节见附录。故按原帖两条反对角线有 $T(N)=H^2R_m(b)+O(NH)$，同时 $\sum b_i^2\ll M$。
+
+由 \href{https://arxiv.org/pdf/2110.14250}{Goldston--Suriajaya 式 (16)} 的 Cramér 均方和分部求和得 $|\tau|\ll N^{-1/2}$。置 $b'=(b-\tau)/(1+\tau)$，则 $\sum (b'_i)^2+D\ll M$。由于 $\beta-b'$ 的任一前缀绝对值小于 1，分别替换两个因子，得 $|R_m(b')-R_m(\beta)|\le\|b'\|_1+\|\beta\|_1\ll M$。对 $i\le m$，由 RH 逐点界
+\[
+ \left|\sum_{j\le i}b'_j\right|\ll (\sqrt N\log^2 N)/H+m|\tau|\ll\sqrt N .
+\]
+所以恢复常数项的代价为 $O(M|\tau|\sqrt N+M^2\tau^2)=O(M)$。改变端点一格至多损失 $D$，证得 (1)。
+
+\section{镜像 Haar 恒等式}
+取最小的二次幂 $P=2^J\ge2M$，将 $\beta$ 左补 $(P+1-m')/2$ 个零，右补到 $P$，记为 $y$。则 $R_{P+1}(y)=R_{m'}(\beta)$。令 $I$ 遍历标准二进区间，长度至少为 2，$\bar I$ 为关于 $P+1$ 的反射。写
+\[
+ d_I=\sum_{i\in I_{\rm left}}y_i-\sum_{i\in I_{\rm right}}y_i,\qquad
+ e_I=\frac{1_{I_{\rm left}}-1_{I_{\rm right}}}{\sqrt{|I|}} .
+\]
+对 $g\ge1$ 置
+\[
+ C_g=\sum_I d_I\!\!\sum_{\substack{\bar K\subset I\\|K|=2^{-g}|I|\\|K|\ge2}}
+ \epsilon(I,\bar K)d_K,\qquad
+ \epsilon(I,\bar K)=
+ \begin{cases}1&\bar K\subset I_{\rm left},\\-1&\bar K\subset I_{\rm right}.\end{cases}
+\]
+\newpage
+由零和及正交展开 $y=\sum_I d_I e_I/\sqrt{|I|}$，有精确公式
+\[
+ \boxed{R_{P+1}(y)=-\frac12\sum_I\frac{d_I d_{\bar I}}{|I|}
+                  +\frac12\sum_{g=1}^{J-1}2^{-g} C_g .} \tag{2}
+\]
+令 $K_{ij}=1_{i+j\le P+1}$。等长小波只有互为镜像才有贡献，此时内积为 $-1/2$，由 $\sum_p e_I(p)\sum_{q<p}e_I(q)=-1/2$ 得到。不同长度时只需考虑细区间反射落在粗区间内部。设粗长 $h$，细长 $r$。粗小波的反射前缀在细区间上斜率为 $-\epsilon/\sqrt h$，细小波一阶矩为 $-r^{3/2}/4$，所以矩阵元为 $\epsilon r^{3/2}/(4\sqrt h)$。乘回系数并计两个顺序得到 (2)。
+
+\section{删除同尺度与远尺度}
+同尺度项绝对值至多 $D/2$。置 $E_h=\sum_{|I|=h}d_I^2$，
+$W_r=\sum_{t\in\Z}|S_{t+r}-S_t|^2$，两端补零。则
+\[
+ \sum_g2^{-g}|C_g|\le\sum_g 2^{-g/2}\sum_h\sqrt{E_h E_{h/2^g}},
+ \qquad \sum_h E_h\ll J^2\sum_{r=1,2,4,\ldots,P}W_r/r . \tag{3}
+\]
+第一式来自每个粗区间内有 $2^g$ 个细区间。第二式中，先把前缀随 $y$ 平移。对长 $d=h/2$ 的格点 $t$，把 $S_t$ 与其后含自身 $d$ 项的平均比较。平均长度 $r$ 与 $2r$ 的差平方至多 $(4r)^{-1}\sum_{a<r,\ a\ge0}|S_{t+a+r}-S_{t+a}|^2$。对 $t$ 求和时互不重叠，望远镜后损失 $O(J)$，两相邻长 $d$ 平均差平方和至多 $W_d/d$。这控制全部格上长 $d$ 增量的平方和，进而控制 $E_h$。再求和损失 $J$。
+
+上轮稿 (3)、(4)、(6) 和单位区间零点数界给 $\log(A/B)\ll MJ$。对 $r>1$ 平均 $W_r\le2W_s+2W_{r-s}$，$1\le s<r$，交换求和，得 $\sum_{r\ {\rm dyadic}}W_r/r\ll\log(A/B)$。因此
+\[
+ \sum_{g>G}2^{-g}|C_g|\ll2^{-G/2}MJ^3\ll M,\qquad G=\lceil6\log_2 J\rceil. \tag{4}
+\]
+由 (1)--(4)，在 RH 下原题等价于下列尚待证明的一条有符号界
+\[
+ \boxed{\left|\sum_{1\le g\le\min(G,J-1)}2^{-g} C_g\right|\ll M .} \tag{5}
+\]
+$G$ 在有限样本中可能超过 $J$。这里删去远尺度是渐近结论。
+\newpage
+\section{分离定理：所有端点都小的构造}
+现在独立取 $M=2^l$，在 $[1,M]$ 上使用同样的 Haar 系。选取从 $\lceil l/4\rceil$ 到 $\lfloor l/2\rfloor$ 的所有长度指数，若个数为奇数则丢掉最后一个，按相邻两个一组。令
+\[
+ v=\sum_{I\ {\rm selected}}\sigma_I e_I,\qquad
+ f_t=\sum_{i\le t}v_i,\quad S_t=\lfloor f_t\rfloor,\quad \beta_t=S_t-S_{t-1}.
+\]
+$\sigma_I=\pm1$。最小长度 $a\asymp M^{1/4}$，最大长度 $b\asymp M^{1/2}$。任意选符号，每点每层至多一个小波，故
+\[
+ \|v\|_\infty\ll a^{-1/2},\quad |f_t-f_s|\ll\sum_h\min(\sqrt h,|t-s|/\sqrt h)
+ \ll\sqrt{|t-s|}.
+\]
+且 $\max|f|\ll\sqrt b$。对充分大 $M$，$c_i=1+\beta_i\in\{0,1,2\}$。$f$ 在最短半块内单调，取整总变差至多 $\|v\|_1+2M/a\ll M^{7/8}$，所以 $D\ll M^{7/8}$。对每个端点同时有
+\[
+ |R_m(v)-R_m(\beta)|\le\|v\|_1+\|\beta\|_1\ll M^{7/8}. \tag{6}
+\]
+
+\textbf{两族都具有大乘积。} 上界来自平方根增量和上轮稿 (3) 的无穷窗表示，$r>M$ 的尾和用 $\max |S|\ll\sqrt b$。下界取一个选中区间 $(p,p+h]$。有 $|2f_{p+h/2}-f_p-f_{p+h}|=\sqrt h$，由 Haar 正交性直接得到。至少一侧两点差 $\ge\sqrt h/2$。取整后将这两点各自在区间内移动至多 $\delta h$，由平方根界，固定充分小的 $\delta>0$ 可保证差仍 $\gg\sqrt h$。这样得到 $\gg h^2$ 对距离在 $[0.4h,0.6h]$ 的点。每个区间对 $\sum_r W_r/r^2$ 贡献 $\gg h$。取区间内部点避免重叠，各长度距离段互不相交，故
+\[
+ \log(A/B)\asymp M\log M .
+\]
+\newpage
+\textbf{独立符号。} 令 $\sigma_I$ 独立等概率取正负。记 $K_m=(1_{i+j\le m})$，$a_{IJ}=\langle e_I,K_m e_J\rangle$。每层至多一个 $I$ 的对角项非零，因为直线必须切过 $I\times I$ 的内部或边界，端点相切可多计常数个。故 $|\mathbb E R_m(v)|\ll\sum_h h\ll b$。由 Bessel 不等式
+\[
+ \sum_{I,J}|a_{IJ}|^2\le\sum_J\|K_m e_J\|^2\ll\sum_h(M/h)h^2\ll Mb.
+\]
+这里 $K_m e_J$ 是一段反射帐篷，支撑长至多 $|J|$，高度至多 $\sqrt{|J|}$。去掉期望后记为 $Z_m$。由二次 Rademacher 多项式的八阶矩界，$\mathbb E|Z_m|^8\ll (Mb)^4$。直接证明可将指标随机二分，保留由左到右的项，其分割期望为原非对角和的 $1/4$。Jensen 后对两边依次用线性符号和八阶矩界与 $\ell^2$ 和的 Minkowski 不等式。线性界由展开后只保留偶重数得到。对至多 $2M$ 个端点用并集界，
+\[
+ \mathbb P\left(\max_m |Z_m|>M^{15/16}\right)\ll M(Mb)^4/M^{15/2}
+ \ll M^{-1/2}.
+\]
+故存在一组符号使 $\max_m|R_m(\beta)|\ll M^{15/16}$。
+
+\textbf{相邻尺度配对。} 每组选中长度 $h, h/2$，对每个粗区间 $I$，令其左半区间的镜像 $K$ 与它共用一个独立符号，所有未配对变量各自独立。在 $m=M+1$ 用 (2)。每对贡献的期望为 $2(h/2)^{3/2}/(4\sqrt h)=h/(4\sqrt2)$。不同对之间交叉项期望为零，等长镜像只有整个根区间可能自反，此处根未选中。因此每组期望 $M/(4\sqrt2)$。存在一组符号使
+\[
+ R_{M+1}(\beta)\gg M\log M
+\]
+（用 (6)）。这说明仅仅第一种尺度差 $g=1$ 就能制造完整的对数损失。对真实素数，(5) 仍允许不同 $g$ 之间抵消。
+\newpage
+\section{精确检验与复算}
+对 $2\le M\le8$ 的全部 8787 个非负整数向量 $\sum c_i=M$，对每个向量测试 $1,3,\ldots,2M-1$ 全部奇端点。将 (2) 两侧同乘 $2P$ 后以整数运算核对，共 67070 项相等。脚本 haar.py 还逐个测试 $N=2^{12},\ldots,2^{23}$ 的素数数据。最后一组 $M=60568,m'=30283$，各项除以 $M$ 得
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+等尺度 & 0\\
+尺度差 1 & $+0.0004045040$\\
+尺度差 2 & $+0.0001527209$\\
+尺度差 3 & $-0.0004272058$\\
+尺度差至少 4 & $-0.0000639777$\\
+\midrule
+总和 & $+0.0000660415$\\
+\bottomrule
+\end{tabular}
+\end{center}
+该表检验的是整数块三角和。$O(N\log^2 N)$ 级的转换误差足以传递上界，不适合据此预测 $T(N)$ 的实际数值。
+
+separation.py 用固定随机种子生成示例，使用傅里叶卷积，以下两组取 $M=2^{20}$。
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+符号方式 & $\log(A/B)/M$ & $R_{M+1}/M$ & $\max_m|R_m|/M$\\
+\midrule
+独立 &2.12473 &0.00842 &0.06071\\
+配对 &2.12212 &0.52766 &0.52859\\
+\bottomrule
+\end{tabular}
+\end{center}
+两组的归一化对数乘积相差约千分之一，固定端点值相差约 63 倍。程序中素数权、帐篷函数和对数用浮点计算，取整后 (2) 用整数核验。有限实验与渐近存在性证明独立。base.py 使用过渡权 $w(1+t)=(1+\exp(1/(1-t)-1/t))^{-1}$，$0<t<1$。
+
+\textbf{下一步要证的具体项。} 当 $g=1$ 时，
+$C_1=\sum_{|I|\ge4}d_I(d_{\overline{I_{\rm left}}}-d_{\overline{I_{\rm right}}})$。
+这比较一边的左右差和另一边四个四分块的 $+,-,-,+$ 加权和。第 5 页的配对使该项偏大。真实素数需要控制 (5) 的带符号合计，逐项控制是更强的充分条件。
+\newpage
+\section{附录：筛界及所用的旧估计}
+取 $X=2N,L=\log X$。对奇 $d$ 至多一对。对偶 $d$，筛去 $n(n+d)$ 的小素因子，模 $p$ 禁止的类数 $\nu_p$ 在 $p\mid d$ 时为 1，其余为 2。取 $z=X^{1/10}$，
+\[
+ G=\sum_{r\le z}\mu^2(r)\prod_{p\mid r}\frac{\nu_p}{p-\nu_p}.
+\]
+Selberg 上界筛给素数对数 $\ll z+X/G+z^6$。为明确余项，对无平方因子 $r\le z$ 置 $g(r)=\prod_{p\mid r}\nu_p/p$，
+$h(r)=\prod_{p\mid r}\nu_p/(p-\nu_p)$。令
+$Y_r=\mu(r)h(r)/G=\sum_{r\mid a,\ a\le z}\lambda_a g(a)$，反演得 $\lambda_1=1$ 且 $|\lambda_a|\le1/g(a)\le z$。
+展开 $\sum_{n\le 2X}(\sum_{a\mid n(n+d)}\lambda_a)^2$，主项系数
+$\sum_{a,b}\lambda_a\lambda_b g([a,b])=\sum_r Y_r^2/h(r)=1/G$，用到 $1/g(s)=\sum_{r\mid s}1/h(r)$。每对余项至多 $[a,b]\le z^2$，得所称界。
+
+令 $G_0=\sum_{r\le z}\mu^2(r)2^{\omega(r)}/r$。有
+$G_0\gg\log^2 z$，因为 $\sum_{n\le z}\tau(n)/n\gg\log^2 z$，且将 $n$ 唯一拆成互素的无平方因子部分与每个素因子指数至少为 2 的部分，后者的 $\tau(b)/b$ 总和由欧拉积收敛。
+去掉 $2d$ 的素因子至多损失 $\prod_{p\mid 2d}(1+2/p)$，故
+\[
+ G\gg L^2/F(d),\qquad F(d)=\prod_{p\mid 2d}(1+2/p).
+\]
+这里 $\tau(n)$ 指约数个数。因为 $z^6=X^{3/5}$，得到第 2 页所需的上界。
+
+为方便独立阅读，给出 (4) 中 $\log(A/B)\ll M J$ 的另一种推导。用 \href{https://arxiv.org/pdf/1308.3934\#page=4}{Selberg 与 Saffari--Vaughan 的短区间均方界}，对 $1\le l\le Z=MH$，
+前缀 $P_0(x)=\sum_{1\le n\le x}(\Lambda(n)-1)$ 在 $x<0$ 补零，有
+$\int_0^Z |P_0(x)-P_0(x-l)|^2 dx\ll Nl\log^2(2N)$（此处取整数 $l$）。跨零部分用 Cramér 均方。加权中心化前缀
+$G_0(x)=\sum_{n\le x}(\Lambda(n)-1)w(n/N)-\tau x$ 在 $[0,Z]$ 外补零。
+在 $[0,Z]$ 上分部求和后，乘子差贡献 $O(l^2)$，积分项和线性项的导数二范数有界，差分代价同为 $O(l^2)$。右端延零时由 $w(Z/N)=0$ 及 $G_0(Z)=0$，在 $[Z-l,Z]$ 上乘子至多 $O(l/N)$，其余项从 $Z$ 倒推再用 Cauchy，积分代价 $O(l^2)$。
+
+将 $G_0$ 替换为每块常值 $H(1+\tau)S_i$，平方误差积分 $\ll NH^2$，这由 $\sum U_i^2\ll NH$ 与取整误差得到。因此 $l=rH$ 时
+\[
+ H^3 W_r\ll N rH\log^2(2N)+NH^2,\qquad W_r\ll Mr\quad(1\le r\le M).
+\]
+更大 $r$ 由 $W_r=W_M$。故 (3) 所需的二进和 $\ll MJ$，也由无穷窗表示得 $\log(A/B)\ll MJ$。这不需要假设额外的零点对关联界。
+\end{document}
+

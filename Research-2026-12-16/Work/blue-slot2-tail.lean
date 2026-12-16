@@ -1,0 +1,19 @@
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+open ArithmeticFunction
+#check isPrimePow_nat_iff
+#check Nat.le_log_of_pow_le
+#check Finset.card_le_card_of_injOn
+#check Finset.card_le_card_of_injOn
+#check Finset.sum_le_card_nsmul
+#check Nat.log_le_iff_le_pow
+#check Real.log_natCast_nonneg
+#check Real.log_le_log
+#check Nat.le_sqrt
+#check Nat.log_lt_of_lt_pow
+#check Nat.pow_log_le_self
+#check Real.log_pow
+#check Finset.sum_filter_add_sum_filter_not
+#check Real.log_le_rpow_div
+

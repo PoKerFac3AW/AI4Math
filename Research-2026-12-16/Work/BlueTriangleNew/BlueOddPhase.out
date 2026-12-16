@@ -1,0 +1,2 @@
+'BlueOddPhase.even_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueOddPhase.odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

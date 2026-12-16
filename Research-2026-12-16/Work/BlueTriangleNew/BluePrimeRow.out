@@ -1,0 +1,15 @@
+BluePrimeRow.lean:68:33: warning: This simp argument is unused:
+  h1.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h1.not_gt, h1.ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BluePrimeRow.lean:70:27: warning: This simp argument is unused:
+  h1.ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h1.not_gt, h1.ne', mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BluePrimeWindow.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]

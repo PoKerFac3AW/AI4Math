@@ -1,0 +1,3 @@
+'BlueGmSmooth.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGmSmooth.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGmSmooth.transform_i' depends on axioms: [propext, Classical.choice, Quot.sound]

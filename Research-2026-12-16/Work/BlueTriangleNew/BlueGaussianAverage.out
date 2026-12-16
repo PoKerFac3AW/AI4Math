@@ -1,0 +1,3 @@
+'BlueGaussianAverage.gaussian_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianAverage.form_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianAverage.form_average_le' depends on axioms: [propext, Classical.choice, Quot.sound]

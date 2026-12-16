@@ -1,0 +1,3 @@
+'OddGrid.cell_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGrid.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGrid.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]

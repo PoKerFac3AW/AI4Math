@@ -1,0 +1,2 @@
+'BlueShellEnumeration.reflect_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueShellEnumeration.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'BlueSemi.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSemi.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSemi.mass' depends on axioms: [propext, Classical.choice, Quot.sound]

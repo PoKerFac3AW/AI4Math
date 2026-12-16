@@ -1,0 +1,220 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{xeCJK,fontspec,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Times New Roman}
+\definecolor{nav}{HTML}{15304B}\definecolor{sea}{HTML}{006E75}\definecolor{warn}{HTML}{AC431C}
+\definecolor{mist}{HTML}{EAF4F4}
+\hypersetup{pdftitle={Goldbach 三角和的对数节省与 Montgomery 对关联}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}AI4MATH\quad / \quad GOLDBACH}\fancyhead[R]{\small\color{nav}两段研究记录综述 \quad 2026.12.13}
+\fancyfoot[L]{\footnotesize\color{nav}普通 RH 下的研究路线与数值检验}\fancyfoot[R]{\color{sea}\thepage\quad/\quad 8}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\renewcommand{\arraystretch}{1.22}\linespread{1.19}
+\newcommand{\titlep}[2]{\noindent{\color{sea}\bfseries #1}\par{\color{nav}\fontsize{20}{26}\selectfont\bfseries #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\color{sea}\bfseries\large #1}\par}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{nav}#1}}\endgroup\par}
+\newcommand{\capn}[1]{{\small\color{nav}#1}\par}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\llup}{\mathrel{\leqslant}}
+\begin{document}\color{nav}
+\titlep{01 \quad 研究判断}{Goldbach 三角和的对数节省与 Montgomery 对关联}
+\key{\textbf{优先对齐两条路线。} 用零点对关联定位哪些高度可能耗尽上界，再回到相应的素数区间，估计镜像两侧之差。若只选一个最接近 Goldbach 目标的证明任务，我选第 2 页的带符号中间和。若要同时推进 Montgomery，我选第 4 页的中等间距零点对。}
+\sect{要证明的两件事}
+设 $f(a)=\Lambda(a)-1$ 对正整数成立，其余为零。$\Lambda(p^m)=\log p$，其他位置为零。第一目标是仅假设黎曼猜想（RH），对每个整数 $N\ge2$ 证明
+\[
+ S(N)=\sum_{\substack{a,b\ge1\\a+b\le N}}f(a)f(b)\ll N\log^2 N .
+\]
+按有序对计，边界全权。现有项目逐点界为 $O(N\log^3 N)$。第二目标是推进 Montgomery 对关联，重点放在其已证频率范围以外的上界。完整对关联猜想与本题所需的移动频率估计，量词和结论都不同。
+
+\sect{为什么调整优先级}
+此次扫描 $2^{10}\le N<2^{21}$ 的每个整数。各二进块里取 $|S(N)|$ 最大的中心，再观察不同尺度的抵消。11 个中心都保留了各层绝对值和的至少 $90.7\%$，最大块里 20 层全部同号。以最坏中心为目标时，建议把精力放在单层内部，保留相邻位置的正负差。
+\par
+零点端使用项目的真实零点表。完整求和的范围只有 $X=2^{10},\ldots,2^{15}$。这批数据适合核对计算、比较不同估计的损失，尚不足以判断极限增长率。
+
+\sect{两条路线如何分工}
+第 7 页给出一个联合判据。零点对的正偏超过明确阈值时，标记对应的素数窗口。未标记层的总成本已经落在目标内。接下来可以集中检验被标记层的实际镜像差。
+\sect{当前证明状态}
+两段聊天中最有价值的积累是原式分解、两端范围的逐点处理、非中心主弧节省，以及零点能量到三角和的条件性推导。部分有限恒等式和条件性桥接已有 Lean 记录。全体整数的对数节省和 Montgomery 未证范围仍开放。本报告的联合判据是纸面推导。
+\newpage
+\titlep{02 \quad 素数端}{先保留镜像差，再估计中间尺度}
+取 $X=2^j$，$X\le n<2X$，$L=\log(2X)$。下文 $\log$ 为自然对数，$h$ 只取 $1,2,4,\ldots,X/2$。记 $(x)_+=\max(x,0)$。对每个宽度定义
+\[
+ d_h(m)=\frac1{2X}\sum_{a,b\ge1} f(a)f(b)\left(1-\frac{|a+b-m|}{h}\right)_+ ,
+\]
+\[
+ g_h(n)=\frac1{2h}\sum_{r=0}^{h-1}\big[d_h(n-r)-d_h(n+1+r)\big].
+\]
+两项关于 $n+1/2$ 镜像。若某个尖峰在两侧贡献相同，它在括号里完全抵消。先对两项分别取绝对值会丢掉这一性质。
+
+\sect{从精确恒等式到逐点目标}
+令 $P_h(t)=h^{-1}(1-|t|/h)_+$，星号为整数卷积。由两次求和计数，
+\[
+ g_h(n)=\frac{[(P_h-P_{2h})*S](n)}{X},\qquad
+ \frac{S(n)}X=\frac{(P_X*S)(n)}X+\sum_h g_h(n).
+\]
+前缀 $F_0(x)=\sum_{a\le x} f(a)$ 满足 Cramér 均方界。用 $\sum_{m\le t}S(m)=(F_0*F_0)(t)$ 及分部求和，首项为 $O(1)$。现有项目推导给出
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $h\le L^2$ 时用两素数上界筛，单层 $\ll\min(L+h,L^2)$，合计 $\ll L^2$。
+\item $h\ge X\exp(-L^{2/3})$ 时用短区间均方，单层 $\ll(1+\log(4X/h))^2$，合计 $\ll L^2$。
+\item 对 Fourier 变量 $\alpha$，$h\|\alpha\|$ 在 $[L^{-1/2},L^{1/2}]$ 外的两端合计 $\ll L^2$。指定的非中心主弧另有单层 $O(L)$ 估计，见随包笔记。
+\end{itemize}
+\key{记 $\mathcal I_X=\{h:L^2<h<X\exp(-L^{2/3})\}$。原题剩下的精确任务是证明
+\[
+ \sup_{X\le n<2X}\left|\sum_{h\in\mathcal I_X}g_h(n)\right|\ll L^2 .
+\]
+实作上先对单层里的镜像差求和。把 $\sum_h|g_h|$ 控到同阶也足够，所需结论更强。}
+\newpage
+\titlep{03 \quad 素数端实验}{最大偏差出现时，不同层抵消了多少？}
+逐块选择 $n_*=\arg\max_{X\le n<2X}|S(n)|$。记 $A_*=\sum_h|g_h(n_*)|$，保留率 $\rho_*=|\sum_h g_h(n_*)|/A_*$。根项单独计算。$\rho_*$ 越接近 1，跨尺度抵消越少。
+
+\includegraphics[width=\linewidth]{fig/centers.pdf}
+\capn{图 1\quad 横轴为 $j=\log_2X$。绿色是块内最大 $|S|/X$，橙色是单独最大化的 $\sum_h|g_h|$，蓝色是 $S/X$ 的均方根。两条最大值曲线允许出现在不同中心。}
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$j$ & $n_*$ & $|S(n_*)|/X$ & $A_*$ & $\rho_*$ & 中间层数\\\midrule
+12&8,190&3.990&4.397&90.72\%&0\\
+14&30,660&4.185&4.187&99.95\%&1\\
+16&121,379&4.566&4.645&98.25\%&1\\
+17&240,239&4.856&4.943&98.24\%&2\\
+18&515,130&5.155&5.470&94.25\%&2\\
+19&1,021,020&4.918&5.108&96.24\%&3\\
+20&2,046,330&4.967&4.965&100.00\%&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{把全部尺度与中间尺度分开}
+在 $j=20$ 的最坏中心，$h=1$ 单层就贡献 $2.12036$。四个中间层合计 $0.29811$。单独寻找中间和的最大绝对值，中心变为 $2,079,549$，数值为 $0.60569$。在 $j=19$ 的全局最坏中心，中间层绝对值和为 $0.14301$，带符号和为 $-0.02938$。
+
+\key{全尺度峰值与中间和峰值必须分别跟踪。样本中间层只有 0 至 4 层。上表可以用来安排证明顺序，无法据此断定很大尺度的抵消比例。}
+
+\newpage
+\titlep{04 \quad 零点端}{Montgomery 路线要补哪一个估计？}
+令 $\gamma$ 是黎曼 $\zeta$ 函数正虚部零点的纵坐标，按重数计。采用未归一化定义
+\[
+ F(X,T)=\sum_{0<\gamma,\gamma'\le T}
+ \frac{4\cos((\gamma-\gamma')\log X)}{4+(\gamma-\gamma')^2}.
+\]
+在 RH 下，Montgomery 已证的主公式覆盖 $1\le X\le T$。项目关心的绝大部分高度落在 $T<X$。Goldston 与 Suriajaya 的定理 5(B) 在额外一致假设 $F(X,T)\ll T\log X$、$T\le X\le T^{\log T}$ 下推出对应的对数节省，且同时改进素数定理误差界。该假设的范围随 $T$ 扩大。\href{https://arxiv.org/pdf/2110.14250}{原文第 5 页，式 (23)--(30)}。
+
+\sect{目标 A：允许不同高度共用总上界}
+令 $T=2^t$。项目的零点到短窗推导表明，只需对每个二进 $X$ 有
+\[
+ \mathcal A(X)=\sum_{t=0}^{j}\frac{F(X,2^t)}{2^t}\ll L^2 .
+\]
+这是一条充分条件。用平凡估计逐层相加只到 $O(L^3)$。单层偶尔较大是允许的。
+\sect{目标 B：保留中等间距零点对的余弦符号}
+置 $\Delta=\gamma-\gamma'$，两零点均在 $(T,2T]$，定义
+\[
+ b(X,T)=\frac1T\sum_{1/\log(2T)<|\Delta|<1}
+        (1-|\Delta|)\cos(\Delta\log X).
+\]
+\key{最值得优先研究的 Montgomery 子问题是单侧上界
+\[
+ \mathcal B(X)=\sum_{\exp(L^{2/3})<T\le X,\ T=2^t} b(X,T)\le C L^2 .
+\]
+低高度用平凡估计，极近对用 Montgomery 已证范围。其余零点对在各高度合计时保留符号。A、B 分别能推出所需局部能量上界。}
+\sect{为什么固定范围的猜想仍有距离}
+移动频率 $\alpha=\log X/\log(2T)$ 可到 $L^{1/3}$ 量级。若在此范围证明 $b(X,T)\le C\log(2T)(1+\alpha)^p$，某固定 $0\le p<2$，则按 $t$ 求和为 $O(L^2)$。在 $p=2$ 时直接求和多出 $\log L$。固定 $\alpha$ 的极限结论没有给出所需的一致常数。
+\newpage
+\titlep{05 \quad 零点端实验}{完整高度和与中等间距对的实测结果}
+用项目零点表逐对计算 $F$，包含对角和全部非对角项。对 B 另将余弦替换为 1，所得非负质量记为 $M_B$。$B/M_B$ 为加权余弦均值，允许负值。A 与 B 使用不同的核和高度定义，不能把两者相减来推算误差。
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$X$&$\#\{0<\gamma\le X\}$&$\mathcal A/L^2$&$\mathcal B$&$M_B$&$\mathcal B/M_B$\\\midrule
+1,024&668&0.04100&$-0.03080$&0.36777&$-8.37\%$\\
+2,048&1,561&0.04885&0.01597&0.66327&2.41\%\\
+4,096&3,573&0.05117&0.08729&1.08014&8.08\%\\
+8,192&8,049&0.05257&0.15446&1.65754&9.32\%\\
+16,384&17,905&0.05593&0.17576&2.41048&7.29\%\\
+32,768&39,424&0.05931&0.11999&3.34436&3.59\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\includegraphics[width=\linewidth]{fig/pairs.pdf}
+\capn{图 2\quad 横轴为 $j$。三条线依次表示 $\mathcal A$、$M_B$、$\mathcal B$ 除以 $L^2$。A 统计到 $X$，B 为完成最后一个高度段需统计到 $2X$。图中 6 组均完整。}
+\sect{能从数据中读出什么}
+在 $X=32768$ 时，带符号 B 为不含余弦质量的 $3.59\%$。此时 $\mathcal A/L^2$ 从最小样本的 $0.04100$ 上升到 $0.05931$。这个范围既无法确认有界，也无法判定发散。优先检验的是高频移动时余弦均值能否持续衰减。
+
+\key{数据边界。原表含 138,069 个正纵坐标，高度低于 100,000。$j=16,\ldots,20$ 的 A 只算到 $T=8192$，B 只算到 $T=32768$。这些截断值在 CSV 中保留，未进入本页全和对比。}
+\newpage
+\titlep{06 \quad 联合路线}{把零点高度与素数窗口对齐}
+固定 $n\in[X,2X)$，令 $B_h(i)=\sum_{0\le a<h} f(i-a)$，$V_h=(2Xh)^{-1}\sum_{i=1}^{4X}B_h(i)^2$。由盒子卷积表示与 Cauchy，$|g_h(n)|\le V_h$。下图比较同一上界和一个实际中心。
+
+\includegraphics[width=\linewidth]{fig/layers.pdf}
+\capn{图 3\quad $X=2^{20}$、$n=2046330$。横轴为 $k=\log_2 h$。绿色为 $V_h$，橙色为便于辨认放大 10 倍的 $|g_h|$。浅黄色是四个中间层。}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$h$&参考高度 $X/h$&$V_h$&$g_h(n)$&$b(X,X/h)$\\\midrule
+256&4096&14.799&0.02409&$-0.00900$\\
+512&2048&13.487&0.07680&0.01449\\
+1024&1024&12.293&0.07087&0.00527\\
+2048&512&11.013&0.12635&$-0.00389$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{一个可直接使用的分工判据}
+对任意固定 $C>0$，将满足 $V_h\le C L$ 的中间层全部移出，它们合计已是 $O(L^2)$。只在余下的高能量层上证明 $\sup_n|\sum g_h(n)|\ll L^2$ 就够了。这个判据本身不能保证余下层数少。
+
+局部显式公式给出窗口与零点高度之间的权重 $2^{-|k+t-i|/2}$，其中 $2^i$ 是素数位置区间的尺度，$T=2^t$。当 $2^i$ 接近 $X$ 时，主要查看 $T$ 在 $X/h$ 附近的若干层。严格推导要保留全部邻层和较小的位置区间，详见第 7 页。表中最后一列仅用于对照，不能直接代替 $g_h$。
+
+\key{下一步先研究高能量层上的镜像相关。若能证明 $\sum_h V_h\ll L^2$，可直接结束；即使能量偏大，仍可利用镜像差保留下来的符号。}
+\newpage
+
+\titlep{07 \quad 联合判据的推导}{只有零点对出现足够大的正偏，才保留对应尺度}
+沿用第 6 页的 $j,k,i,t$。定义 $T=2^t$，以 $\gamma$ 计重数，置
+\[
+ D_{it}=\int_{-2}^2\left|\sum_{T<\gamma\le 2T}
+       \exp\!\big(\mathrm i\gamma(i\log 2+v)\big)\right|^2\,dv .
+\]
+这里 $i$ 为位置指标，$\mathrm i$ 为虚数单位。第 4 页的 $b(2^i,2^t)$ 对任意 $0\le t\le i$ 都按同一公式定义。以下结论依赖随包 \texttt{DyadicPairTriangle.md} 第 2 至 4 节的纸面窗口估计。
+
+\sect{第一步：把余弦和传给窗口}
+三角形间距权 $(1-|\Delta|)_+$ 的 Fourier 变换是非负的平方 sinc 核，在 $[-2,2]$ 有正下界。用 Montgomery 已证范围控制 $|\Delta|\le 1/\log(2T)$ 的零点对数，得到
+\[
+ D_{it}/2^t\ll 1+t+b(2^i,2^t)_+,\qquad z_+=\max(z,0).
+\]
+写 $w_{ikt}=2^{i-j}(3/4)^{|k+t-i|}$。按位置区间 $[2^i,2^{i+1})$ 拆开，沿用窗口估计并对几何权做一次 Cauchy，得
+\[
+ V_{2^k}\ll L+L^2(3/4)^k+
+ \sum_{i=0}^{j+2}\sum_{t=0}^i w_{ikt}\, b(2^i,2^t)_+ .
+\]
+其中 $\sum_{i,t}w_{ikt}=O(1)$，高于位置尺度的零点尾部给出第二项，故这项跨 $k$ 合计也只有 $O(L^2)$。
+
+\sect{第二步：把无法支付的尺度单独标出}
+取 $a=\max(j-i,0)$，$d=|k+t-i|$。若某个 $i,t$ 满足
+\[
+ b(2^i,2^t)> L\,2^{a/2}(4/3)^{d/2},
+\]
+就标记 $k$。对未标记的 $k$，代入上式后两重几何和只花 $O(L)$。由 $|g_h|\le V_h$，所有未标记层的绝对值和为 $O(L^2)$。
+
+\key{因此只需在第 2 页的中间范围中，对被标记层证明带符号和为 $O(L^2)$。平凡界 $b_+\ll L^2$ 还推出，能触发标记的 $a,d$ 均为 $O(\log L)$。这是纸面归约，标记层数量及其抵消仍待证明。}
+\capn{实测限制。165 个 $(j,k)$ 里有 46 个完整覆盖本页指标，全部处于中间范围外。14 个中间层仅有部分高度数据，已算部分的最大阈值比为 0.00204 以下。当前数据不足以检验大尺度的标记频率。}
+\newpage
+\titlep{08 \quad 两段聊天的取舍}{哪些继续，哪些暂时放下}
+\sect{第一优先：真实算术抵消}
+\textbf{素数端。} 保留镜像奇部、非中心主弧估计和短尺度筛界。上一轮的端点剥离允许在 $X/L^2$ 附近选出一个截点，全块共用。它处理原始变量，频率删项处理变换后的贡献；同时使用时需要重新控制交叉误差。
+
+\textbf{零点端。} 优先研究第 4 页的 B。已有二进块最大值平均仍允许个别坏块。最值得追踪的情况是，某一 $X$ 的多个高度同时出现正偏，且相应的素数镜像差也大。不能通过假定强对关联、GUE 或随机相位来结束 RH 单独假设下的证明。
+
+\sect{第二优先：保留能检验假设的工具}
+\textbf{原聊天。} 鞅、镜像树、尖峰删项和稀疏格点能定位例外中心。函数域导子法在大分母区损失过大。改变斜率、衍射跳幅与幂次边界平均都保留了特殊直线 $s=1$ 的难点。朋友提供的 von Koch 报告只作路线提示，未把原报告当作已独立验证的定理。
+
+\textbf{本聊天。} 调频与 Lévy 曲线构造给出改权模型的局限。量子旋转、随机特征和组合计数是重述工具。拟对称曲线控制了更广的平均问题。地震互谱与音频重叠窗适合研究局部相位。素数抽样与三点面积保留了跨层和的难点。它们尚未给出完整逐点节省。
+
+\sect{验证与复现}
+实验覆盖 2,096,128 个整数中心。用真实素数幂筛和补零 FFT 计算卷积，抽查每块的最大中心及等距中心。直接前缀与 FFT 的 $S/X$ 最大抽查差小于 $4\times10^{-11}$。零点端分块逐对计算，并在 $T\le512$ 对照完整矩阵。所有结果均为浮点实验。
+
+\textbf{资料索引。} 随包附实验脚本、零点输入、逐中心数组、CSV、两段研究笔记选编及复现说明。核心文件为 \texttt{OddAverage.md}、\texttt{DyadicPairTriangle.md}、\texttt{MovingPCCWindow.md}。部分 Lean 检查覆盖有限运算与条件性结论。原题没有完成 Lean 证明，也没有提交。
+\par
+\href{https://arxiv.org/abs/2110.14250}{Goldston 与 Suriajaya，On an Average Goldbach Representation Formula of Fujii}。
+\end{document}
+
+
+

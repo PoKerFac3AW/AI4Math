@@ -1,0 +1,23 @@
+import BlueExplicitMatrix
+open MeasureTheory Set
+#check integral_exp_mul_complex_Ioi
+#check integral_exp_mul_complex_Iic
+#check integrableOn_exp_mul_complex_Ioi
+#check integrableOn_exp_mul_complex_Iic
+#check IntegrableOn.congr_fun
+#check IntegrableOn.union
+#check integral_union
+#check setIntegral_congr_fun
+#check integral_re
+#check Complex.exp_re
+#check Integral
+#check integral_sub_left_eq_self
+#check integral_add_left_eq_self
+#check integral_add_right_eq_self
+#check Integrable.comp_sub_right
+#check Integrable.comp_sub_left
+#check Integrable.comp_add_right
+#check Integrable.re
+#check integrableOn_univ
+#check integral_mono_set
+#check setIntegral_le_integral

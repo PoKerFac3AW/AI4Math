@@ -1,0 +1,2 @@
+'BlueGmExact.exact_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGmExact.transform' depends on axioms: [propext, Classical.choice, Quot.sound]

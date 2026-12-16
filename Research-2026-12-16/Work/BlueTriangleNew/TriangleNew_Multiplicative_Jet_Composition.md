@@ -1,0 +1,34 @@
+# Multiplicative jets and exact additive-boundary composition
+
+Paper-level algebraic identity for the true Mangoldt weights. No enumeration or approximation is needed to prove it. This is not yet a bound for the signed triangle.
+
+## Lattice valuation and nonlinear locked response
+For t>=1 define J_t(z)=sum_{d|t} mu(d)(t/d)^z=t^z prod_{p|t}(1-p^(-z)), and R_k(t)=J_t^(k)(0). The union/intersection of prime supports gives the exact lattice valuation J_a J_b=J_(gcd(a,b)) J_(lcm(a,b)); in particular J_ab=J_a J_b if (a,b)=1. The order of vanishing of J_t is omega(t). For t>1, R_1=0, R_2>0, and 2R_3=3(log t)R_2 hold precisely when t=pq consists of two distinct primes to the first power. Indeed for t=p^a q^b, u=log p,v=log q, one has R_2=2uv and R_3/R_2=3(log t-(u+v)/2), forcing a=b=1 in the third equality. Then Delta=(log t)^2-2R_2=(u-v)^2 exactly; the unordered pair of logarithms is (log t +/- sqrt(Delta))/2. The two ordered coefficients total R_2, and p+q<=N is exactly 2 sqrt(t) cosh(sqrt(Delta)/2)<=N, including equality. The condition p,q>sqrt(N) is exactly log t-sqrt(Delta)>log N, strict. Automatically N<t<=N²/4 for this filtered pair; at t=N²/4 equality in AM-GM forces p=q, which is not a distinct-factor node.
+
+The general true prime-power product response also locks: no pair contributes if omega(t)>2; for t=p^a q^b the jet gives uv=R_2/2 and u+v=2log t-2R_3/(3R_2), and the divisibility orbits fix a and b. Thus the only contributions are the two ordered labels (p^a,q^b) and (q^b,p^a). For t=p^k one has u=R_1 and k=(R_2/u²+1)/2. Its labels (p^i,p^(k-i)), 1<=i<k, carry constant u² and the cutoff is one central index interval: 2sqrt(t)cosh((i-k/2)u)<=N. t=1 contributes zero.
+
+## Whole-family signed substitution without individual root extraction
+Define U(t)=mu(t)^2 R_1(t), and W(t)=mu(t)^2(R_2(t)-R_1(t)^2). Then U is log p precisely at primes, while W is 2log p log q precisely at squarefree distinct semiprimes and zero elsewhere. For t>=1 form the polynomial T_t(X)=X^t+X-sum_{d|t}mu(d)X^(t/d). On the support of W, T_t(X)=X^p+X^q, so the universal doubling/subtraction law T_t(X)^2-T_t(X²)=2X^(p+q) suppresses exactly the two diagonal atom terms at that product node. More generally for any functions f,g on positive integers set T_t[f]=f(t)+f(1)-sum_{d|t}mu(d)f(t/d). On that same support, T_t[f]T_t[g]-T_t[fg]=f(p)g(q)+f(q)g(p). This is a whole-family bilinear polarization rule, not a factorization procedure at each t.
+
+Let P(X)=sum_t U(t)X^t and D(X)=sum_{n>=1}X^n=X/(1-X). The signed centered prime-weight triangle has generating series
+(1-X)^(-1) { (1/2) sum_t W(t)[T_t(X)^2-T_t(X²)] + sum_p (log p)^2 X^(2p) - 2P(X)D(X)+D(X)^2 }.
+This lives in the ring of formal series after the universal substitution is performed inside the t sum: t<=N²/4 for any off-diagonal contribution to [X^N], so local finiteness is exact. Do not split the squared T and doubled T sums as analytic series without proving independent convergence. The coefficient of the cross and constant background respectively is -2 sum_{p<=N-1} log p (N-p) and N(N-1)/2. Thus there is no missing multiplicity, endpoint, half-weight convention, or odd N correction. The diagonal gives sum_{p<=N/2}(log p)^2, O(N log N) by Chebyshev.
+
+## Connection to the exact target
+Under ordinary RH the prime-only centered triangle differs from the exact Mangoldt centered triangle by O(N log²N): R=Lambda-U is supported on higher powers, nonnegative, and sum_{n<=N}R(n)<<sqrt N. With A(x)=sum_{n<=x}(Lambda(n)-1), the exact difference is 2sum_r R(r)A(N-r) - sum_{r+s<=N} R(r)R(s); RH bounds the first by O(N log²N), and the second is O(N). The same proof permits removal of all primes <=sqrt N in addition to prime powers, since their total Chebyshev mass is also O(sqrt N). For the large-prime-only version the prime background term is simply restricted to sqrt N<p<=N-1.
+
+Result: an exact root-free nonlinear product-to-hard-boundary transform with signed whole-family backgrounds. It does not evaluate the combined coefficient of the transform and background; that is the actual remaining analytic question. The rewriting itself is not claimed as a new asymptotic estimate.
+
+
+## Exact residue closure and its limit
+For q dividing 24 every unit is its own inverse, so for unit labels a,b, a+b=0 (mod q) iff ab=-1 (mod q). Thus projection of the additive exponents of the coprime W-weighted boundary series onto n=0 mod q can be performed BEFORE the hard-boundary polarization by inserting the product filter t=-1 mod q. This includes q=3, where chi_3(t)=-1 is exactly that additive class. Exceptional prime divisors of q can be excluded from both sides explicitly. More generally the stated equivalence on all units holds iff all units square to 1: the reverse necessity uses b=-a^(-1).
+
+For an odd PRIME ell>=5 no nonconstant scalar additive-residue function f can be moved to the product side as f(a+b)=g(ab) on all unit pairs. To prove this, for each s!=0 choose d distinct from 0,+s,-s and set e=s²/d,v=(d+e)/2,w=(e-d)/2. Then w!=0 and v²-w²=s². At the same nonzero product t=-w²/4, both traces 0 and s occur, because their quadratic discriminants are w² and v². Therefore f(s)=f(0), and g is constant too. For ell=3 there are exactly two fibers, trace zero/product -1 and nonzero trace/product +1. This is a sharp closure statement for scalar projections, not a cancellation estimate for a growing modulus.
+
+## Which numerical alignment is absent from abstract modularity
+For any positive weights w_p on the same true prime support, J_t^(w)(z)=t^z prod_{p|t}(1-exp(-w_p z)) still obeys the exact lattice valuation and rank, while the root-free polarization and residue filter are unchanged. Use the squarefree two-generator selector and then R_2^(w) as weight; the selector can be implemented as mu(t)^2 times 1_{R_1^(w)=0} R_2^(w). This equals 2w_p w_q on distinct prime pairs and zero otherwise. Hence these exact abstract laws alone also hold for the earlier AP+Selberg perturbation with large triangle values. They cannot be enough to bound the authentic triangle.
+
+The missing numerical rigidity is identifiable before recovering any vector. On an edge t=pq, let E(t)=(2R_3^(w)(t)-3log(t)R_2^(w)(t))/(3R_2^(w)(t)); exact multiplication of the jets gives E(pq)=delta_p+delta_q where delta_p=log p-w_p. Consequently alignment E=0 on the edges of a connected nonbipartite graph forces every delta to be zero: moving along an edge reverses sign, and an odd loop reverses the sign on return. A connected bipartite component leaves exactly one free alternating scalar. For the complete family on M>=3 prime labels, summing gives the exact global identity
+sum_{p<q} E(pq)^2=(M-2)sum_p delta_p²+(sum_p delta_p)^2.
+This is not an asymptotic theorem; it isolates the distinction between preserving the composition law and preserving numerical arithmetic alignment with the hard boundary.
+

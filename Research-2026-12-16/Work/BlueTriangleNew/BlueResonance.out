@@ -1,0 +1,5 @@
+'BlueResonance.resonance_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueResonance.geometric_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueResonance.geometric_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueResonance.dyadic_budget_of_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueResonance.dyadic_budget_of_folded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

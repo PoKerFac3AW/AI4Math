@@ -1,0 +1,3 @@
+'BlueMixed.reduce' depends on axioms: [propext]
+'BlueMixed.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMixed.small' depends on axioms: [propext, Classical.choice, Quot.sound]

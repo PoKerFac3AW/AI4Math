@@ -1,0 +1,2 @@
+'BlueSparseSigns.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSparseSigns.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]

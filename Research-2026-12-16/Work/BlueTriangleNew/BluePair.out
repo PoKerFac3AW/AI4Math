@@ -1,0 +1,3 @@
+'BluePair.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BluePair.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BluePair.rh_pair_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

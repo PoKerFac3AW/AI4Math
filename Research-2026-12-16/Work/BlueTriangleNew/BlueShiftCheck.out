@@ -1,0 +1,32 @@
+BlueShiftCheck.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Nat.prod_primes_dvd`
+Nat.prod_primeFactors_dvd (n : ℕ) : ∏ p ∈ n.primeFactors, p ∣ n
+BlueShiftCheck.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Nat.prod_primeFactors_dvd_self`
+Nat.card_multiples (n p : ℕ) : #({e ∈ range n | p ∣ e + 1}) = n / p
+Nat.card_Icc (a b : ℕ) : #(Icc a b) = b + 1 - a
+Nat.div_le_div_right {a b c : ℕ} (h : a ≤ b) : a / c ≤ b / c
+Nat.div_mul_cancel {n m : ℕ} (H : n ∣ m) : m / n * n = m
+Finset.card_le_card_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.MapsTo f ↑s ↑t) (f_inj : Set.InjOn f ↑s) : #s ≤ #t
+Finset.prod_one_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {f : ι → R} (s : Finset ι) :
+  ∏ i ∈ s, (1 + f i) = ∑ t ∈ s.powerset, ∏ i ∈ t, f i
+Finset.prod_le_prod_of_subset_of_one_le'.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [CommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [MulLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 1 ≤ f i) : ∏ i ∈ s, f i ≤ ∏ i ∈ t, f i
+Finset.prod_le_prod_of_subset_of_one_le.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [CommMonoid N] [Preorder N] {f : ι → N}
+  {s t : Finset ι} [MulLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 1 ≤ f i) : ∏ i ∈ s, f i ≤ ∏ i ∈ t, f i
+Finset.prod_ite_of_true.{u_1, u_2} {ι : Type u_1} {M : Type u_2} {s : Finset ι} [CommMonoid M] {p : ι → Prop}
+  [DecidablePred p] (h : ∀ x ∈ s, p x) (f g : ι → M) : (∏ x ∈ s, if p x then f x else g x) = ∏ x ∈ s, f x
+Finset.prod_eq_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  {i : ι} (hi : i ∈ s) (h : f i = 0) : ∏ j ∈ s, f j = 0
+Finset.prod_div_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [DivisionCommMonoid G] (f g : ι → G) :
+  ∏ x ∈ s, f x / g x = (∏ x ∈ s, f x) / ∏ x ∈ s, g x
+Finset.prod_Icc_succ_top.{u_3} {M : Type u_3} [CommMonoid M] {a b : ℕ} (hab : a ≤ b + 1) (f : ℕ → M) :
+  ∏ k ∈ Icc a (b + 1), f k = (∏ k ∈ Icc a b, f k) * f (b + 1)
+BlueShiftCheck.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_Icc_succ_top_of_le`
+Finset.filter_filter.{u_1} {α : Type u_1} (p q : α → Prop) [DecidablePred p] [DecidablePred q] (s : Finset α) :
+  filter q (filter p s) = {a ∈ s | p a ∧ q a}
+Nat.mem_primesLE {p n : ℕ} : p ∈ n.primesLE ↔ p ≤ n ∧ Nat.Prime p
+Nat.le_of_dvd {m n : ℕ} (h : 0 < n) : m ∣ n → m ≤ n
+Nat.mem_primeFactors {n p : ℕ} : p ∈ n.primeFactors ↔ Nat.Prime p ∧ p ∣ n ∧ n ≠ 0
+Nat.div_pos {b a : ℕ} (hba : b ≤ a) (hb : 0 < b) : 0 < a / b
+Nat.cast_div_le.{u_1} {α : Type u_1} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] {m n : ℕ} :
+  ↑(m / n) ≤ ↑m / ↑n

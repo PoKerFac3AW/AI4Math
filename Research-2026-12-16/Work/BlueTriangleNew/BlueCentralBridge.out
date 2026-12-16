@@ -1,0 +1,2 @@
+'BlueLorentz.triangle_of_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueLorentz.triangle_of_short_central' depends on axioms: [propext, Classical.choice, Quot.sound]

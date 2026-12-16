@@ -1,0 +1,252 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\definecolor{ink}{HTML}{134E63}
+\ctexset{section={format=\large\bfseries\color{ink}}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathcal R}
+\setlength{\parskip}{4pt}
+\begin{document}
+{\large\color{ink} Goldbach 三角和 \quad / \quad 余数类与整数间距}\par
+{\huge\bfseries 一个整数乘积下界及其剩余区间}\par
+2026 年 12 月 14 日 \quad 纸面推导 \quad 普通 RH \quad 未经 Lean 形式化
+
+\section{把要证明的命题写在最前面}
+两张截图给出路线和下界方向，具体公式由本文独立构造。令
+$\theta(t)=\sum_{p\le t}\log p$，$x_i=\min\{t\in\mathbb N:\theta(t)\ge i\}$。
+序列中每个素数 $p$ 出现 $\lfloor\theta(p)\rfloor-\lfloor\theta(p-1)\rfloor$ 次。
+设 $X$ 为充分大的整数，$L=\log X,\ H=\lceil L^2\rceil,\ K=\lfloor X/L^2\rfloor$。
+只取
+\[
+ {\cal I}=\{(i,j):1\le i<j\le X,\quad H<j-i\le K\}.
+\]
+写 $k=j-i,\ d=x_j-x_i,\ v_+=\max(v,0)$。在此范围 $d>0$，因为单点重数至多 $1+\log(2X)$。定义两个正整数
+\[
+ A=\prod_{\cal I} k(k+1)^{(d-k)_+} k^{(k-d)_+},\qquad
+ B=\prod_{\cal I} d\,k^{(d-k)_+}(k+1)^{(k-d)_+}.
+\]
+\textbf{待证的单一不等式}为存在绝对正整数 $C$，使所有充分大的 $X$ 满足
+\[
+ \boxed{\qquad 2^{C X\lceil\log_2 X\rceil^2}B\ \ge\ A .\qquad} \tag{P}
+\]
+本文证明在普通 RH 下，(P) 足以推出
+\[
+ \left|\sum_{a,b\ge1,\ a+b\le N}(\Lambda(a)-1)(\Lambda(b)-1)\right|
+ \ll N\log^2 N .
+\]
+下文证明了 $A\ge B$、短段和长段所需的上界、全部补点与边界估计。中段 (P) 的上界仍开放。这里给出充分条件，反向等价只在下文指定的有限能量与乘积之间成立。
+
+\section{为什么每一因子的方向都确定}
+定义 $\rho(0)=1/4,\ \rho(d)=d$ 对 $d\ge1$，以及
+\[
+ R(k,d)=\frac{k}{\rho(d)}\left(\frac{k+1}{k}\right)^{d-k}.
+\]
+对 $d\ge1$，$R(k,d+1)/R(k,d)=d(k+1)/(k(d+1))$，故最小值在 $k,k+1$，等于 1。另有 $R(k,0)\ge4k/e>1$。所以 $A/B=\prod_{\cal I}R(k,d)\ge1$，可逐项舍去已控制部分。真正需要的上界是 $\sum_{\cal I}\log R\ll XL^2$。
+\newpage
+\section{余数类平方和与乘积的精确等式}
+任取 $1\le y_1\le\cdots\le y_M\le M$，置
+$a_t=\#\{i:y_i=t\},\ c_t=a_t-1,\ C_t=\sum_{s\le t}c_s$，区间外 $c$ 补零。记
+\[
+ D=\sum c_t^2,\quad V_q=\sum_{r\bmod q}\left(\sum_{t\equiv r\bmod q}c_t\right)^2,\quad
+ \E=-\sum_{s,t}c_sc_t\log\rho(|s-t|).
+\]
+由 $\log d=\sum_{q\mid d}\Lambda(q)$，去掉对角线就有
+\[
+ \boxed{\E=(\log4+\psi(M-1))D-\sum_{q<M}\Lambda(q)V_q.} \tag{1}
+\]
+故所需下界是右端的加权平方和至少达到 $(\log4+\psi(M-1))D-O(ML^2)$。这里 $\psi(t)=\sum_{n\le t}\Lambda(n)$。余数类比较的是加权素数计数与整数基准，补点也计入。
+
+令 $U(t)=\log((t-1)!(M-t)!/4)$，$s_i=\log(i/(M+1-i))$。有
+\[
+ \boxed{\frac{\E}{2}=\sum_{i<j}\log R(j-i,y_j-y_i)+
+ \underbrace{\sum_i[U(y_i)-U(i)-s_i(y_i-i)]}_{T}.} \tag{2}
+\]
+证明如下。展开 $c=a-1$，利用 $\sum_{j=1}^M\log\rho(|t-j|)=U(t)$，
+得 $\E/2=\sum_{i<j}\log((j-i)/\rho(y_j-y_i))+\sum_i(U(y_i)-U(i))$。
+写 $u_i=y_i-i$。把 $\sum_{i<j}(u_j-u_i)\log((j-i+1)/(j-i))$ 按 $u_i$ 合并，其系数正好是 $s_i$。这给出 (2)，全程无近似。
+
+\textbf{边界项的确定性控制。} $U(t+1)-U(t)=\log(t/(M-t))=:b_t$，且 $b_{i-1}\le s_i\le b_i$（端点取无穷）。于是
+\[
+ 0\le T\ll\sum_{t<M}C_t^2(1/t+1/(M-t)). \tag{3}
+\]
+具体地，边 $t$ 上有 $r=|C_t|$ 个标签穿过，方向一致。向右时标签 $i=t-r+1,\ldots,t$，贡献 $b_t-s_i=\log(t/i)+\log(1+(t+1-i)/(M-t))$。
+第二项求和至多 $r^2/(M-t)$。第一项在 $r\le t/2$ 时求和至多 $2r^2/t$，否则用 $\log(t^t/t!)\le t\le4r^2/t$。向左作镜像即可。
+\newpage
+\section{从正能量严格返回尖截断}
+记 $W_h=\sum_{t\in\mathbb Z}(C_t-C_{t-h})^2$，$C$ 在两端为零。对 $g(d)=-\log\rho(d)$，令 $w_h=g(h-1)-2g(h)+g(h+1)$。则
+\[
+ w_1=\log2,\quad w_h=\log\frac{h^2}{h^2-1}\ (h\ge2),\qquad
+ \E=\sum_{h\ge1}w_hW_h . \tag{4}
+\]
+事实上 $W_h=\sum c_sc_t(h-|s-t|)_+$。截到 $J>M$ 后，核为 $g(d)-g(J)+(J-d)(g(J+1)-g(J))$，常数部分由 $\sum c=0$ 消去，余项随 $J\to\infty$ 消失。
+
+令 $Q_n=\sum_{a+b\le n}c_ac_b$，$A_h=h^{-1}\sum_{j=0}^{h-1}Q_{N-j}$，$B_h(t)=C_t-C_{t-h}$。逐对计数得到
+\[
+ 2h(A_h-A_{2h})=\sum_t B_h(t) B_h(N-t),\qquad
+ |Q_N|\le\tfrac12\sum_{h=1,2,4,\ldots}W_h/h .
+\]
+这里 $A_h\to0$。对 $1\le r<h$，$W_h\le2W_r+2W_{h-r}$。平均并交换求和，由 $\sum_{h>r,\ h=2^j}h^{-2}\ll r^{-2}$ 得
+$|Q_N|\ll \sum_{r\ge1} W_r/r^2\ll\E$。这一步没有增加对数。
+
+\section{构造补点并控制边界}
+普通 RH 下使用经典逐点界 $|\theta(t)-t|\ll\sqrt t\log^2(2t)$ 及
+$\sum_{t\le Z}(\lfloor\theta(t)\rfloor-t)^2\ll Z^2$。后者由
+\href{https://maths-people.anu.edu.au/~brent/pd/rpb274-final.pdf}{Cramér 均方定理}、$\psi-\theta\ll\sqrt t$ 和整段上 $\psi$ 为常数得到。于是 $v_i=x_i-i$ 满足
+\[
+ |v_i|\ll\sqrt i\log^2(2i),\qquad \sum_{i\le Z}v_i^2\ll Z^2. \tag{5}
+\]
+对第二式，把标签 $i$ 移到 $x_i$，每穿过一条边 $t$ 付出 $2|t+1/2-i|$，总价为 $v_i^2$。按边合并，全体穿越者费用为 $(\lfloor\theta(t)\rfloor-t)^2$，前 $Z$ 个标签只用到 $t\le 2Z$（充分大时）。
+
+在 $X/2\le m\le 3X/4$ 中同时选取
+\[
+ v_m^2\ll X,\qquad \sum_{i\le m}\frac{v_i^2}{m+1-i}\ll XL .
+\]
+把两项分别除以 $X,XL$ 再相加，由 (5) 及调和和式，其平均有界。
+\newpage
+取 $M=2m$，前 $m$ 项 $y_i=x_i$，后 $m$ 项
+\[
+ y_{m+r}=m+r+\left\lfloor v_m(1-r/m)\right\rfloor,\qquad 1\le r\le m .
+\]
+这是非降整数列，终点为 $M$。在 $t<x_m$ 有 $C_t=\lfloor\theta(t)\rfloor-t$，其对 (3) 的贡献由二进分段求和为 $O(X)$，因为 $M-t\gg X$。在 $x_m\le t<M$，
+$|C_t|\le |v_m|+1$，由标签偏移的上界直接得到。故 $T\ll XL$。
+
+\textbf{补点形成的全部数对。} 对 $0\le d\le 2M,\ 1\le k\le M$，
+\[
+ 0\le\log R(k,d)\ll L(d-k)^2/k^2 . \tag{6}
+\]
+在 $|d-k|\le k/2$ 内，展开 $-\log(1+(d-k)/k)$，一次项剩余至多 $|d-k|/k^2$，整数性使它至多 $(d-k)^2/k^2$，故此处可去掉 $L$。其余范围用 $\log(4k)+d/k$。
+
+混合对 $i\le m<j$ 使用 (6)，先对 $j$ 求和再对 $i$ 求和，得到
+\[
+ \ll L\sum_{i\le m}\frac{v_i^2+X}{m+1-i}\ll XL^2 .
+\]
+补点内部 $|d-k|\le 1+k|v_m|/m$，代入 (6) 即得 $O(XL)$。
+
+\section{证明素数标签的短段与长段}
+对 $i<j\le m$ 且 $k>K$，(5) 给 $|d-k|\le k/2$。故长段贡献
+\[
+ \ll \sum_{k>K} k^{-2}\sum_{i\le m-k}(v_{i+k}-v_i)^2
+ \ll X^2/K\ll XL^2 .
+\]
+对 $k\le H$，有 $\log R\le d/k+\log^+(k/\rho(d))$。固定 $k$ 后
+$\sum_i(x_{i+k}-x_i)\le kx_m$，第一项总和为 $O(XH)$。同点对数至多 $O(XL)$，每对至多贡献 $\log(4H)$。不同点固定距离 $1\le d\le H$ 时，每个素数对的标签重数至多 $O(L^2)$。下面证明所用筛界。
+\newpage
+\textbf{筛界的细节。} 对奇 $d$ 至多一对。对偶 $d$，筛去 $n(n+d)$ 的小素因子，模 $p$ 禁止的类数 $\nu_p$ 在 $p\mid d$ 时为 1，其余为 2。取 $z=X^{1/10}$，
+\[
+ G=\sum_{r\le z}\mu^2(r)\prod_{p\mid r}\frac{\nu_p}{p-\nu_p}.
+\]
+Selberg 上界筛给素数对数 $\ll z+X/G+z^6$。为明确余项，对无平方因子 $r\le z$ 置 $g(r)=\prod_{p\mid r}\nu_p/p$，
+$h(r)=\prod_{p\mid r}\nu_p/(p-\nu_p)$。令
+$Y_r=\mu(r)h(r)/G=\sum_{r\mid a,\ a\le z}\lambda_a g(a)$，反演得 $\lambda_1=1$ 且 $|\lambda_a|\le1/g(a)\le z$。
+展开 $\sum_{n\le 2X}(\sum_{a\mid n(n+d)}\lambda_a)^2$，主项系数
+$\sum_{a,b}\lambda_a\lambda_b g([a,b])=\sum_r Y_r^2/h(r)=1/G$，用到 $1/g(s)=\sum_{r\mid s}1/h(r)$。每对余项至多 $[a,b]\le z^2$，得所称界。
+
+令 $G_0=\sum_{r\le z}\mu^2(r)2^{\omega(r)}/r$。有
+$G_0\gg\log^2 z$，因为 $\sum_{n\le z}\tau(n)/n\gg\log^2 z$，且将 $n$ 唯一拆成互素的无平方因子部分与每个素因子指数至少为 2 的部分，后者的 $\tau(b)/b$ 总和由欧拉积收敛。
+去掉 $2d$ 的素因子至多损失 $\prod_{p\mid 2d}(1+2/p)$，故
+\[
+ G\gg L^2/F(d),\qquad F(d)=\prod_{p\mid 2d}(1+2/p).
+\]
+展开乘积得 $\sum_{d\le t}F(d)\ll t$，因为 $\prod_p(1+2/p^2)<\infty$。
+于是不同点的对数贡献为\par
+$\ll X\sum_{d\le H}F(d)\log(H/d)\ll XH$，最后一步把 $\log(H/d)$ 写作 $\int_d^H dt/t$。短段证毕。
+
+\section{接回原题}
+给定 $N$ 取 $X=4N$，则 $x_m>N$。以 $g(n)=\theta(n)-\theta(n-1)-1$，在 $[1,N]$ 上 $c-g$ 的前缀绝对值至多 1，$\|c\|_1+\|g\|_1\ll N$。双线性展开给 $|Q_N(c)-Q_N(g)|\ll N$。再令 $f=\Lambda-1$，$\|f-g\|_1\ll\sqrt N$，$f,g$ 的前缀均为 $O(\sqrt N\log^2 N)$，故 $|Q_N(f)-Q_N(g)|\ll N\log^2 N$。合并以上各式得到
+\[
+ \boxed{|Q_N(f)|\ll N\log^2 N+\log(A(4N)/B(4N)).}
+\]
+\newpage
+\section{继续攻击中段：一道更小的充分条件}
+令 $D_{i,k}=x_{i+k}-x_i$。利用相邻因子的商，对 $1\le d<k$ 及 $d>k$ 分别有
+\[
+ \log R(k,d)=
+ \begin{cases}
+ \displaystyle\sum_{t=d}^{k-1}\log\left(1+\frac{k-t}{t(k+1)}\right),&d<k,\\[5pt]
+ \displaystyle\sum_{t=k}^{d-1}\log\left(1+\frac{t-k}{k(t+1)}\right),&d>k .
+ \end{cases} \tag{7}
+\]
+各分数属于 $[0,1]$，故把 $\log(1+z)$ 换成 $z$ 只差因子 2。以
+$N_k^-(t)=\#\{i\le X-k:D_{i,k}\le t\}$、
+$N_k^+(t)=\#\{i\le X-k:D_{i,k}>t\}$，则 (P) 等价于
+\[
+ \sum_{H<k\le K}\left[
+ \sum_{t=1}^{k-1}\frac{(k-t)N_k^-(t)}{t(k+1)}
+ +\sum_{t=k}^{2X}\frac{(t-k)N_k^+(t)}{k(t+1)}\right]\ll XL^2 .
+\]
+这给出一个纯计数检验，保存了各段共享同一个总预算的自由度。
+
+\textbf{进一步消去一部分项。} 若 $|D_{i,k}-k|\le\sqrt{kL}$，由 (6) 的局部版本，每对至多贡献 $O(L/k)$，全部此类数对合计 $\ll XL^2$。另外，若 $D_{i,k}\le L$，由筛界所有这类数对合计 $O(XL)$ 个，每对至多贡献 $O(L)$。因此可在 (P) 的两个乘积中同时只留下
+\[
+ \boxed{\quad H<k\le K,\quad d>L,\quad |d-k|>\sqrt{kL}.\quad}
+\]
+这些条件下的乘积上界仍待证明。以 (5) 直接控制这些项会得到 $O(LX^2/H)$，超出要求。需要对局部增量而非单个位置的偏移给出更强控制。
+
+\textbf{复核。} 附件 check.py 用有理数验证 (1)、(2) 指数化后的等式，覆盖 $M=1,\ldots,8$ 的全部 8788 个非降序列。parts.py 按浮点对数计算前 $X$ 个标签的分段贡献，parts.csv 以 $X\log^2 X$ 归一化，短段优先。小样本中 $H\ge K$ 时中段为空。数值仅用于复算。背景可参阅
+\href{https://catalog.lib.kyushu-u.ac.jp/opac_download_md/7377441/7377441.pdf}{Goldston 与 Suriajaya 的 Goldbach 平均公式研究}。
+
+
+\newpage
+\section{再缩短上端：从固定位置移到素数标签}
+定义 $K_*=\lfloor X\exp(-L^{2/3})\rfloor$。下面证明 (P) 中所有 $k>K_*$ 的部分已经满足目标。充分大时 $K_*<K$。
+
+令 $P(t)=\lfloor\theta(t)\rfloor-t$，在非正整数上延零。普通 RH 下
+\href{https://arxiv.org/pdf/1308.3934\#page=4}{Saffari--Vaughan 的短区间均方估计}给出
+\[
+ \sum_{i=1}^{2X}|P(i+h)-P(i)|^2\ll Xh\log^2(4X/h),\qquad 1\le h\le X. \tag{8}
+\]
+原估计对 $\psi(t)-t$ 的连续积分成立。整数 $h$ 时被积函数在单位区间上恒定。高次幂质量 $O(\sqrt X)$ 与长 $h$ 指示函数卷积的二范数至多 $O(\sqrt{Xh})$，取整误差至多 1。跨零项由 Cramér 均方给 $O(h^2)$。
+
+取二次幂 $U\asymp\sqrt X L^2$ 大到对所有 $i\le X$ 都有 $|v_i|\le U$。从 $i$ 向任一方向移动至多 $U$ 步，路径可分为每种二进长度至多一段，且每段起点相对 $i$ 对齐该长度。于是
+\[
+ \sum_{i=1}^{X}\max_{|r|\le U}|P(i+r)-P(i)|^2\ll XU L^4. \tag{9}
+\]
+事实上每条路径用 Cauchy 损失 $O(L)$，再把每种长度 $h$ 的全部 $U/h$ 种起点收进来。每个起点应用 (8) 损失 $O(Xh L^2)$，对 $O(L)$ 种长度求和即得。
+
+由 $0\le\lfloor\theta(x_i)\rfloor-i\ll L$ 得 $v_i=-P(i)+e_i$，其中
+$\sum_{i\le X}e_i^2\ll XU L^4$。因此对 $k>K_*$，有
+\[
+ \sum_{i\le X-k}(v_{i+k}-v_i)^2
+ \ll Xk\log^2(4X/k)+XU L^4.
+\]
+因 $K_*/U\to\infty$，可以使用 (6) 的局部版本。总贡献至多
+\[
+ \ll X\log^3(4X/K_*)+ XU L^4/K_*\ll XL^2.
+\]
+\textbf{最后剩下的整数问题。} 仅对
+\[
+ H<k\le K_*,\qquad d>L,\qquad |d-k|>\sqrt{kL}
+\]
+取第一页的两个乘积，仍记作 $A_*,B_*$。在 RH 下已证
+$0\le\log(A/B)-\log(A_*/B_*)\ll XL^2$。
+故 (P) 等价于 $A_*\le 2^{CX\lceil\log_2 X\rceil^2}B_*$（允许改变常数）。最后这个上界仍待证明。
+
+
+\newpage
+\section{剩余乘积的直接复算}
+记 $I_*=\{(i,j):1\le i<j\le X,\ H<k\le K_*\}$。按上一页的两个附加条件筛出 $J_*$。令
+\[
+ Z(S)=\frac1{X\log^2 X}\sum_{(i,j)\in S}\log R(k,d).
+\]
+下表统计全体标签对，没有随机抽样。最后两列分别取 $J_*$ 中的 $d<k$ 及 $d>k$，两者相加即为需要一致有界的 $Z(J_*)$。
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$X$ & $|I_*|$ & $|J_*|$ & $Z(I_*)$ & 压缩部分 & 拉伸部分\\
+\midrule
+16384 &1267461 &54089 &0.007485 &0.000853 &0.000974\\
+32768 &5537495 &330872 &0.012723 &0.002215 &0.002056\\
+65536 &21531675 &1331121 &0.017041 &0.002542 &0.003110\\
+131072 &78249167 &5013567 &0.021857 &0.003557 &0.004479\\
+262144 &275057498 &18983324 &0.026571 &0.004393 &0.005924\\
+\bottomrule
+\end{tabular}
+\end{center}
+在最后一行，$H=156$，$K_*=1208$。剩余数对占约 $6.90\%$，贡献约占该区间总量的 $38.83\%$。表中两端截断随 $X$ 改变。五组样本的归一化剩余量均随 $X$ 上升，不能据此给出统一常数。两个方向的因子均大于等于 1，彼此没有正负抵消。
+
+\textbf{复算方式。} residual.cpp 使用长双精度累计 $\theta$，以双精度计算对数，比值通过对数相加求得。residual.csv 给出原始统计。编译时使用 C++17 或更高版本。数值计算未使用区间算术。独立的 check.py 只使用整数和有理数，与浮点实验分开。
+\end{document}

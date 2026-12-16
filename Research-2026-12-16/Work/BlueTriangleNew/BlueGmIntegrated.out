@@ -1,0 +1,1 @@
+'BlueGmIntegrated.sharp_average' depends on axioms: [propext, Classical.choice, Quot.sound]

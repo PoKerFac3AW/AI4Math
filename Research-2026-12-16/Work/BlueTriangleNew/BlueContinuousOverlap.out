@@ -1,0 +1,1 @@
+'BlueWeightedOverlap.continuous_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

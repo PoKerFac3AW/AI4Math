@@ -1,0 +1,3 @@
+# 01. Rational-divisor identity
+The unfinished rational-divisor identity now passes Lean 4.36.0. It identifies the finite Farey model with a truncated divisor sum of weights. This is not a proof of the Goldbach triangle estimate or an official submission.
+The archive includes the local Lean source dependency chain and the verification log. Use the pinned project's Mathlib/Lean dependency environment and put the extracted directory first in LEAN_PATH. Compile the local imported modules in dependency order with lean -j2 -o Module.olean Module.lean, then BlueRatDivisor.lean. See SHA256SUMS.txt.

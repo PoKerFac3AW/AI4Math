@@ -1,0 +1,4 @@
+'BlueParityProjection.cut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueParityProjection.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueParityProjection.even_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueParityProjection.no_small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]

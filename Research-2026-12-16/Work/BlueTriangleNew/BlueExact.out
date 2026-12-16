@@ -1,0 +1,3 @@
+'BlueExact.split_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueExact.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueExact.rh_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

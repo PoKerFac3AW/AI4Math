@@ -1,0 +1,25 @@
+import BlueRHDyadicTrim
+open MeasureTheory Set Real
+#check intervalIntegral.integral_comp_mul_right
+#check integral_sin
+#check intervalIntegral.integral_comp_neg
+#check intervalIntegral.integral_of_le
+#check intervalIntegral.abs_integral_le_integral_abs
+#check intervalIntegral.abs_integral_le_of_abs_le_const
+#check intervalIntegral.norm_integral_le_of_norm_le_const
+#check intervalIntegral.integral_congr
+#check intervalIntegral.integral_sub
+#check intervalIntegral.integral_finsetSum
+#check intervalIntegral.integral_const_mul
+#check intervalIntegral.integral_mul_const
+#check intervalIntegral.integral_eq_zero_of_ae
+#check intervalIntegral.integral_eq_zero_of_odd
+#check abs_max_sub_max_le_max
+#check abs_abs_sub_abs_le_abs_sub
+#check setIntegral_eq_integral_of_forall_compl_eq_zero
+#check integral_sub
+#check integral_indicator
+#check integral_comp_neg
+#check Continuous.integrable_of_hasCompactSupport
+#check HasCompactSupport.of_support_subset_isCompact
+#check Integrable.indicator

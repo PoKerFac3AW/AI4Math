@@ -1,0 +1,6 @@
+'BlueHaarAtom.box_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueHaarAtom.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueHaarAtom.inject_shift' depends on axioms: [propext]
+'BlueHaarAtom.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueHaarAtom.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueHaarAtom.fixed_width' depends on axioms: [propext, Classical.choice, Quot.sound]

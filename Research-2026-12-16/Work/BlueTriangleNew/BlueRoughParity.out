@@ -1,0 +1,5 @@
+'BlueRoughParity.mask_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRoughParity.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRoughParity.local_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRoughParity.coprime_square' depends on axioms: [propext, Quot.sound]
+'BlueRoughParity.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

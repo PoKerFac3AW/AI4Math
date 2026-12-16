@@ -1,0 +1,48 @@
+intervalIntegral.integral_comp_mul_right.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ}
+  (f : ℝ → E) (hc : c ≠ 0) : ∫ (x : ℝ) in a..b, f (x * c) = c⁻¹ • ∫ (x : ℝ) in a * c..b * c, f x
+integral_sin {a b : ℝ} : ∫ (x : ℝ) in a..b, sin x = cos a - cos b
+intervalIntegral.integral_comp_neg.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} (f : ℝ → E) :
+  ∫ (x : ℝ) in a..b, f (-x) = ∫ (x : ℝ) in -b..-a, f x
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+intervalIntegral.abs_integral_le_integral_abs {f : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b) :
+  |∫ (x : ℝ) in a..b, f x ∂μ| ≤ ∫ (x : ℝ) in a..b, |f x| ∂μ
+BlueHalfCheck.lean:8:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.abs_integral_le_of_abs_le_const`
+intervalIntegral.norm_integral_le_of_norm_le_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b C : ℝ} {f : ℝ → E} (h : ∀ x ∈ uIoc a b, ‖f x‖ ≤ C) : ‖∫ (x : ℝ) in a..b, f x‖ ≤ C * |b - a|
+intervalIntegral.integral_congr.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
+  {μ : Measure ℝ} {a b : ℝ} (h : EqOn f g (uIcc a b)) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_sub.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f g : ℝ → E}
+  {μ : Measure ℝ} (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
+  ∫ (x : ℝ) in a..b, f x - g x ∂μ = ∫ (x : ℝ) in a..b, f x ∂μ - ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_finsetSum.{u_5, u_8} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  {μ : Measure ℝ} {ι : Type u_8} {s : Finset ι} {f : ι → ℝ → E} (h : ∀ i ∈ s, IntervalIntegrable (f i) μ a b) :
+  ∫ (x : ℝ) in a..b, ∑ i ∈ s, f i x ∂μ = ∑ i ∈ s, ∫ (x : ℝ) in a..b, f i x ∂μ
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+intervalIntegral.integral_mul_const.{u_8} {a b : ℝ} {μ : Measure ℝ} {𝕜 : Type u_8} [RCLike 𝕜] (r : 𝕜) (f : ℝ → 𝕜) :
+  ∫ (x : ℝ) in a..b, f x * r ∂μ = (∫ (x : ℝ) in a..b, f x ∂μ) * r
+BlueHalfCheck.lean:15:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_eq_zero_of_ae`
+BlueHalfCheck.lean:16:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_eq_zero_of_odd`
+abs_max_sub_max_le_max.{u_1} {α : Type u_1} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] (a b c d : α) :
+  |max a b - max c d| ≤ max |a - c| |b - d|
+abs_abs_sub_abs_le_abs_sub.{u_1} {G : Type u_1} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] (a b : G) :
+  ||a| - |b|| ≤ |a - b|
+MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero.{u_1, u_3} {X : Type u_1} {E : Type u_3}
+  {mX : MeasurableSpace X} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X}
+  (h : ∀ x ∉ s, f x = 0) : ∫ (x : X) in s, f x ∂μ = ∫ (x : X), f x ∂μ
+MeasureTheory.integral_sub.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G} (hf : Integrable f μ) (hg : Integrable g μ) :
+  ∫ (a : α), f a - g a ∂μ = ∫ (a : α), f a ∂μ - ∫ (a : α), g a ∂μ
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+BlueHalfCheck.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `integral_comp_neg`
+Continuous.integrable_of_hasCompactSupport.{u_1, u_6} {X : Type u_1} {E : Type u_6} [MeasurableSpace X]
+  [TopologicalSpace X] [NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {f : X → E}
+  [IsFiniteMeasureOnCompacts μ] (hf : Continuous f) (hcf : HasCompactSupport f) : Integrable f μ
+HasCompactSupport.of_support_subset_isCompact.{u_2, u_4} {α : Type u_2} {β : Type u_4} [TopologicalSpace α] [Zero β]
+  {f : α → β} {K : Set α} [R1Space α] (hK : IsCompact K) (h : Function.support f ⊆ K) : HasCompactSupport f
+MeasureTheory.Integrable.indicator.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {f : α → ε'} (h : Integrable f μ)
+  (hs : MeasurableSet s) : Integrable (s.indicator f) μ

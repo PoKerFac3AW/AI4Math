@@ -1,0 +1,2 @@
+'BlueDiscreteHalf.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueDiscreteHalf.integral_box' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'BlueLogLift.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueLogLift.energy_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueLogLift.energy_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'BlueSharpTail.tail_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSharpTail.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSharpTail.sharp_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSharpTail.tail_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSharpTail.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSharpTail.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

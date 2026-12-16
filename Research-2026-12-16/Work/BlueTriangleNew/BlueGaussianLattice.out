@@ -1,0 +1,6 @@
+'BlueGaussianLattice.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianLattice.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianLattice.scaled_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianLattice.scaled_average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianLattice.lorentzian_weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueGaussianLattice.lorentzian_peak' depends on axioms: [propext, Classical.choice, Quot.sound]

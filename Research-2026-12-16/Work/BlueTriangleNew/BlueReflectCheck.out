@@ -1,0 +1,35 @@
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {喂 : Type u_1} {魏 : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset 喂} {t : Finset 魏} [DecidableEq 魏] {g : 喂 鈫?魏} (h : 鈭€ i 鈭?s, g i 鈭?t) (f : 喂 鈫?M) :
+  鈭?j 鈭?t, 鈭?i 鈭?s with g i = j, f i = 鈭?i 鈭?s, f i
+Finset.sum_fiberwise.{u_1, u_2, u_4} {喂 : Type u_1} {魏 : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq 魏]
+  [Fintype 魏] (s : Finset 喂) (g : 喂 鈫?魏) (f : 喂 鈫?M) : 鈭?j, 鈭?i 鈭?s with g i = j, f i = 鈭?i 鈭?s, f i
+Finset.sum_fiberwise_of_maps_to'.{u_1, u_2, u_4} {喂 : Type u_1} {魏 : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset 喂} {t : Finset 魏} [DecidableEq 魏] {g : 喂 鈫?魏} (h : 鈭€ i 鈭?s, g i 鈭?t) (f : 魏 鈫?M) :
+  鈭?j 鈭?t, 鈭?i 鈭?s with g i = j, f j = 鈭?i 鈭?s, f (g i)
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {喂 : Type u_1} {魏 : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq 魏] (s : Finset 喂) (t : Finset 魏) (g : 喂 鈫?魏) (f : 喂 鈫?M) :
+  鈭?j 鈭?t, 鈭?i 鈭?s with g i = j, f i = 鈭?i 鈭?s with g i 鈭?t, f i
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {喂 : Type u_1} {魏 : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq 魏] (s : Finset 喂) (t : Finset 魏) (g : 喂 鈫?魏) (f : 喂 鈫?M) :
+  鈭?j 鈭?t, 鈭?i 鈭?s with g i = j, f i = 鈭?i 鈭?s with g i 鈭?t, f i
+Finset.sum_card_fiberwise_eq_card_filter.{u_1, u_5} {喂 : Type u_1} {魏 : Type u_5} [DecidableEq 魏] (s : Finset 喂)
+  (t : Finset 魏) (g : 喂 鈫?魏) : 鈭?j 鈭?t, #({i 鈭?s | g i = j}) = #({i 鈭?s | g i 鈭?t})
+BlueReflectCheck.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Real.integral_comp_mul_left`
+BlueReflectCheck.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_comp_mul_left`
+BlueReflectCheck.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_comp_mul_left'`
+Set.indicator_le_self.{u_2, u_3} {伪 : Type u_2} {M : Type u_3} [Zero M] [Preorder M] [IsBotZeroClass M] (s : Set 伪)
+  (f : 伪 鈫?M) : s.indicator f 鈮?f
+Finset.card_le_card_of_injOn.{u_1, u_2} {伪 : Type u_1} {尾 : Type u_2} {s : Finset 伪} {t : Finset 尾} (f : 伪 鈫?尾)
+  (hf : Set.MapsTo f 鈫憇 鈫憈) (f_inj : Set.InjOn f 鈫憇) : #s 鈮?#t
+Nat.card_Icc (a b : 鈩? : #(Icc a b) = b + 1 - a
+Real.log_two_gt_d9 : 0.6931471803 < Real.log 2
+Real.log_two_lt_d9 : Real.log 2 < 0.6931471808
+BlueReflectCheck.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Real.integral_comp_mul_left`
+BlueReflectCheck.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Real.integral_comp_mul_right`
+BlueReflectCheck.lean:19:7: error(lean.unknownIdentifier): Unknown constant `Real.integrable_comp_mul_left_iff`
+MeasureTheory.integrable_comp_mul_left_iff.{u_1} {F : Type u_1} [NormedAddCommGroup F] (g : 鈩?鈫?F) {R : 鈩潁
+  (hR : R 鈮?0) : Integrable (fun x => g (R * x)) volume 鈫?Integrable g volume
+integrable_exp_neg_mul_sq {b : 鈩潁 (hb : 0 < b) : Integrable (fun x => Real.exp (-b * x ^ 2)) volume
+MeasureTheory.integral_add_right_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace 鈩?E] {渭 : Measure G} [AddGroup G] [MeasurableAdd G] [渭.IsAddRightInvariant]
+  (f : G 鈫?E) (g : G) : 鈭?(x : G), f (x + g) 鈭偽?= 鈭?(x : G), f x 鈭偽?BlueReflectCheck.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `integrable_add_right_iff`

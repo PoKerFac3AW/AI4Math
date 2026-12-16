@@ -1,0 +1,2 @@
+'BlueDyadicTail.telescope_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueDyadicTail.combined' depends on axioms: [propext, Classical.choice, Quot.sound]

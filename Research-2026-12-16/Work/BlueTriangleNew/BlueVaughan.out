@@ -1,0 +1,3 @@
+'BlueVaughan.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueVaughan.split_packet' depends on axioms: [propext]
+'BlueVaughan.selector' depends on axioms: [propext, Classical.choice, Quot.sound]

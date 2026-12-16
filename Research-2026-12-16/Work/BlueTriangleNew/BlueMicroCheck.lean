@@ -1,0 +1,21 @@
+import BlueRHMicro
+open MeasureTheory Set
+#check intervalIntegral.integral_of_le
+#check setIntegral_indicator
+#check intervalIntegral.integral_finsetSum
+#check intervalIntegral.integral_mono_on
+#check intervalIntegral.integral_mono_on_of_le_Ioo
+#check integral_indicator
+#check integral_indicator_const
+#check setIntegral_const
+#check MeasureTheory.integral_finsetSum
+#check MeasureTheory.integral_mono_on
+#check MeasureTheory.IntegrableOn.indicator
+#check intervalIntegrable_const
+#check integrableOn_const
+#check Real.volume_real_Ioc
+#check Finset.sum_filter
+#check Finset.sum_boole
+#check Set.Ioc_subset_Ioc
+#check Finset.sum_le_card_nsmul
+#check MeasureTheory.integrableOn_finsetSum

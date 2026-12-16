@@ -1,0 +1,5 @@
+'OddAverage.inverse_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAverage.signed_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAverage.fourth_power_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAverage.complex_kernel_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAverage.high_tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

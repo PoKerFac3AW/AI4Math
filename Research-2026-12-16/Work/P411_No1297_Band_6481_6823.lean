@@ -1,0 +1,972 @@
+import Mathlib
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmHighMonoAux (a b : ℕ) (hb : 1 ≤ b) (hba : b ≤ a) : (b-1)*a ≤ b*(a-1) := by
+  have hA : 1 ≤ a := hb.trans hba
+  have h1 : (b-1)*a+a=b*a := by
+    calc
+      _ = ((b-1)+1)*a := by ring
+      _ = _ := by rw [Nat.sub_add_cancel hb]
+  have h2 : b*(a-1)+b=b*a := by
+    calc
+      _ = b*((a-1)+1) := by ring
+      _ = _ := by rw [Nat.sub_add_cancel hA]
+  omega
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmHighMonoList (S R : List ℕ) (h : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) S R) :
+    S.prod ≤ R.prod ∧
+    (S.map (fun b => b-1)).prod * R.prod ≤ S.prod * (R.map (fun a => a-1)).prod := by
+  induction h with
+  | nil => simp
+  | @cons b a S R hba _ ih =>
+    constructor
+    · simpa using Nat.mul_le_mul hba.2 ih.1
+    · simp only [List.map_cons,List.prod_cons]
+      calc
+        _ = ((b-1)*a)*((S.map (fun b => b-1)).prod*R.prod) := by ring
+        _ ≤ (b*(a-1))*(S.prod*(R.map (fun a => a-1)).prod) :=
+          Nat.mul_le_mul (pmHighMonoAux a b hba.1 hba.2) ih.2
+        _ = _ := by ring
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmHighRatio (S R : List ℕ) (h : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) S R)
+    (hP : 0 < R.prod) (he : 1296*(R.map (fun a => a-1)).prod = 1295*R.prod+1) :
+    1296*(S.map (fun a => a-1)).prod ≤ 1295*S.prod+1 := by
+  have hM := pmHighMonoList S R h
+  apply Nat.le_of_mul_le_mul_right (c := R.prod) _ hP
+  calc
+    _ = 1296*((S.map (fun a => a-1)).prod*R.prod) := by ring
+    _ ≤ 1296*(S.prod*(R.map (fun a => a-1)).prod) := Nat.mul_le_mul_left _ hM.2
+    _ = S.prod*(1296*(R.map (fun a => a-1)).prod) := by ring
+    _ = S.prod*(1295*R.prod+1) := by rw [he]
+    _ ≤ (1295*S.prod+1)*R.prod := by
+      calc
+        _ = 1295*S.prod*R.prod+S.prod := by ring
+        _ ≤ 1295*S.prod*R.prod+R.prod := Nat.add_le_add_left hM.1 _
+        _ = _ := by ring
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411_odd_tail_guard
+    (a b c d x y : ℕ) (ha : 6481≤a)
+    (hab : a<b) (_hbc : b<c) (hcd : c<d) (hdx : d<x) (hxy : x<y)
+    (hcO : Odd c) (hdO : Odd d) (hxO : Odd x) (hyO : Odd y)
+    (heq : 1296*((a-1)*(b-1)*(c-1)*(d-1)*(x-1)*(y-1)) =
+      1295*(a*b*c*d*x*y)+1) :
+    (1296*(a-1)*(b-1)*(c-1))*(c+1)*(c+3)*(c+5) ≤
+      (1295*a*b*c)*(c+2)*(c+4)*(c+6)+1 := by
+  obtain ⟨i,hi⟩ := hcO
+  obtain ⟨j,hj⟩ := hdO
+  obtain ⟨k,hk⟩ := hxO
+  obtain ⟨l,hl⟩ := hyO
+  have hP : 0 < [a,b,c,d,x,y].prod := by
+    simp only [List.prod_cons,List.prod_nil,Nat.mul_one]
+    exact Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (Nat.mul_pos (by omega)
+      (Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (by omega)))))
+  have hEq : 1296*([a,b,c,d,x,y].map (fun q=>q-1)).prod =
+      1295*[a,b,c,d,x,y].prod+1 := by
+    simpa only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,Nat.mul_one,mul_assoc] using heq
+  have hside : List.Forall₂ (fun i j : ℕ => 1≤i ∧ i≤j)
+      [a,b,c,c+2,c+4,c+6] [a,b,c,d,x,y] := by
+    repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+  have h := pmHighRatio _ _ hside hP hEq
+  have h1 : c+2-1=c+1 := by omega
+  have h2 : c+4-1=c+3 := by omega
+  have h3 : c+6-1=c+5 := by omega
+  simpa only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,Nat.mul_one,h1,h2,h3,mul_assoc] using h
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411WideAllowed (q : ℕ) : Prop := q.Prime ∧ ¬5 ∣ q-1 ∧ ¬7 ∣ q-1 ∧ ¬37 ∣ q-1
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411WideSieve (q : ℕ) : Prop := q.Coprime (Nat.factorial 97) ∧ ¬5 ∣ q-1 ∧ ¬7 ∣ q-1 ∧ ¬37 ∣ q-1
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+local instance pmP411WideSieveDec (q : ℕ) : Decidable (pmP411WideSieve q) := by
+  unfold pmP411WideSieve
+  infer_instance
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411WideSieve_sound (q : ℕ) (h : 6481≤q) (hp : pmP411WideAllowed q) :
+    pmP411WideSieve q := by
+  exact ⟨hp.1.coprime_iff_not_dvd.mpr (fun hd => by have hh := hp.1.dvd_factorial.mp hd; omega),hp.2⟩
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411WideLowChecker : (List.range 96).all
+    (fun i => decide (pmP411WideSieve (i+6481) →
+      i+6481∈([6529,6547,6563,6569] : List ℕ))) = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411WideLow5 (q : ℕ) (hlo : 6481≤q) (hq : pmP411WideAllowed q) :
+    q=6529 ∨ q=6547 ∨ q=6563 ∨ q=6569 ∨ 6577≤q := by
+  by_cases hh : q ≤ 6576
+  · have h := List.all_eq_true.mp pmP411WideLowChecker (q-6481) (List.mem_range.mpr (by omega))
+    rw [Nat.sub_add_cancel hlo] at h
+    have hm := (of_decide_eq_true h) (pmP411WideSieve_sound q hlo hq)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hm
+    omega
+  · omega
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411WideRank (a b c d x y : ℕ) (ha : 6481≤a)
+    (hab : a<b) (hbc : b<c) (hcd : c<d) (hdx : d<x) (hxy : x<y)
+    (haP : pmP411WideAllowed a) (hbP : pmP411WideAllowed b) (hcP : pmP411WideAllowed c)
+    (hdP : pmP411WideAllowed d) (hxP : pmP411WideAllowed x)
+    (heq : 1296*((a-1)*(b-1)*(c-1)*(d-1)*(x-1)*(y-1)) =
+      1295*(a*b*c*d*x*y)+1) :
+    a≤7773 ∧ b≤8081 ∧ c≤8584 ∧ d≤9567 ∧ x≤12395 ∧ y≤107578 := by
+  have h0 : 6529≤a := by
+    have := pmP411WideLow5 a (by omega) haP
+    omega
+  have h1 : 6547≤b := by
+    have := pmP411WideLow5 b (by omega) hbP
+    omega
+  have h2 : 6563≤c := by
+    have := pmP411WideLow5 c (by omega) hcP
+    omega
+  have h3 : 6569≤d := by
+    have := pmP411WideLow5 d (by omega) hdP
+    omega
+  have h4 : 6577≤x := by
+    have := pmP411WideLow5 x (by omega) hxP
+    omega
+  let R := [a,b,c,d,x,y]
+  have hP : 0 < R.prod := by
+    dsimp [R]
+    exact Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (Nat.mul_pos (by omega)
+      (Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (by simpa using (show 0<y by omega))))))
+  have hEq : 1296*(R.map (fun a => a-1)).prod = 1295*R.prod+1 := by
+    simpa [R,mul_assoc] using heq
+  have h10 : a ≤ 7773 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [7774,7774,7774,7774,7774,7774] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  have h11 : b ≤ 8081 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [6529,8082,8082,8082,8082,8082] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  have h12 : c ≤ 8584 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [6529,6547,8585,8585,8585,8585] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  have h13 : d ≤ 9567 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [6529,6547,6563,9568,9568,9568] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  have h14 : x ≤ 12395 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [6529,6547,6563,6569,12396,12396] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  have h15 : y ≤ 107578 := by
+    by_contra! hn
+    have hs : List.Forall₂ (fun b a : ℕ => 1 ≤ b ∧ b ≤ a) [6529,6547,6563,6569,6577,107579] R := by
+      dsimp [R]
+      repeat' first | apply List.Forall₂.cons | apply List.Forall₂.nil | omega
+    have hx := pmHighRatio _ _ hs hP hEq
+    norm_num [List.prod_cons,List.prod_nil,List.map_cons,List.map_nil] at hx
+  exact ⟨h10,h11,h12,h13,h14,h15⟩
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandE : List ℕ := [6529,6547,6563,6569,6577,6599,6607,6619,6653,6659,6673,6689,6703,6709,6719,6733,6737,6779,6793,6803,6823,6827,6829,6857,6863,6869,6899,6907,6947,6949,6967,6977,6983,6997,7013,7019,7027,7039,7069,7079,7103,7109,7129,7159,7177,7187,7193,7207,7213,7219,7229,7237,7243,7247,7283,7297,7307,7333,7349,7369,7417,7433,7457,7459,7487,7489,7499,7507,7517,7523,7529,7537,7559,7573,7577,7583,7607,7639,7643,7649,7669,7699,7703,7717,7723,7727,7753,7759,7789,7793,7817,7823,7829,7853,7867,7873,7877,7879,7907,7927,7933,7937,7949,7963,8017,8039,8053,8059,8069,8087,8089,8117,8123,8147,8167,8179,8209,8237,8243,8263,8269,8273,8287,8293,8297,8329,8353,8369,8377,8389,8419,8423,8447,8467,8537,8539,8543,8563,8573,8599,8609,8623,8627,8629,8647,8663,8669,8677,8689,8693,8699,8707,8713,8719,8747,8753,8783,8803,8819,8837,8839,8867,8887,8893,8923,8929,8963,8969,8999,9007,9013,9043,9049,9067,9109,9127,9133,9137,9173,9187,9203,9209,9239,9257,9277,9293,9319,9323,9337,9343,9349,9377,9397,9403,9413,9419,9433,9439,9463,9467,9497,9533,9539]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandMembershipBlock (k : ℕ) : Bool :=
+  (List.range' (6481+200*k) 200).all fun q =>
+    if q≤9567 ∧ pmP411WideSieve q then decide (q ∈ pmP411BandE) else true
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock0 : pmP411BandMembershipBlock 0 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock1 : pmP411BandMembershipBlock 1 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock2 : pmP411BandMembershipBlock 2 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock3 : pmP411BandMembershipBlock 3 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock4 : pmP411BandMembershipBlock 4 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock5 : pmP411BandMembershipBlock 5 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock6 : pmP411BandMembershipBlock 6 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock7 : pmP411BandMembershipBlock 7 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock8 : pmP411BandMembershipBlock 8 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock9 : pmP411BandMembershipBlock 9 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock10 : pmP411BandMembershipBlock 10 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock11 : pmP411BandMembershipBlock 11 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock12 : pmP411BandMembershipBlock 12 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock13 : pmP411BandMembershipBlock 13 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock14 : pmP411BandMembershipBlock 14 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlock15 : pmP411BandMembershipBlock 15 = true := by decide +kernel
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMembershipBlocks (k : ℕ) (hk : k<16) : pmP411BandMembershipBlock k = true := by
+  interval_cases k
+  · exact pmP411BandMembershipBlock0
+  · exact pmP411BandMembershipBlock1
+  · exact pmP411BandMembershipBlock2
+  · exact pmP411BandMembershipBlock3
+  · exact pmP411BandMembershipBlock4
+  · exact pmP411BandMembershipBlock5
+  · exact pmP411BandMembershipBlock6
+  · exact pmP411BandMembershipBlock7
+  · exact pmP411BandMembershipBlock8
+  · exact pmP411BandMembershipBlock9
+  · exact pmP411BandMembershipBlock10
+  · exact pmP411BandMembershipBlock11
+  · exact pmP411BandMembershipBlock12
+  · exact pmP411BandMembershipBlock13
+  · exact pmP411BandMembershipBlock14
+  · exact pmP411BandMembershipBlock15
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandMember (q : ℕ) (hlo : 6481≤q) (hhi : q≤9567)
+    (hp : pmP411WideAllowed q) : q ∈ pmP411BandE := by
+  let k := (q-6481)/200
+  have hk : k<16 := by dsimp [k]; omega
+  have hmem : q ∈ List.range' (6481+200*k) 200 := by
+    apply List.mem_range'.mpr
+    refine ⟨Nat.mod (q-6481) 200, Nat.mod_lt _ (by decide), ?_⟩
+    dsimp [k]
+    have hm : Nat.mod (q-6481) 200 + 200*((q-6481)/200) = q-6481 := Nat.mod_add_div _ _
+    omega
+  have h := List.all_eq_true.mp (pmP411BandMembershipBlocks k hk) q hmem
+  have hp' := pmP411WideSieve_sound q hlo hp
+  simp only [ite_eq_left (show q≤9567 ∧ pmP411WideSieve q from ⟨hhi,hp'⟩)] at h
+  exact of_decide_eq_true h
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandSorted : pmP411BandE.Pairwise (· < ·) := by
+  decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandIndex (q : ℕ) (hq : q ∈ pmP411BandE) :
+    ∃ i, i < pmP411BandE.length ∧ (getElem! pmP411BandE i) = q := by
+  obtain ⟨i,hi,hq⟩ := List.getElem_of_mem hq
+  exact ⟨i,hi,(getElem!_pos pmP411BandE i hi).trans hq⟩
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandIndex_lt (i j : ℕ) (hi : i < pmP411BandE.length)
+    (hj : j < pmP411BandE.length) :
+    i < j ↔ (getElem! pmP411BandE i) < (getElem! pmP411BandE j) := by
+  simp only [getElem!_pos pmP411BandE i hi,getElem!_pos pmP411BandE j hj]
+  constructor
+  · exact List.pairwise_iff_getElem.mp pmP411BandSorted i j hi hj
+  · intro hh
+    by_contra! hji
+    rcases lt_or_eq_of_le hji with hji | hji
+    · have hrec := List.pairwise_iff_getElem.mp pmP411BandSorted j i hj hi hji
+      omega
+    · subst j
+      exact (lt_irrefl _) hh
+
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411_three_recover (A B I r F : ℕ) (hA : 0 < A) (hr : r<A)
+    (hInv : B*I ≡ 1 [MOD A]) (heq : A*F=B*r+1) :
+    r=Nat.mod (A-Nat.mod I A) A := by
+  have h0 : B*r+1 ≡ 0 [MOD A] := Nat.modEq_zero_iff_dvd.mpr ⟨F,heq.symm⟩
+  have h1 := h0.mul (Nat.ModEq.refl (n := A) I)
+  simp only [Nat.zero_mul] at h1
+  have h2 := (hInv.mul (Nat.ModEq.refl (n := A) r)).add (Nat.ModEq.refl (n := A) I)
+  have he : B*I*r+I=(B*r+1)*I := by ring
+  rw [he, Nat.one_mul] at h2
+  have hZ : Nat.mod I A ≡ I [MOD A] := Nat.mod_mod _ _
+  have hz := ((Nat.ModEq.refl (n := A) r).add hZ).trans (h2.symm.trans h1)
+  obtain ⟨k,hk⟩ := Nat.modEq_zero_iff_dvd.mp hz
+  have hi : Nat.mod I A < A := Nat.mod_lt I hA
+  have hk' : k<2 := by
+    by_contra! hh
+    have hle := Nat.mul_le_mul_left A hh
+    omega
+  have hs : k=0 ∨ k=1 := by omega
+  rcases hs with rfl|rfl
+  · rw [Nat.mul_zero] at hk
+    have hI : Nat.mod I A=0 := by omega
+    have hr0 : r=0 := by omega
+    rw [hI,hr0,Nat.sub_zero]
+    exact (Nat.mod_self _).symm
+  · rw [Nat.mul_one] at hk
+    have hdiff : A-Nat.mod I A=r := by omega
+    have hmodr : Nat.mod r A = r := Nat.mod_eq_of_lt hr
+    rw [hdiff,hmodr]
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411_fourth_sum_dvd (A B x y : ℕ) (hx : 1≤x) (hy : 1≤y)
+    (heq : A*((x-1)*(y-1))=B*(x*y)+1) :
+    A ∣ (A-B)*(x*y)+A-1 := by
+  have hcut : (x-1)*(y-1) ≤ x*y := Nat.mul_le_mul (Nat.sub_le _ _) (Nat.sub_le _ _)
+  have hBA : B≤A := by
+    by_contra! hh
+    have hle := Nat.mul_le_mul (le_of_lt hh) hcut
+    omega
+  let u := x-1
+  let v := y-1
+  have hxu : x=u+1 := (Nat.sub_add_cancel hx).symm
+  have hyv : y=v+1 := (Nat.sub_add_cancel hy).symm
+  have hpoly : (x-1)*(y-1)+(x+y)=x*y+1 := by
+    change u*v+(x+y)=x*y+1
+    rw [hxu,hyv]
+    ring
+  have hsum : (B*(x*y)+1)+A*(x+y)=A*(x*y)+A := by
+    rw [← heq, ← Nat.mul_add, hpoly, Nat.mul_add, Nat.mul_one]
+  have hsub : (A-B)*(x*y)+B*(x*y)=A*(x*y) := by
+    rw [← Nat.add_mul, Nat.sub_add_cancel hBA]
+  refine ⟨x+y, ?_⟩
+  omega
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Tail29 : List (ℕ × ℕ × ℕ × ℕ × ℕ) := [(6529,6949,6977,7643,976824391), (6529,6967,7507,9337,608057077), (6547,7457,7703,7907,739108367), (6563,6577,7649,8273,708104987), (6577,7577,8293,8297,315063181), (6599,7129,8087,8707,781935667), (6653,6949,8377,8929,488309033), (6659,6977,7213,9277,1102655731), (6673,7013,7417,9007,325195259), (6689,7103,7699,7949,1129842281), (6709,7529,7577,7867,779787319), (6733,7529,7927,8609,933269947), (6737,7027,8263,9257,1024207333), (6793,7639,8273,8839,739468313), (6823,7019,7873,8147,742342903), (6857,7489,7643,8263,428630269), (6869,7669,7717,8269,708240857), (6899,7039,7433,7457,698052749), (7013,7643,8419,9463,1186679899), (7027,7079,8423,8747,1102235921), (7109,7333,7873,8389,1035440453), (7177,8059,8329,9239,406848773), (7193,7247,7369,8263,221020489), (7229,8069,8537,9433,734188529), (7237,7703,7817,8089,393475339), (7243,7877,8089,8123,399810877), (7247,8053,8329,9127,1017022109), (7433,7669,8167,9209,561292939), (7649,7703,8059,9067,866108767)]
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411TailSumDiv (z : ℕ × ℕ × ℕ × ℕ × ℕ) : Prop :=
+  let (a,b,c,d,p) := z
+  let A := 1296*(a-1)*(b-1)*(c-1)*(d-1)
+  let B := 1295*a*b*c*d
+  A ∣ (A-B)*p+A-1
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411TailCheck (z : ℕ × ℕ × ℕ × ℕ × ℕ) : Bool :=
+  let (a,b,c,d,p) := z
+  let A := 1296*(a-1)*(b-1)*(c-1)*(d-1)
+  let B := 1295*a*b*c*d
+  decide (((A-B)*p+A-1)%A ≠ 0)
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411TailCheckReject : pmP411Tail29.all pmP411TailCheck = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411Tail29_false (z : ℕ × ℕ × ℕ × ℕ × ℕ) (hz : z ∈ pmP411Tail29) :
+    ¬ pmP411TailSumDiv z := by
+  have h := (List.all_eq_true.mp pmP411TailCheckReject) z hz
+  rcases z with ⟨a,b,c,d,p⟩
+  simpa only [pmP411TailSumDiv,pmP411TailCheck,decide_eq_true_eq,Nat.dvd_iff_mod_eq_zero] using h
+
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandDCheck (a b c r : ℕ) : Bool :=
+  pmP411BandE.all fun d =>
+    if d≤c ∨ Nat.mod r d≠0 then true else
+      let v:=r/d
+      if v>12395*107578 ∨ v<(d+1)*(d+2) then true else
+        decide ((a,b,c,d,v) ∈ pmP411Tail29)
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandCCheckUsing (I a b c : ℕ) : Bool :=
+  let A := 1296*(a-1)*(b-1)*(c-1)
+  let B := 1295*a*b*c
+  let r := Nat.mod (A-Nat.mod I A) A
+  decide (Nat.mod (B*I) A=1) &&
+    (if r>9567*12395*107578 ∨ r<(c+1)*(c+2)*(c+3) ∨ Nat.mod (a*b*c*r) 82944≠22033
+      ∨ ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47].any (fun p => Nat.mod r p==0)) = true
+      then true else pmP411BandDCheck a b c r)
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandSmallPrime
+    (p : ℕ) (hp : p ∈ ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47] : List ℕ)) :
+    p.Prime ∧ p≤47 := by
+  have hh : ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47] : List ℕ).all
+      (fun d => decide (d.Prime ∧ d≤47)) = true := by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp hh p hp)
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandNoSmall
+    (d x y : ℕ) (hd : d.Prime) (hx : x.Prime) (hy : y.Prime)
+    (hdL : 47<d) (hxL : 47<x) (hyL : 47<y) :
+    ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47] : List ℕ).any
+       (fun p => Nat.mod (d*x*y) p==0) = false := by
+  by_contra! hn
+  have hb : ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47] : List ℕ).any
+       (fun p => Nat.mod (d*x*y) p==0) = true := Bool.eq_true_of_ne_false hn
+  obtain ⟨p,hp,hpm⟩ := List.any_eq_true.mp hb
+  obtain ⟨hPr,h47⟩ := pmP411BandSmallPrime p hp
+  have hPD : p ∣ d*x*y := Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp hpm)
+  have hh : p∣d ∨ p∣x ∨ p∣y := by
+    rcases hPr.dvd_mul.mp hPD with h|h
+    · rcases hPr.dvd_mul.mp h with h|h
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr h)
+  rcases hh with h|h|h
+  · rcases (Nat.dvd_prime hd).mp h with h|h
+    · exact hPr.ne_one h
+    · omega
+  · rcases (Nat.dvd_prime hx).mp h with h|h
+    · exact hPr.ne_one h
+    · omega
+  · rcases (Nat.dvd_prime hy).mp h with h|h
+    · exact hPr.ne_one h
+    · omega
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandCompleteC
+    (I a b c d x y : ℕ) (ha : 6481≤a)
+    (hab : a<b) (hbc : b<c) (hcd : c<d) (hdx : d<x) (hxy : x<y)
+    (hdP : d.Prime) (hxP : x.Prime) (hyP : y.Prime)
+    (hdU : d≤9567) (hxU : x≤12395) (hyU : y≤107578)
+    (hdE : d ∈ pmP411BandE)
+    (hcheck : pmP411BandCCheckUsing I a b c = true)
+    (heq : 1296*((a-1)*(b-1)*(c-1)*(d-1)*(x-1)*(y-1)) =
+      1295*(a*b*c*d*x*y)+1)
+    (hmod : Nat.mod (a*b*c*d*x*y) 82944=22033) : False := by
+  let A := 1296*(a-1)*(b-1)*(c-1)
+  let B := 1295*a*b*c
+  let r := Nat.mod (A-Nat.mod I A) A
+  have hAL : 1296*6480*6480*6480 ≤ A := by
+    exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 1296 (by omega : 6480≤a-1))
+      (by omega : 6480≤b-1)) (by omega : 6480≤c-1)
+  have hA : 0<A := lt_of_lt_of_le (by decide) hAL
+  have hProdU := Nat.mul_le_mul (Nat.mul_le_mul hdU hxU) hyU
+  have hProdL := Nat.mul_le_mul (Nat.mul_le_mul (by omega : c+1≤d) (by omega : c+2≤x))
+      (by omega : c+3≤y)
+  have hLt : d*x*y<A := hProdU.trans_lt ((by decide :
+    9567*12395*107578 < 1296*6480*6480*6480).trans_le hAL)
+  unfold pmP411BandCCheckUsing at hcheck
+  have hc := Bool.and_eq_true_iff.mp hcheck
+  have hInv : B*I ≡ 1 [MOD A] := by
+    change Nat.mod (B*I) A=Nat.mod 1 A
+    rw [show Nat.mod 1 A=1 from Nat.mod_eq_of_lt (lt_of_lt_of_le (by decide) hAL)]
+    exact of_decide_eq_true hc.1
+  have heq' : A*((d-1)*(x-1)*(y-1))=B*(d*x*y)+1 := by
+    simpa only [A,B,mul_assoc] using heq
+  have hr : d*x*y=r := pmP411_three_recover A B I _ _ hA hLt hInv heq'
+  have hMod' : Nat.mod (a*b*c*r) 82944=22033 := by
+    rw [← hr]
+    simpa only [mul_assoc] using hmod
+  have hSmall := pmP411BandNoSmall d x y hdP hxP hyP (by omega) (by omega) (by omega)
+  rw [hr] at hProdU hProdL hSmall
+  have hNo : ¬ (r>9567*12395*107578 ∨ r<(c+1)*(c+2)*(c+3) ∨ Nat.mod (a*b*c*r) 82944≠22033 ∨
+      ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47].any (fun p => Nat.mod r p==0)) = true) := by
+    simp [not_lt.mpr hProdU, not_lt.mpr hProdL, hMod', hSmall]
+  have hc' := hc.2
+  change (if _ then true else pmP411BandDCheck a b c r)=true at hc'
+  rw [ite_eq_right hNo] at hc'
+  have hd' := List.all_eq_true.mp hc' d hdE
+  have hp : r/d=x*y := by
+    rw [← hr, Nat.mul_assoc]
+    exact Nat.mul_div_cancel_left _ (by omega)
+  have hDiv : Nat.mod r d=0 := Nat.mod_eq_zero_of_dvd (by rw [← hr, Nat.mul_assoc]; exact ⟨x*y,rfl⟩)
+  have hNoD : ¬(d≤c ∨ Nat.mod r d≠0) := by simp [show ¬d≤c by omega,hDiv]
+  have hV := Nat.mul_le_mul hxU hyU
+  have hW := Nat.mul_le_mul (by omega : d+1≤x) (by omega : d+2≤y)
+  have hNoP : ¬(r/d>12395*107578 ∨ r/d<(d+1)*(d+2)) := by
+    rw [hp]
+    exact not_or.mpr ⟨not_lt.mpr hV,not_lt.mpr hW⟩
+  simp only [ite_eq_right hNoD,ite_eq_right hNoP] at hd'
+  have hmem := of_decide_eq_true hd'
+  have htail := pmP411Tail29_false _ hmem
+  apply htail
+  change 1296*(a-1)*(b-1)*(c-1)*(d-1) ∣
+    (1296*(a-1)*(b-1)*(c-1)*(d-1)-1295*a*b*c*d)*(r/d)+
+      1296*(a-1)*(b-1)*(c-1)*(d-1)-1
+  rw [hp]
+  apply pmP411_fourth_sum_dvd _ _ _ _ (by omega) (by omega)
+  simpa only [mul_assoc] using heq
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandArray : Array ℕ := pmP411BandE.toArray
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row0 : Array (ℕ × ℕ × ℕ × ℕ) := #[(3864,3695,0,0),(3420,4241,2412,385),(5535,1961,6324599,93178393),(5388,3743,1259522561031,705200443001),(4136,1823,12857020120958136,20658439179129633),(3549,2843,227435300576932287294,362235526441117603529),(2289,4841,866677124197037528748034,3342648827325792664668171),(1619,833,68943739816553128062131377269,93103539291306823083437511319)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row1 : Array (ℕ × ℕ × ℕ × ℕ) := #[(2192,3683,722981803627730504530828646927854,447243809430397662254891617339345),(930,6185,19758182300093660598918056434459367634,13827465323177161208070632671098227169),(242,2303,264916424056779146539925674762279525552496,392964767792587380216151331939322715358817),(160,5903,8226591236797064741576361617878396664298835445,4350451119071755419844815725425809648891904673),(2074,4901,71433605131463757602360051213664749621397257164095,23547099095602551620274622893480936008750196019869),(2666,2735,1793038679487978227830029862579819855243706705704785929,1003837546241033013723668529474284368451083515932300377),(1996,4451,18722888014883964560782505292352328920306876603499816914999,32030329884393595810355162566319750091774592065272296036535),(1304,4715,315598780698597693025963290829305868648589788184864421550031899,312070607962462379056110110525539702533818266305723359230675549)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row2 : Array (ℕ × ℕ × ℕ × ℕ) := #[(4902,671,6651378715471353344840227433763344060630027344330260880769273776143,3694675103037339277818407446507706750059624963996430313609091794881),(68,5145,85011832196467310998902146229342684923307397017626930444938574701890891,84690363363018194900962724501708055286273961668528445166307230653862229),(5404,1007,1400354821483780256677067022913200064271182439675785082269579117035556555575,2538693976391990520678862027675806183248538711835042441591100098215155647497),(1706,3661,40283216549892635724350929884675974963790441758115842858560847830898332826371087,21879949974112570757683994389687206519279185750871386862947514637178218603270483),(3501,1907,385270953800275303558134141652045142302114674217896308600727479269329915971919743981,42609586908542462543193968237453277625742020664271901309043627850727567629377262897),(2597,3131,7957592735371339372090242297352102339238867169945799767730297193494119758631548913424930,4419888452682207628232506044440313802830319106701196140406038535649782334124802505854971),(3346,3443,72445882445305740489877311492866392233008815114287036870567094621657395681223779375365423467,217299753017342484297012919323538888970823495288007956099638420947198700405047573125388944753),(291,3383,1109895070289181670015226029583861446115198387470765925877009521823863058609794949060374978730301,1721537395125464467002880484106620755422432629795033007233662659132445266604126542701553335718153)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row3 : Array (ℕ × ℕ × ℕ × ℕ) := #[(5089,461,41883661052261887684844174624154563354928679639198600532601193382357938615518796334300665427096208118,35177169587860954576583166127935681163223099513727832443643959692539021228461954596649568105333212393),(3408,3967,549473499780762602373097081257971616578461283719357574498414415356393620299874277157745133391678887087537,384552179155863964146842478650370054720718797944867493674283895335953909718051811401436618855502066406041),(708,2919,5615111087158814068406238578777519252194238770488857010206497698041557438910257299231816495817504202790705033,3819006311081021972786385869998284404365234845658087783089878059356833381200661501201826129030335972368632751),(922,3461,201865994784528238150724643039144865816546851287441382335325614572362239624060207746156023792047681034931201086301,74146069636539360434392951712081591420213320839283121779283529932415101579963700269945083719485654485547195285907),(2514,6887,1669257466291719480071549492999293067831497444074075445843540548121593261562165435331587744948371902468895332506032102,1096561710803702080078819465056037268543421564253324725232401932130754372234394735643374700979674035594820679809030363),(2504,5435,23361789336628761235190631347213179808833481779491912338773374056499946938862328842699409819172664421426736427257070997584,70075145209251084026768402000252043472305684572313414065187452901861467842822517449899790198434821823942835614783560601633),(4349,5831,181803780056619639431054954458387300447041202418012736492653795086048939521042606714712951308969509723788951128948386938717382,270897269219809241162165156020992428604074303904656389224297785146041926481993192689905271748272910357081840435285816871306555),(4043,3119,6869874628063603135554724778685657568407016409180090139033750297098065503196191170496635798483073413094300542932090667686921177433,2099267396794226922371558985363174695780021339627136183056002188292560340481044305039970129816873414487292740798724734649424595393)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row4 : Array (ℕ × ℕ × ℕ × ℕ) := #[(2721,1143,88508065429160419392838355815675783285017375776316418698779483058334642593873447042290686929415729654437635419256710046256109092832337,185851798027012517767002197786367453938576568879124227082516452713637409871196980713659370375249585442995681327588688637754980317153883),(2003,3263,4407786536431359319946314423422114489146269284723999793872361817097567297860746351029717020211154690045664809564036623608575115713414332968,2738083162510602959618154647173603495208539299259081462373503953923452733596663967833988385545079923829672357233380727919848185516233513033),(1921,3395,9826013621524588396724252367923764939863258564347022264199413806639730654137299718436418596590537445062235311782187533643214224818051417130218,72372328300678392962394144964329972390896171085824746636716842364710479351490414912665461838650811767026765345190921405999182668088208341584713),(2930,3593,586910533348795119165561919303381864306246384082667485653123809522145930750207006497387335027187365196823588491884969201607952831857228335975221330,547735436474267706744150599086742940595267567486938679908758161956312091878785341020449826010154073111213835658336931815867241629453682207313184801),(3931,4769,9984390243621365169687492921973273531611807584497200131492509488832886594361748037263865104472053097789800574879152654364279230687054948000864215734127,9626334878677948276857142258532786344698185468598286204261151517578666401655605159779857214938409548934865220472788539462328924013102860261369373251123),(4785,125,311958175622759727792699071664283588716682929377991000638289304304011789699005194769131832956809903218608439358564195131020062107274086044760058070541818200,167559434184921836708660293161419943944927729275959076795743536001709569634194127508776560974391224417413207304878735065270836842904748252816757039481670543),(60,5447,195973927658065283266528944211757710945560377819097471517625662967204227740631392816342293498828790887820579069445076812935723461572049107754654965533849950937,3764645954920662449918320187651663679846395811885915176396738143755378826993465849000659005525661139172244666221757126188092050979295489356336985113251985938661),(6429,3897,18099699070518338145742858467978912117601630972741430469442654789867253695084844196988514684142827280135522349825117236063768857438796264138454201272222727517721452,77401138780239791751168267923958012514708189332687785803558636350042486854984077830519721935676316329448220501072136303421048709129147809501909137483249447388662471)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row5 : Array (ℕ × ℕ × ℕ × ℕ) := #[(1847,2945,1112611894057254514084087416631334477052385565374829297125657988274930544457400175809470245983743808515069640569354950308230906849350717851271339087296757863967940673746,640184540735849053220418425082712076695846426615518242004240205101044720212535597739446539093087991993255473295146474335938640089590388811614276012054251622980235382679),(1684,1471,7666396769996014323839474946477085675762650347021415513250368486985660268588709897354953937228824191786788641721265770958099228155584812395867840181271811981558094672810195,10729939758107592234445056462212263085691128933966254387019144676686359010025085778346425599121998047670864725919780939009442449815288683410527139442495103439679958253421477),(3559,1943,398821269892864819550651437003513020357839799527292035772070643952025246436361413674663937361685328819348515957898884816589027480824824947807706216510931306434387368365486395934,301575885464236112912337915120468779295871475078336264561425124798755423030697625617045227496337803705389125628995790741341581398785896028321078913486158437025803424331714976609),(4734,2117,3509631530063072197572883369899318510449930582480455229352395958943534190536963264127426059358544235846514208331317216915685848907840350728823174545456630118852709711414387077661296,5751506055454542723618900520774248405140258640557316353384108106761567361901015007309494896486978767356377975488604969973564429468225222662194838870657771446506514972378255061113277),(659,5231,94049369096729732669229635288410732316862955284869963110632608483386806874397592857620575657136040626091668843747740080267913251442319057458886799037576732867342514043166512219451036274,63059905772944042066588701810615324934387837992251591262165909151788563025753920686024706761001264282820859212490407137603867546415070653029422797802431074521062182632932298436485107265),(7126,6903,533102209481136317030295109085352202688632811455962428325136913752269572209858864647166983726163747262870895714231637687291547260011764385999421693860516702375982971648446526141754058248153,1519918411510750546859892342935617396435726519520488578260584228835178862248031774263409359510920803530896955147320195348094064621723868425842528510021750464340581845737847875602583586095279),(5367,983,9157105358602714681294398433095457566939194366993467309001129673017014475905606670496406165830039795889670754330185080179737225544993233477550647752423655035096440611472655054713071947616063578,19227213889946967481743822895396015455426391485005774410194360185880374105397290357439113409572646765402912641209049663910564136990248100366485550629829132678941249876447773192550430281296956121),(228,4919,455976532592929707907367343367196095638963083637243534211542988735788330921035916904632631364998894290749283930743317844517247368417537236550022922277091593123347789412582772642746242507725404981153,404640494326463026388354942740573303904148609472608440637838360704840961324235330379993872019518218551054987823619905093543583454118244121640982998032056126266900666198505856910991889869610758687961)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row6 : Array (ℕ × ℕ × ℕ × ℕ) := #[(3267,6527,6162353064318473172373321827983252368480047238733181114868729359042782541817051045083995980859210981914888391449366891270967780035399564800593515497188153101960543009864773105459481288543083732907951312,5175357094780620938895793284718259788649981960556526098196327353175634656304396141150115576493338051290055154429046965573726676384813958436721870892485787539666679461597761490588154066684822940455131581),(5910,3779,80838216475939148791606518548666802680137881668358341351822383864727506551499459332878138124271866116594505376242716466849083398618366278763619696944044443020643397650455080113980625895935312718725737353372,56577013335706063679890565346606741527304627323797703598843341779412933618300487625999493166116372707461148680389045919216747174705477236588305462405892623726566933850890314973316153696020286395576401284523),(3185,1747,1266021161107024740838860433118292479825103927884308150400609904698700124870478070835508471913972309608050691579494130818046188058270435027062246017948122220395639593091407563750316149773005011843870544286800792,257871835287853448260254964290964539584892640298607297473663806960464161320743106555927722517966183689627130176720741642949160748107269453331250351587763361307673051811984159524490963784430930708541400667967249),(4216,3347,4230249965744203896024116633887410062524074211979703854392086193195334725568569832133789066348259973033047244430618301719279030514215964035766422593955022002111330214382749035202426966407344266002491649855787975493,16313594617643877970666939325717272267263138367364585640848181168499544824367130224588277300471595202032481719599383226382645961785154095385193754834690295867059321380098704072376356237375195210586876389558236726425),(5259,5939,267526914670953638777127587259449331250600018545460794877545595164827844267350624066714831991804729165220211875352264285025590859109795525002723852776077834699413942634077312316962687393429717893775672733967294867691373,374464010836777948735953738417105631620584358638169666115558936749282175325362895137142355875472550465215958953869492170055886696432202664716248895899282351863361683158466723219825751244100514861486156816894023892357615),(274,4107,6139690254036247823869089047823733092952031984070176555111239064196872468173193405030941683317544726524153319743799142764947691916540552047651475275266262063123118805279435397113817181189328387268857465123801837536829310581,3410066260851844568207152527157565248702608285105933712085503438429689989610099921759388530015800425685321739198238264526439248177929789149147166488194391470936493250265870831816972612125093555070057128145716480189961455761),(5333,3835,27329159587394467239451925313744773210155013659091897217929815090493371407446530062039017682176907941477699780284302772314343165898682268866354022060727990135326121875402931523205069566323757415799593017673758031708217015517975,86639883083415404855402925647715677931191821969319065823677611505728598877379093851295451768968076984205156080876344234539994400026894078266757749779365885322661811471712592657599888657702720477397253582437345206717031138350627),(3778,4079,2397046061581217587316296452779403318059001151370620112792488927357055138273851220109035085243094655972581105339779760063050393453905029771545665881687182871802938355646397520151812946109665489524070732150097492147149660622891699990,1914628707226122865503511346540984010647250660390298087553577820714677935098933239673440123835990598437544856686146896407013827428842559762683246974038000159631884548382325478752090488615927709224880559740632129924620539338078738433)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row7 : Array (ℕ × ℕ × ℕ × ℕ) := #[(4674,2787,16502156415007952602850605282913216237157902572314898515288107871815538805136653343845226122837293528983202696600825438633155300395892866013542727137084924711589854785301638766841570790056755498394109368815849111061118964424361549732534,20166513129617804875410904023981532762991507313616448376284292500217701547932702436769097875199937725167260196966625871083645255936781407800003505698732028695051099713814458307924197403294522978377484153449121809809313871455878348786277),(1556,6947,607951002695640646407455368295040222987799920637297590390860440069478577832553578753103749003979671373577825015932137958247909603301623054441954738586846670864644290317515652320220860177664283544446798646807380197850584105143240633979635914,537159145162558796607668782936471545638281527574678504616591389929283389258825911810084824241298213500927156330788112573193062012633575294458341385423300923696625346501607289692385936400368225513123379735452593471859494114104304840922486785),(6368,5067,5044909409450898938498324737960242441264402996634571556426791287475412873402059310495414323452107246687424392251994210786509975836503311748209552865063536712085150390030958207451347467788672479598973110546415813070488368365250032184697709203218,5716738896529035690587488784648663594369381953556700884430465915000825177125277883503126279058237372313274269102909363154387921428574250839759599365310008116492405113873174600795554295626643572659433637206599627009942342287987134004126276109885),(6681,4967,95848757043038071876260754991885028856740007436605175370170981265354545360693109226373367647153736596762895540197866856495227997046025734588466167704588073782519360743783441905519874047095538870730877376063240958703103443629141325860236315253069612,148278565839196199769980186112134668528373307317209760577792604118837710685234039880380462122637127503848774701156563132061902225364399383637703385874531308814376596540839633300764772334750693501752488011987358890027702027402382545371348863272929849),(5351,1655,2032216440399280903491088722723518912958512775776321924890895662743694852869599821177886202220814417743730953436540179959214450098779417243758399060365651372776013621461715840441964038952410386049087305943835426720322174293428651003216232886793406058680,988643854741519195003585933393416303347205992921187829839140402666382670923178405188452660018477146446422562990424464129433690550660137347238541979739280526322015827511768843282699043434898129935905594705557972273303457851829858243881254593891779921193),(3619,5607,41673453666352129011934516073395350742605283777535467815666023618824866010598702228271389315800071127903191153690606955701848656518521493497564799479936272164135587663260048691223935851860539436901630933185475054293052422299203996785800755062180575613324066,47224210619131433914449714553534257575946308424826066950022178247380004484244679328040510002135328096328332291776131981486207442015854020233155376581187937629455651238493662256257416015337519604443609448949697981361933225778622047981853817631500380822619577),(7083,3823,644936393605585657765494681429159386862181623647075450139528479985798230349912819830310529593339093867364397011888307518610501949012312647727194323085461691565462693567111082247561146345873336807396872682220947410659983310137839364630956318878085165766899009278,233673169933421919654339187876019041282116175558768365476837388772401778705933496742308155503950913003719185519803772065862076025563188796897358531045164318222831732087595467703982749213817340794383482610233595547230341654923900220525071381755129950580341394529),(6659,1745,4892706290551483675031869215823304625203591558756486259957967759308104062627930349405597260048129215641048374205500828114464266966448600062303896176593703898106485141442101809675481947770617893599426695418504830289559888079589037811898176923168531889235959156197363,14676540878305242946461848169749454951904564243199954351449331929285402311953694928058056177000048049875238873112924176170789027102365428108845090654997058094200721598899865244050904071648744109095057557595878345838856566068059821389742534566224539466631665114927311)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row8 : Array (ℕ × ℕ × ℕ × ℕ) := #[(5829,659,49947742003482999376017321676106436174554338457531195369043736208458891537712930293732202313338053732073151106585259747560388638926269841629585183457805106033223988105873373514739231473203517380656568023706512176875496447461867671201997729592549861897845530959256029119,35770371422706677818086533162095978956755079221244701214531159140210826617540194048250067506899058011529869472720564244591233958932303134954643588650941384978949272314252697177071316238879461795726857777615898191944809106287036460587754554029039612502203960064333043865),(5819,2735,1318771159295992303901282239137615497124678816439604672010019781159423863945486840552919669708935080181009312735921867923568416304618439058854569368444466997184544588511553176718883202012065564806421305057708661138285856034528733433639411527690220792931617306917680492468026,3955382787542127118401865599099707895359940511503597234726120075804474199698909086591673642743571576451417158566048311806073453414756266734446564390769995280561140871037341347144821326744454364913900824151735703521171157645976809910568999604868404973752020715281833180715009),(6741,3115,41306244784621366040044301134081631258585915002966877236172749225124944835091321316773891127359461802349876221847181062027353614722585399747375653393991750724695754513325657832903764720647321998454536683356931095190024839414015157502224174994576408930980224655250922329264019668,7212976954116786879341882766050330489599039803406177824912054705198339150484095445900291493036515102948867557376923640214537432248677567716072233273490458304515909236258719988038409509400228434484578106178913666371515858520831138873875371162596101974854958167264394801218339613),(307,4805,118306229903960254419512475127982061581461443688625929054542473622161013439241824806800745516492996610637580116822126849312281012186556575810845819636391240853838947374027245014217745590861070851469722104377283155198342518228659034987961224613832754631554116306584419447688757597700,608243528747848732626380109444082442625277438484662163628890371070113585987942559651927643319605035210699362303311157811229116666837374981415995023006073171317523664532281439082872233817158825243389218067978136360128482880859806717332412660144265051311007522750797906646244189455135),(7488,5711,4763549884281601336209890034562473664759194247327760091710202952735984017843853935013078421455896012877695782540764054840861084399610138606955358427814242720147903592464950830773184036683480462463087501492648684962686464069821294744793730777431053514515712288945772545924477579379381152,1940656692420599146113419211640738509129426015768410033899051116817658301100181977651685757538073444285516055429193782236701755562711412539464229735793279935593236061155671104797056654574493046344084050717464928673646900775373358497477944487623112389088598467841497471092190653274445673),(6066,273,122732105108755806926187724949349139891213659519502616754542585357834475775212921705000129902169989362913863778696809649462807459862317186354080811440216227402087017453464070388098623822124663739582987263246040382276499509231131951223031271333086926942679893560207023622368470222265432365316,171814373791477628020376426716160213913556187718545495155633414900881711171862686603098861340197863614076908469688067199996802032686582534016608306629641482732995623665023396535735845686404890957492674182641774617743886845749851306814893090318306943775501454267743536611417175884501807907119),(5060,1151,1341733236531405662025989538751953030669028454660907811291410902132436185188179585466126754154404839445623099093817865877126805971445826560723382533378194053622451935541382178017079532532081857332681133329923009958302212057183697150366451931993493206938332541225180851966372591182024031676253386,1878039159928635412736147914907315019095677826752987750888653859500509372960835387766872221096699238919869125548390015168863205929031301962905109417924708568023304654076852721587499784592788282019215484767143347755942561173409139850832681892656828699576116346947442225164230481662703788464982937),(5298,2351,59906107525462832301655981613887079948683707823099223640885513934642718913452365028155309537812748856005438116519285899911444758717347358733116565529131447335949096480480409520857975440868404299660062405564989759024224957867812609071883710588593298119887602045891231617817069254521399479392261342790,22001950969773687280199648516024336782266590161394403024963522693986802140797049694323149986709210695803323043561304044751686015134319167871341584830679150950895324027636041370534760729618239512082498224580541741679086749175587702240765405253176857563207694345074791863691242933306215531191687889809)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row9 : Array (ℕ × ℕ × ℕ × ℕ) := #[(6305,4599,1100487777626316992225062661171878929345203412762281495719657069387930819352045307441112568185735383030462128861080402724962043375880095364768423855677110974373617333295051657853048954863873558789533051550835450398944529012008170196815268343906724922203095093573697016103733676599505221218288073090994611,602612097570178743729386929162140738545045355546482473550910337256563409342764764363486611048883480273446636864488288528207165859798734826437739164502356303641236746153739653921457777491322137287363890109949107341022880327093158866658031641308467453810719749685306576346448341646277134394136052966709193),(485,1415,9694084039457619322465303256499145050417034166646518397968512351542507997220392539142145104157381017245740469720336402253056341145539834816355595687774105311456041817288994761644482372919631915948233517981091416709786225443111953376494861260654370583152316996248415793994141738768317983461179606615733652901,17574907131845544174516012198550641366968554993164872134245989731388999216797167161056246419328223522708262292201445188492502447152491655544115755330720301137757804285150506595150618024504063644921870915386223054308435870134421687790812293602893903903295282263575348001291413963794924325741833921981216378109),(4531,3007,204323139447169321470811037826940722612317382897653722675089672620999324847367568258330399020554431402747263276852407505686131119490623970948629237926368568636666472883789906810412637490307261853796684337967845990486273469244716605422709375005693321532596769956924918444885632131392832595885693023920989731903982,113496493232338728856568202300417451218694953931522120714014519551212936554327880364017592914406533504069420977391762749362968426376878246320675170302628862923029128130667634420480307889487776950021513869469308950884763357695723292726952562580430552442544720514922245155197591791454264010087510323362817979372945),(7308,363,3190632982175213149948737029665967346954989888460999407197746209499324465217648676375014021469382742890530906186841257957850400581277777325652589308571175931255683338995417847004295909885443632345752626710471437288926375763071181094046083540958448626123856125207306083873349004783570087617320992828961991180182784518,3349853449468789383563535285894038536207689903110197244524207244632840429499297911749263487331454738753049771237768174874311604150083707248824167773595277813160468406380215596690246285632476774872725878976911256189527871069698946381848419621346920113483155112088584938436667004211800252442169334982224893255407816417),(7472,1345,66077503562548277674580440340997529014237848916185983092455367757314868598342652829630188371437593939088978448011007703066802766096991472003088389597705267219243000582400607625579017082136173579326293787705680495501085309859392399509275896619469916538200154220490081864118133468734154368184316047681209875769709394706573,51865752497027501348909450182194634890819582770536573846255168423942825996722316784635427336426763386083128291162806508964914710048616727834728857284059933367043063390333085299655150050605211032467061692903266994105336339507277810831142747932705392499003841141696156573907123420722233773072696529433620109722607933215165),(2788,2141,1418398657703596303060334912897921639414675363083239547907160887354760621547099878393122235776858960728468726153655301422294836523512038638680929671220075504352220380753068726572945656305382713728777387313052584631665010706058360931108919209069054164115366537170087739560218453441425003656698005641431447062430711358800466197,633178763744929491097514060625599820468399770173357934399068735686256422386950302289667523354201193238605092759769286851807475956185493070261951305696611849463576040297116495920681239562931124735832910414554972251128867036330964502145681643972738440988861483046005240729793346213412978619902309933802749019449402577473620303),(5172,1015,9901123928883728773792892084198546248782687726277046321347898950956020378763205861657776168581073630570587647805326531747873023042558921164046993456995830861210325130230068797877436041513681236844193432164140654810636532098835817029921545895585547784703289385444495355464481699856615119434300347499689840439262182120810881631010,8248426155573794667396245006538928515862867088114313746533554712321484624530513824245466873488937796401408771006072964697775118069242127979495287653810125702557505756348473029949916998363703619338998776160601128447936192182320706548375456792731364940703918062288678961434040111499255037015940855165346983127086932418017808567609),(4999,815,173932637937280135422596776989467428701987095809402735375542162616501968803786942107403336506434895858315313375482333069542108292174628353539878507355555502529525271570925044783455348288854015276380971030181573385559388572675773417815924665456462315795602092269796995867939769945139167777606464051763086527100815593072039798828452303,162317070990745373188081109955557762313227950458213303568864509026524131888697921375309593274077829248449233920266157790624922454072195096455865345615592597790346144805978481597412311029872405630482591408614393490223384515249267197391387736070691902779135295857720716856819841679600365678758953953635659864363214093636589975596619585)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row10 : Array (ℕ × ℕ × ℕ × ℕ) := #[(7024,5939,5079399594390766683807362531228733126319469920910321809694205181288044540805518893843720500646081551958991271966170879415578498895564111725727317268269714522377627107140418026914698483179095045281310333423941536847568380211833136587235867617395357554361707709807137224169545370036768429340440212686740515857406970902787587964931379305563,2455917671756569737878642011474784508083455443296837679660065763460882677186560054977014379695673295576088005196167544203346852474425346342398498398724657339931461218387239764051483242090999267083929452678575848631767708548385197103352804775054168133009358444673168902064956340931220425715061399263555523921962802047484857565348900685385),(600,107,60136350533218073021926749081146705497573649410277890998003926902066973973906183651633571742772773018499919233540541139591240692035321290824386809945907407196668571414936725731488850092915125774744943920196696815582097099978655923185251743515177648188868262301364085818286428974439895917528895799656899090423596198408415727484868796218901052,34027396893481402948932665880498043670659370622569962463281919596958995639561973231609300087996367560257942589373155391645002928025706649463609841877068567455291597268590237765817546346221768353022826335006807070341163581947164195166621667994032558223936713939625923610833284762994504911199535924835715066944301816747732015480183985446732395),(7281,5097,719001017720148081636442023230490560258191152739663418936730958605219924079902675215731298551318389360801949890255319381650058738771579116032664331097011245017020321117275434060134691616317625120691118053617527557448924879938409521517763418621054174559686687627148910490588001737512669393506810653932708628272595412501251832073896651348031999785,599112567851869348292782449510048790165851471471275076124095181446568488961716358968780900685564611880682431432844136209442427057092259084744434739110814972221956748166124908066993952035999552467849533406550661461503323965172512767733901780907097676429093597235119064349041212004617187956945595004409817561576049159861490614655163056093216755641),(3924,143,25571265106084666702260140772051869474169964565391125680269298142953345995616771043573117597726505494232807078958711928892742842091207565412999377637185164727932462650178196947253745783449139927433951723641521178428925038412259605702206004455971761014876262423501465071535975584822462183769154802124436587237837284274268790789084955638490505249932270,4539069367959580684104555865148812292696707358994096031696690960236913936866828782406087273498798706520778356030549427076828459139453671105712298187596950794380791690430641169341786000563722523964526234330870315179635036990378014073295308150258482024123903197080941060423231524488093615411062517875224268032545957224889599549366298483694906689241101),(1603,161,276437989671282358369761645879463689327742697962745441960628025547406912434614165408414640734807461752194963351294093025668018284917806677278736294580926640742259369542355836517552929875117665364626717309425108943572417411760358689216829601255243908653313897138993440035532513439020767593633216234781379093055325610113692502105389647889649247251215997292,290231914291672867086940493351654252360492649698897365362994304287702263742994973626740819709571105056208401664401518523762751506635539384744356108249185777488095972704714984220266686942613411382729002323841938493813084721443056749254577052360270584900457561558733779256601363545259587003262763029770775129498759627233983792787755642637085336693285507015),(3154,6497,4758329094251379608606399467510668410481741397754670965470378511515824660783315308008459219296537411590275755000241860542907503502663742645860285870500583140579850346578795389806211163087839581732854806005657799583312108610597416212190485716193170572164921189892171439866402061934690739551479921658012461602025378821403754034630273294205310200444953567068218,2643102400965089982750120359694072806861861014547198311591583651089183139671721565506499466719892566563519731736074363422471342311422535285132335460989106024411845877401343554344385736848950727675996406929211587912228928481965548450067871506264785006372450322224281407631502627343307406851675594764338582159945975338993985483408030656511548928007488531062247),(6742,431,33803382207026337337403769883324902731833283311607675191522732373105966157105941863329930307457925252093876708928483145257387433673390503534920973167492976106979118557729545726833804321060590630285347634272062322708901929075950444955861687046486925798932011093271621354881331025544158676793723037149664684621425286314559039923597916293856470269357076730030593233,67784514793213644411536301780565017982783129433307543235946600371980154084649465184583919402709323133279528114278401426114181087621816953080989635463026318713025862834127715569928481556117662164035365151324658612379247776519973816403371587518668515587122249637585817719895890340725421705339187181232528920516033908841728517906560522474089269470956920383977342969),(1826,647,1526895850616836314592553564784101734337520567860018647576781361633866958170691488377822922042240639114379439367848845729760625818288534308684576363303753799045887632895861751026468314196121243575239561557282578427436077707528850908618490459691854554315858607565709755760657703653198753013809665941523834671957042866074948589261964527323564034767499005059809903320447,854879907066840012170772645125900027489300087011389495683970685948527930996626097631487951624000760420322181979074094842867736986933810123291456838340730733645395415192739926901158883274271366688685810031394463704756923166579310550167428739177171931520640762919035944871585269145712068154111608916920646329993619009247996094351091240562589141866109759383332069793257)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row11 : Array (ℕ × ℕ × ℕ × ℕ) := #[(1797,7355,4536405775789085328101183604782320457172115544739455652523875220979374518437702081273844017303317527167853102411727935264193419708306249988120291822647734571020601027108647923116855743867785677554955433994809100490233476560555818075073490737517818242188830952552088327934361546687085347080633669315221146705718205286299866372844803766350816692631009617638727594585688950,24243318515257181359535225429091285842850334403252242464089222486000182212339760629678209411899258711035635687834826847385563747256727495971634723572523697482104238187413573955983939430137242669358577641850498989605951660210062833362666549283078131554591402837002652097691461134785470295396337643477912714272728100154086252616029185724245291663869063482452788968173065521),(5959,2479,230543057771671263766994294428875700818709342428627271828433730514850914710321766818288689087668201604382447531935438978990877352712269764813150858703995008581912105423091643643538272563953229071116323668801499567476359922365653212011659099113906288069440451095123592674830380700761542290190072255415011423272230459295814741883411895600958421602884559990351701771733441760831,192082083943793325039995185521838819783250783506848247439981957175471616821263759862965069262949659931683242399028805177693963134899906216802026641011949318299970495088926833051872175877707788821064510566448303859068534743869800361909391799765017856249865444715011389517169035171209065138469282006668857853874406970379799885283474743561556736274356428153149759031187385009985),(4385,5607,1136919637549445307687338659606518071371178448075299721424387405144145479542682487229110939701132463835948748682722050973080799791511332675812749658042724296817787698745865148020469282364077668725367367077340193848368679315798981898286779517556969061662012004422632063225517112107086489432645588790046577829570004339649900064103946783027655123005282821245400014132448518558898248,7000195543708158817612449122543704955697503942338648288283439561327185275480443501210516022316130816742720066645469668219315682295352307174604977057302128248574234517617313017408663077651031797409828256867516880613731992733548836386191181522262277537302037207031694479414141671736815712695282812059905947258091034784267913272894260425368870800468077948788251292322793696191366201),(1165,4663,44373423946217956607556671917430263679477800308552531285688693779253270139443351438842446938583737738937737856512536034013519120297465168251225906018675138586096035636101920769925326065761068073714172015097843837445771587040764778595876355597642658949543935044322938188555759003482675913585441200691646969510668618770489237937187444888760229464420373077840684315582320212543196794179,93169231293443848668086468091826840884818494333343289655806872955411803296796350791473142214533418168118246865347083767344307781853831288605555211934541774181603249547292870975966326043862040250380147812439327391765878847821474747767101869213844544481133780880833824205402089242532714931167214131550392419050747530502771127202448263767523585928566126026926702884600106977259574221867),(6204,7423,1818893754651330498086089822776008235586243944950816623314845234968800226089271373070131714511220832070917484431584687229942471541425085402719316208491681124561434274868503723084423259543212088234702225645017649749723433299582443797015597338851213434758598824564206207576587131008971228788799781997013088038647772634527494141624567744274083044159389681901065469358223551268418147254536527,1018464139247518201526560277369747322353662667510731958044308625138750007501510826817551042644270899189361985389072349756059943885482351036058741730366832851851799959664261050682722302491244163285254593929167891088815063971680009962115716362621555673278989405739893342856334677247271331784507436640963126183330026147782833169015701651775159933330139475855757785250521943304429221714582037),(7241,5075,28458426377051820656373630630481628310241976193055378741016030233790415643053965601569266854714840989064441164362786949764297863670601770865105275076014549524622691945688933669014819100872604096339833664571874453606384719838662176044192442789130724873094096961687342194933113968434990063787882241696064083573837259159731456457275576979264870142164602410688494050158478321098646364262591565533,32746204844958164291374550959878291055611140136401528971068220148316204738315471668533018896116887559407298715637280572413713566482772863081248058872977482947141446506449245021805704612334503999080581596937660726898454128402539331754003360107098389183329199312478366254728790800344281251546876292344025524047917868246416875780498711694608505346421660770350159305587950031273046561575301536265),(2507,3851,595273901330133798454790078093735219089771876459954199382456201510972602271047406753223235768023948884875608244527617533243610039947583847302362310304643555020611904406597634628261555902411751753232069896576354888204051572666665366531935818638837780978080357675266336275056358286917609189708886355777815695770020415147478414647100571673972813947823215211177481298930181977636070720575637022050894,52857631355656491396976561236398429448578691239028351799411721134496713922455366220853293032592812789144078880207554338515851611923113428256780077908514764799640051569286264746444417469445961114836175930037219625598510067929000890366549986418288052867326477705590465024328832407465952518695359190342336473260548724367397297183526669083204902636765968133055373836591489975539695950728650742979929),(4951,1775,4826683549800972073589267500515291006908795429565956647247466618180956579671380162288044764032490527731562301834434620343696985218334677974309539805401112440454948160072151663263336631611931408374094018282482651650008844542820699973401934969456515088956955841247129738012547343991069417072963511857001159415204402889639262354529022761499020425134600219391912131147095103622006980853715260397556292154,6756619216160717393396309134161540779494402054023669630450585833710815575187016612400172739864473337493067648985703377228300385290499832642385401068270613152391508538635647015110081924889191387807191843652956451337377833167020118594975786218303578795729887520550618034706605305038355214758709610377063537803051356338805015657756211627117258751134470919131123663771051954606996354411270688548813457857)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row12 : Array (ℕ × ℕ × ℕ × ℕ) := #[(7409,6167,110762300588746630608982603527271810059999671208742827140694076653782562592756872818434208467617224748103345209695113827390011397154775504865599091144930231476842324523179231942729045563004094011201779745275364221916525430574248275136991185389786055213814834257562599626935402818971896268754216288139323086166734653481306931144076562572491766029104943371800696136181266547907223816092698694877229606196803,61522273771762959541746384611235839201759107718629104745163304438590142388819116453497268585301031333508861125107409255815013130766182244231092957725022275067743052165880189850122073386319505471471648345312433608788637577155864270657820786344047382820237346671858642446737984877035773350925311643449140130291556591860160931328349157544819736361824313483247349049440772708411458466938785169255027814416881),(6961,7805,1008397164571759997951536662486251627554952041786965490922144465126603582075405369116040532714339783388821365905853930489142763147535556512893258706366261670665676214920317067377321835857313938922800910919162579259872822287795282614445631254400691751113623691531225958401673794973405799894961343142512856025313730783116666148233461131042449322684423294774271488759816834794490396452156624088247156808055182943,3024723093777204397833058971860459405776285983621512992204930963999846747752208147883276297708615136655701688223200481875959113107291457926895242196287223223182813313025872914810263547151096147307207129859010187639119890456147760639166188650051222339945819078838455136398640580947844715377471328640002778044819386860297631480599894534478421508832608635281732163266311865930607570455172470985012345077775648653),(1690,1337,44599947619677678041516283995436780328626672460781148064751954042396370837028367132803193826518778510535931025845664718660990846437072094064384209280476320983191713493600787094190824587027486776260630573251020554769468693766118860472594762577193393977923456406200088489161784762986998059578131629809334895965224106914083243659108866959477849619820519407412867612468333574567137219746372635555937993452009662159900,29476512421778889160497945649696607207410986191451199508289860919764407688497371131643268444314777410754086949365832486737910878902379315267440232773442371558361378018529212116023858256698409213376934113395337284209322978551949992139054692268832045063499627839177763024092607574837352338775133027989320964463818638043526257958558294418179868282357249156758594496571984342073491583612653037017556955832956354643097),(7297,4217,739295815150045043955672025930914993447164265071252349847446148175957311787110297401148649133025119325998149189063547241247441797180780310304203698015040168221814932145357703900831888445462786986076256289033165692239878117222457435663581006642605223611292760132019847534172677710606217111302647276406474610763114641728970096535584997131892554742165980364747868380243371133706717210257343425867005626534940221591293811,558988306068795668954222010758949804383399792479634417023162470120431838811432163836024048927203131586796990874508743727940938395762329086684303439202443863126732803586249342582635292706865829232258916738593039678958842241985111153649715305930430001236369890601449106068939571164032028170812982308440722126450658702966996582633495445013140954680701752152800123622065505576450595576992362832421563091160982395233061823),(5356,7883,7655740409353763263490071487086456478879681574392747893347069335642867395624003279733309232285019248234632779815255724930907777138449956915329719222943268885792557473466222031575203915698548109308305708626470571673541550857196951828010945295904659663998631800874233692998720751107222319821693974604313358689568266767743770094697200565237240537423098531423570755388175062471351931362069352380818446212439784687651349676862,8037509629493354001380722864823369575424675467934928087862603302133889509435488735580731481034843908492658047429295262664681486759832514300837390651609465241522986496250508270533543108151166254976776819566012085619062915613574914563093043233516848725017152825116315853560078651753161340953794789623601934711108875865803587195875635540029537457064453216520826606515474151153503204549407843411364196545430838056432920675169),(6951,239,131762356385619638425864936899565319721513925569736412496140070888763007436823542543544763292260639499222770154066198401783250471907013474426397431533774668238304891110819678188190694954065223522429454791343249128669991750080261453098997431082840662513653289214905106233725726175793271494596553545438629618374439970057972991146082714916565480733577779269807143667090619459150250319853380173894043106383626029382964467037132413,73190540636779377907486972291278606145579235111270090513506142173407452148977426735858351882524700726970416233834574605054152929068220053212933158409931280477421203670140751099893443642444420767802559013799018009281145075881915445047150552813566823415877538956284480959149845607396726390017980105138094367247974120975399428747660896836320125964871888302527205272618812374726712868150704907940396337499647129361147317851706753),(2619,4867,3049248681547839850916232256969443049768809963521749071055240744121314263193889762180289961909909370885210432103953824621738274113495122065396465948818665868498533783589985619088760270284694248476204169622111330706108657231058643791802341721934237878171929735791221261387705190392487980506801267458910410024072845265922907525157901639546150388577081840411165811261841847210068083811508965090314096270318508888722007086968817570132,655163594505123590024270019629936597381363928505552706064883995981565216688421718111875173067589924753294881183119339161602746528992526973879560778141723162641298007850815917643735052904262909966822697288461963290005081337048925559439246425059323519222681555775974373417581889779897080080554666068261512431792984858908113319994353207388559191352245122697731503449272688640208731430972282767774565803210998688792140982869750825957),(4897,1949,27601765645760650342890020999080576142822057113823134631138118764282185441937100609375664589164162528223816580247979149527760263135572359056011652725247409165191822950874574918249202575044080894638370477594776764484661939212358748099862018998708845302723374563393360128964711675275509886886523250652488210691676307915171410458422190669694161318217119326783337661009091653264563609195561470925891503395998628148952789718247678942075739,50041368343829433031811235047834982341844597434400779285979392756593844632911077555888448345701379026398847244263092360416945699608555570450742789025492859429916389252359106963124651809468745369581878115897980087039230200820079116884443766854754222094891106328014341385439573372523933332181377594508188691120928045664371547220103823147917317375377347209854296973678020843091152775180336665504297678483907503947670380504926249533594429)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row13 : Array (ℕ × ℕ × ℕ × ℕ) := #[(3260,1727,674052944262562483783994230884262734055823375306942731243014170265563107596522608801838125006038593903411071152671371380020497161927727395129437594774902926861397568524087613260931240044158597531812662634502206562975645093729873809660079128559353614611411382125951991750359225254335105123128009952577430301998013326397071456225851843957353753606741805030190688096598121699381121647420588192799475726442345153381068686075903818808149361523,901889314123531020181331274550670069544063012501263541923978199394164023835488911657573678617866345004589892196579415477271898459872069379564514479333717496034649241168789181673894798698190855638293102857814698848381564776361453321584799214419623492363931351485550153981356823024063596291061503321698990745312777543454422830407619478387143997776557691963338117043486838417441143698978272416584232015494263049647985932239321341395154947601),(2537,3929,1393704385964825567016937480115212142422719067108550596981161994113784571246968644680161745867550772101430441188137544139785120736155502028562498390272990488327530665042830236469437184244663009127752927547315901985352565858464019378236056849425200334250115052022897101898540871452796585043093450905063986260371087344535261937704052769621530434538718769020769078927460877276430160905540748204852243541037778683903615967472919029533439715312297,3053130439681571200885953123843997246696814393757098032220900256844391342372575236440751153765087599120818286129910337115623825067365321085420640369491902410816736589027095188567472368509736845147937101023194911368338851070708799042841043525447188754152203304849485811180143314533560445012973990973532973621699471808944771105251987461086942006541087034744929809380240331181824664862333003620265119074209317542623946374245949824969695043241811),(814,5111,122765546807879601995507658195790481026082515959979241171955720491675365504408354671849981450898047696991447124176251793242514247289284757648148734117611412086114800681675554972441993671261095853303017430951284137577345829504088037020117960755038008409350199143602262905901196321335644287199460193967349491646812874019461154018231867906254422648945120705432293629426643557985798571258235307880898746092820003827981635457879431964164035479610754962,161867417753427075715671172056932841168748047358911111900525913356909593768742541182597505739934509271430105750271686361245391204775481610970957581724926310807010124626763757076988855023830425202103329554666691574891998098309793324413614363118794513951596199239775379221911078598347452586585368870205680575699157204291004056427473297932980490654196079561475371992722835057548981687817236949624897266624571265579182403517975189811523260405878081349),(5553,4001,2464631735553775016332376294364689448492077197567499024608671739521761182250453117554525510964196513774002214113525006565991177726573018020405848847822072879828102141823594344491720823318140830036741479537164773116616897549634488004061398170029353149973113116032688027335302159889339253035153712525455958880344948540557217385256743712227281902557412343031544608865314729072550507635432465562857800670857448619888252252322439014272501855127618144099840,1725078060619001906364536381850163855179507645338262957673563330818841979502147737683429136087601225032804428648811842543196328990492243249887620849130868633430242813621357510596691361551427652699237117961669478310991713259583225810070997647677844282183815721110128793110136724093143073565755443318682854466045845913224205052121405197730817716766780701722125351060900954157114320015848458754526751060735299382244126530209826935322844560006267561401317),(716,5875,12867188771738705032111143530611751788764023033485174451013564761993582838676708095133756740161426564273413015203184183587652857015685866077310285454538953645018559288455184522565534593195142970607514868474699671346872221612282720415445056352981730475483200141742992719544880607444466182694687116456207107016852910201034629091728891479868536144201178736402176387589504198608732958940753716532229683460076370444516468221237385216377088065570101221156376182,55025391247413808923336056528359660812527530911388481883755804959768480480524284527546314388289759594934951331897289387293471469069844352059840107407152846408820403938819355635745188137110573115201372487509724475300643919862877715118548886881773782061895136422031966460167971530793005368005563471749369432800677362752968774787529652039050669033562144146760644679821609038122152254935324208893901427633642251829028963708163007223430953408705323313836053705),(156,1305,489199222155898744351649670190928780114992067083151576512912567358500427609064361328866780917774615454829157011807402105380572684518833225299291549259246545361765771493501901804173511890978242188506672378141311035104274472170785615081537891187956751175232778940878002291559163071854244875681586422762785411341303170407527076749612964266913559038411488764463851220176247401036116750836019749844225184058967309996568567523524648691739597386344377004825192945973,956736319902948880561032189565721480866804327203208763332746179072255753438650514209205347435097250592673026743956822598613758410129009186270056266618259146071669452286619533728691403626352992789623950754784764959003942545268985494455829662869328213377596371393571050953410216735064464486126363051682800696964558264912346062535530109971891226238335571937977838606655140791214075244069567496788878011516757674845449247316139821216217064688759298960964134392843),(6435,2111,6346786133251016014416317091146119009555762978714794859755866331712070788785434551682835100497074378712408853066503137674747385288888546707773371308697504483521015164143675527181866845149701855564586060809903811149845215336783388044770169297935347493102756950194584079305881195228472089151020553485014167578558740645876171877836386037186942708167422726241998564999475971831288089310809400654575024673511402097197035632113314392657758051591489763157996684347019241,19035531746493358714539343058190692911111214008095795742918800407846617782132258171571371700704201490960104404850657506325265812302637735305815615996084365289387041290923602394387419767194344889319246912756436248621984642631790738495785965574248156178257689833862667908694505548271081683420703380700367665612929225788846891557034398236691777617826265390621751374710128025962568442345199039171541369596474639477621916252118873881636542873364464742191073562049173985),(119,7295,205092362181629301226404742025622630834928526762981571037933523010754551773217109375579877284448469172164273281571945602037287945173636385436238370483156272912626243883301039072196342172194560293179482328274560019338828153265737841315967732496526056900483517732649270148018719085188305613534630170844789520742307745193281045647453013867551697465246395116042704247774438661985851088030947121598175205238954429670914472145553606209239944241665060835272410341207636958166,255034949022691101504857850692052507900488313452475445909692376641177767935289223467318086601624336094707209218909558552410144208752022139959557522751411791571432535793913159349172435679904869763069128016074035247448880097164066996320504797646511434630649575181103501669263402612836186032445795077764078386612465078957430100308409492681915200172145760960814094784910663476893372688747440961642931471547756750896153102690691613847774093984926659669445464606660567684581)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row14 : Array (ℕ × ℕ × ℕ × ℕ) := #[(3090,6253,3666094965010290299446457102029820685361300846001998486471535348697449761581031967863492815828661086291514030667696222894782869529294968183198975336707285518055184479915492490429332042975264919245845987321354619807816492811314373158141276224420176615559227986777285243330388397853924911374305962400158692610976836207073794618992171446750552354440827773177172838456936744663781531970346495250283349913434767336518190170136948550148666898376590743941213801647621569850458606,3079237188997695387766106060765178237316887871920230206859281459315288581823251179002451318589390339189741700497031175473973213089221743637294552108726749763879122846049846143934621051993698852469979991030909185976570618158624531844855745735848120943743526576323300758908476573011502522337295357411385635821330734577900835776236132736957976325638677811933253151046482073118435866969976170712277347482878205625643293196506309466730530279746025300319653038301295361710610289),(3250,7951,26989049726338062321021469818313227593202698574091548844690598188838656720604790481758701702338112493073040885070400011889529558553785145805200238101479914212943158031369187833506439511060956757589598983949505369697754097133986915209987584702910100505512265102657290831379938591714023672837361524918990985910425343437401161827562382111009820893958210039867459634878397982858583953783004235174617294664344837658769109071277371453036280623557334866914338986853699703803752306341,22001825089571960403988608567479453942794810482956706848155669239201326391209008011653865136208652209959559580629645242787162577559947984103258799700266995107567029503690760246996917741242403823257662176088278014821134595576149462149635676729654783362657418220432070602176856597751350614538016720357709482135819452799170245832585429010588815359334160371177715770994258659929471602921802111181498503952020004272088012984680944767559725253859197044591210158492596213715726065351),(6308,7403,659696642029773001539283858220639724822018716884771298945683214351665475445290141439795702556304811669598938086536387489494718197245796404895336276771699311035354989895909053538700277227272439950206323636185868751416124053032401185021309142035479381570867920378648629068572185469843544577395914572862434842951328237454082865642716911497521617279433161046633674388962246203721622175513394989359282341546857464467647278193796564299855221043820795776802772538936600258075186919854359,1020610245365793266265195790408163623094955748905394396360154521134593324543341089403983490869921684162786831055404129475993579157323044517674574645830399052432390175293244549042983179865141909962874692955231795141556162728175118872774339522761163905838057345206547280270210781503363346828440093469192758242501307058897417065721993636743731031113495426897461993784258104874896991417980125966527184647374529621949788764520941517280951709876491064720475343918912051423162580928681427),(6393,461,12238826702564957136120711491835014597594502924225809688398098733105863823816933540436580862521039471749649556576514538900479900627838576475334533190668713874941240906914198017450567074025114707383979809955597062898380541706007140533809606239845387906461603286995504655860629669009945443988281110514639309715240542905314811761080600362476255140558218995509231170550097883534474416119889772577337056983461997102933700686636066003128087414014185474344784109488303510543278039455503897538,18593850571626871490059589142047963993018228252048561122857993003835647569816371643365724613797254897421224785839162551480752097529491441481818347353026239251949763136023731283920544567435235261077295652256896586304166767945426735194250926136098877082673414982420626395256020861497486508864969550682607120605667153736582359935387287461455845468654887334678343548950045534413679523914933743801431970358296245078400437922421072316770183506101568180923441894287229327195689666562237319317),(2730,431,60298053689113813790463857089690123505519692857073294131162578992468671445671997290094708958889314812820926921784232257652207930768070758576431711477125068290173967507132361832049953715717225916646540604140913208101242925992951653630572812552004710889595699895979668229650792749851532174792326751822768810060304733196448351649739334550593910308961773688566475860673228040327622664463263895493600521839254775031806809376229897115906564021481101178322109985942586955959267255790911134436840,12904880340912429542262292043971565221762369278987607193440800837360078391968177473190012521957686527712942732716582726330348373286998330383688703883264683589791752404330893085158762533574388750484439376876642003198327710577795319629939080370937620343163446003606097666080241641891504499532813099182276596514768539260329526938290833705439227500963538517828475477076541081250778065554813383142944994599489274953150509259073105937691754875502793660921041416091438321348945530511682971555841),(7290,1679,212111991757228394731344062778552419293985457611727105693064855489172287862499764006565262215635372443177592289383206928134731330784600951209988846416098423544014133015711626748833389244009743525225488918068675691615101083125766889068362111612348422509086673917193670160884442935758550955495626868905013754280408215694820304415415356589934649206737727359108235738864307543054141162837329546021680908696548577299381016928744633720928738592683476931267959118621924244894550846870044928856918990,227878289651089781107845701305117717593878471125411128673125415784396808013532134510043542576627958533584318153346213841692403969772138268536279175805947857368443819388876909846185256170291620189389386099102324062131110713506572711105782764002355552813085264592234041949557757526964677313262131163540471843140979275975816369967445968887430586424264775702622422608122978483476460418570136366372671605534929439287684878207305197942444373828897050558363899656882407949340206457473875008045177409),(2983,681,28782539731281631639844792672106156393442707202520573110749185966939143200780728097549553561779373420122113115624768992853755809423099291280554949041179168983666433154049215908291197554462478170371775053803262475937364976728415546376713618791580794063849451920846044618499755087987580829128104539326075930032616856356781928891196903794577520802567022874041300802338814315543841210329838269335142948852539691361963171371523896814306089698899158865601071434517057636907913936565369110029781691387855,60437229863514917368865259390943168441358963903913346264178448981584149886686017188593295793774206803252693811264183532683509695731647828264247473028106411569283298613572116931571089575196746828687983535722404938546873633582385520829203548491572034730051583017962411637226862268803010719413132668525338631718760819515384351860163738035274641758620051583855852636601736718276336857361268877035567622787575010187559774566201899743400790517797958352153211629714214300843475220093314130190496887720159),(5158,5021,1497004876708676688977693778062701120689755933933331236644976723978396740358304043637377365205368619925031884849368178099515525791436580142753464058558723543757827617653105127324957935521892574487382066803989037913544663405779015220085570913079855253069407074738422037444569227427726890613760271584668546720407000839850425237825261650441945223049517732770499371393598747721081012179750312299686978491573840362022161449756412573489299774644199561086710899527833439468350108130096854340047278420399133610,522521468755702294176345114008472837016682338029731361909783516594626159588218687023816000421335187741889794708400792698325807596359517254236065861069117376184939050225046912815327942451151223710401351161165371246127073965658747045541618475766005472682747205451974413382115998445169066568737983181241965663464059616474856935539154882787691105779481729694863113901416263671586792077792583222626565473655197373587264102995169912741370560076543511826340662082307360056660396487882901790609690403431825613)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row15 : Array (ℕ × ℕ × ℕ × ℕ) := #[(2214,83,15501776170183631237269969452291199777443104158407287858826423603531812477748162719032322200637752447803032977481991380041873748202554094025027132403694309803802923557780405014868024789669520071365692641246911922725765580698231535787968967004434145109608850801949896234723056274771502250665420120486859231323715051456692297576122256646376864579830536445549341381716371147112315097502655376169117707875106500669509799416837363039512261259657385153518031636260884478653607240423028022317668620929725563652798,10849894859866174589275291513338865788914531559883986724551451534354759978628159122365903208382163049622457943255035466391705219734618157195995760169238854236220496510045635927254743830811892166005443752240312927882908217436038846645039855347034501671132957650529288074889610465842588769283321616695510438544672230620839064154421965237110729071762657754892729906712884138527044311771462903195401848011366277299879266009276992452981990169813248289792796929218314900794880111038418075475290304194727804127585),(4794,7135,177867053049987395484668682233250829068107258292647484954306115357254137588665157668442225361943304002392189421627340902362965500185236026166623012938063775429516311065611922419009802876133070886345771379047236169433498350771546204720473812380159779468753835909245142074120290210386030292166672342065269790632927327788890939296643832637610639291235059384589945931715824610609352655273036154251289951784977890425899436986097122305533591682849319696964245503306026136902023777240943802549670070147650850828389324,148196627802088950950591584519042219182656903290996427140545204059956757808459619987214018974453544715997064144407533432042912938501870168949196268262015257395934435023499676804586250757055787310137340596376233180142926732531091077093011922323769027268672830534737257335884773834045781998868651627553406312080975278005082527553209860180562608203437263208103989140593760549988131182270566284348485982735559997909076287086798790970311024629260732484143127432120371120694660850144426335448440791647648709994269761),(7168,2489,6325268762661195482204138392157238777803134669161070189389836591956864309555107185976958191046891314507548433275001244503986184956821250866787039976845107763527325660382579585518658762314021999181932048378601975245012409826075926587110205013423097549590248029190558744451536281141928083000526539314749033670897193712018283952975481422344841375935770949396358784817496313795221542939971607224106274560113409119986222690696748715937247711895965277461434540031891784960231109748132101441053009454453198466983401523550,4490661665877083497219596495913804573040070037324233718610105123901266339171379074470008365371793961229427074687051205936556225680959984520906720906694191392610120498152200850307095188213410944539157653135872087308540049100910150272488824878480741391016566697619817280916747669463780692403344307322122077655216874307990936548543286033914388961893026213340984832174093532712972679492174314629521165805566197714823402336992947544526620877146959740466358678923864625298450194052535486042927628137639290647947529409547),(2374,4559,51283714162540944542549743353895444612754372874714913258538060273695586710819069252091839131763025796677183167763988457478782577193094693380761546216714586277957779874865199560714630315820364815163835866406448404534569449616464354640087345130465879434715970843453968365152830114230891552106330025337664542064167015437252666406830878761063031975669533715287805186543592801294347641608785221380335126484218655317959646504744866304006669603740812585965306622876748850325591002644170125630877941150986359842118867716572461,71788285561086193975942939723812908106352627615824238467046390973281988085700210019453475760657115603567909904494229130191275567030048380850486751955252669645319365212147732139508934831578058659483465341278770422534476155103203653102192219157885447393761581959966718431553869844259178688664239433239446813823511792510575201061236564717102253912920520023294306941277786860380149724911605182780880526948056625946668308513782859394360473432235363248610928171104532459402227843365803426386108926022188725690202401426824333),(1274,5599,1176856448489313864874500489563075579612070524944846943779461365658430076731079990652320404883484572523082302554533541699560723178731858249303296796081878740928063420354220818208691827629559108371637717775612873213031935534261839198992929052538447808264472831851187575429301876659415795077182624052165482678611649879884686498101288112129258987626353250059484048815873467033518251478599070468403092188518216754413276881182822667662959920643063885534931423931060771408448573264766035355601377035402762610181537549545113240415,653706820888834822477694183475180869842844438278007079638265814837022281118697499084940414903322935218504577477925983740685175575712060528664824043273260629597741160448480157250665168233913540996857637219100298116801565270983892563412769591663540178887136805692161687614720123037188383690541560328622875557245245992694894000271290800542577839645320253303758290795130194040151004490886921462262328451976960670352710050459867932691630038208936845505364740722684622343400814146352921430620635460300433073311944842071614739369),(5392,791,27373555223791390808007137367672121480679683784052297432108135143276300485789777347135304037258788896108880438826686817711123346202302747124193541112201590170968533030604972561502014406949396294530830902236482556385805152031077774340633159499222176608928384528039562154964662547868548810011858514941188449693101946920477710392575163628442559373634347988144811771609636698051195212777772930093349820353345095704034259936413979562764094081650233475036851223097123854360263033969108385151039325536571605614596389648645322712142718,14568147061109374023068633823855561827217353964034186359616206865602082791776698290408310612535338049955444274411998203204717683384671054358278348552667646997276432645300082535884769705607437449211182286284517636621870232734641504755406037719976615841113559666351764943058215661409235047225686306676389840794103946685830292146840264954513502326799189974280464770695872667326223425866882655312084777377509013455630360384018109847943466365860025356661131416729924101087588017503644376956699544762433773374603045243110945450150025),(3706,4463,360472555829132383106640046822158786037482864568601399525355042745834163723927588254120991169845583178582020870508218084668395449190980726519460063806573714867824356412360042754016270490999380039542531645167936020338839498128660122716934261938463914787984310203164183662202538781050137775824672055438793726239479657162189635843691473457464754026637308321022093594955817283259894696711534212947563885430091411707177589004952822510486325892335614369652260980807239268482081673735351202127074427443234927000876411022443091387404651272,184376283319386666009633086174637021053586671211608257191821769629021039479274362225087697235266332032851016934902257564032815951540765265674036271658043936187048424957397443851168870649608790084908069322186892791186871667599565085072932621063426098892070284214403401057406145205608580984646100808550083375619944645303838364758084553183394413156686098523905074116518351071104654313275655903829973665746986822539274293637460910092258150076066765420143933800839729291792701417192249417907420150857942016269483874613799746877671266881),(1750,6255,3583269199343857485204914218676840333337956768813550722463570601602131969448286491507178944886524369912445701549731841188016518721169189726114926526470833865480404617596922803182229790717373583505748264691965545680855694952715753830519267698504519301493221608484615694698937195187861544647349515920838388304823152056533803463146896222400474224910656571311242534360496660202140328509903709569582629834056697680018144364756797954035245681641960218780439653654180417760332450970048251941021238579868284950155707838733449027789497685037615,4060286624705668266585005733474275162631823234459924508396910990380315760149136447854566965360539621354280181012934534621359551397318836939531086813438210522834298214541817270409923564789270030565380936688983425110649051083763159364565314774020270585500736437493450657827741249586791819005563566670407662558810855553273317072356089040138325958953725066239995755131451143190738722437138633815958204697070172886972194125169317058962354948018624369358367594344218926787867609500463277229500405107356444397437043980748649118444053950808833)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row16 : Array (ℕ × ℕ × ℕ × ℕ) := #[(2941,7367,63424396217902246428769571722025279563710377343168898794186997690629180080467002277846962812991367769388028681019258274120851223089570634231578213638128868973159478448488425340283319933650404331729557480994246279149650193891246446891413282298590962255126894419950074713619009655699084341485510600297727688723902169608731515706579903691067199098337155868316072058726001904648021500824660463658998029463044951457273297691398347450989135989112039582181388441014802365366462100843932708347013535290415273259105223616440376679518285665485932127,40766102836382631359266580509146601405008731236127427636399351139533038357741697284691426406082081519584008061783100992299450719201101300965607483248204132264031309488887113901039201727661664233958647856763048206052259081632228873750303966246385951775924718260895869137463291501431482829741771495266537994482744558356151628709738721679717167305078706574757462743055646134638607805713676421830989255494288871952503095537331473460439241684209690170404297765788059692879484409336406247680005468319860616318958834288935012129139827839523408681),(3955,5687,1801130050646090530955090336558552139293489827348353890406328474065562424416740504964262906693842130948009810884171543272680600393185076169725413496683906164551669739453928364124457523675940182242572869363368487375018417431915612215317170207066408874063884423175205469892714589015470550193574947303886239397678991756379923175136725534756542065491229990934195804611261149671525254213597476215257456592337146403682591117205411697791577026063068902294478564627377401153809531629465441453163843489010908007015200638544539724289625770542982054646582,425747897982237274057358922055587429292524665673965383567852658278294125488687927576822339674262859576134018613414644257530169559364406067685601274880308137739034816269214438367011246018307620580495127480112499250483063956153550932087801377786072497722755438492121243011780290697758687723205157159801016361419540597087718311822328309273034808468178422910428508374871665697030312745724063710203665924007259557930304558092847721932720214561041091198976793439110438863410382477611226781239368277688916173583099288064795627748915735265567720396621),(2527,8405,23596140904355101577635156922779946328351734155957613955990745424910441191319376362825492664265787981090953168995595330132741299932781646938468289968846248452184054882734015120335791457552961833892400705941269095839759964345003616241138910015672016286708594467548484430839015418065956420118064015468861366554577840746742228666456100887306813950988933002577287912548684903284196514634326761798435352019051970278050836602174915464195906670570051353038548071723158378041812669038869665968656454459893968987594635034964360319794713276376990466653998543,14601701807147346460203563289534286987624761223687377517642192128653952823748280978794445578819334193400917511978509248908021651024846266026254252291217660080259619701114787690537570399229976339632777558909944609299354387166326226720742578774655625461316030500259538224567688551282023220546545265600592457738774221573103651912086949862926195081408643622270907526675299120346475101372226873477269106645801716168370959841996219637444814526808607627694828943076681324122501726285730007075566494632065812694227052418088569579286741178728241547343350671),(4218,6549,252437406333644426297341854658405875547035622742476778870158815063482105241558969100770316711429944639226135200043965471766258379234689354127599050391583376024070344367084116863814316993041124610396011832917331891680271638098440387398803248772334508701882740735272266213682864107572744203848802981650445408038071366339433239721405340621518249130714976001430188700186674901500180673604097078747432562744739229218365891218503490007054132759557970699329297902867385548290714550649653979627223330261878920342091515326482141972217465637229663657017705759929,210319872798841193919357517568328852897167666789403792053422934167979279868857861661646944268621699316969613433248215941419685148558185234290303414266538463057112934468863828283396925433534552223498969620054273013303103729647974873664291426544173986987933733168894610578044534726880481851819489162168290688311449033460469292720912508356344278258652265420015311430820169769537960291400808433841797720537905335340621101735380269155358691208313437897393849319580217068001262689429039277939246710474798531679742856310949996258409719508274762723723913582819),(5325,1037,3318100325621322436063406083077682328144744281708082628667029361298048455077523371476172246383803276042796806702432259584702804277621215369950495455238517347933168459365837991692770448015785750789051117007958293460362212957241492681093894189709040803808652930383426341143616815757484317918197360055189531924666220168578143981945947896433188929799008390749890856911278024491640968395687894373160160708265241849940660081562372542134083529536193474649674611789042376758858269935335274728287515354597352438052365942781802741628421367274141375374422220269589851,6310815139378323921103033656439366969324038658642986734614303912278247180478057633549924366870926365853788115287466362202499078630652331412572281578145047718373014427587477963749582791981553293617511622450828597114211022170093257214513415511220147078361238389264065013877428076024042401243734197787146581248163943916084719944911295016039415709350253904612516913963869627041145948829030905142649672096109735395062466947150256585930358823848635072122437235616056800437495835854594453945239627746033150675242555866911673975736427356310308683369421108875418545),(2855,3491,129738562414659283066137495286103967187203764088105492241754618980298392167729877023562003800954101699264710511916224945759214311798052387022856139570429074367180417352296849172324903532392450163025522882343921225578021955724855071822062078327300421057366837563492401826654533419364810247285205385605664259217412853379100257755519711769954565663124131131151490050029775038714739740646241430489182142308378062837423602484518792883502978091764147209122572988559705786712126613718678002057144472925382047593987068614948643104957901099613475988480727475953826922627,62730074963938838695428538851340353833223703817646676097606348547285400651540953285530009486317773448345052395955589392787168040721869431787222503917827624623893646727654353543124338924048035349755315040242824921975439456556083055286764041019254869202517240922346570614627233048011511178581046531665223899521624036281044575878833265353640856932134976340101824617457227470786328767030719301664261837679813736850048194304794552132460085983144282732808594409124232745503208037349209966934827594060739617925311625431381927860639972279407615164688153632371084315229),(6686,6519,1822480039220275362669291914100328351938015400653913842649018989109756884459949444441299481496870327246618519815053126938213215252630777325313205920612702514232992994790900972871940942796359874448822346699209190376939468984544707041688207962898193089740578305935700125249337931432055018420468395243863486487461723023484674679895232745183342657456250600258434525851738530544672259971358556304155187525463917759184201804808440512313970056609669568646413310654566867784996467574526738388617378120282463540634402741884573094886571999655456233400436983812656008186676904,1263643560770815271128540705922029645938390918192343396471088109566329686565172612167489877351532833989232633563755082189685230905901484277829009070698947409002689099469989282436885171273303012041824889929920713703185557248175611266159374532268779749190838041912580737318846505274826065779001712741412696585034952663731411461552179541273648613068953690985314637607476871211483064955145901769177154288962403233955453592132315210958979662917374012883865523055567435422116589114703756560490672440935332981861348877799254340114950260553063442265877320736868281727501313),(6200,2657,15365474794247377737388725837625150837511786516018373830109019592502611602323515921888112904637856923307865310396223980993954044896478103374375990954642132771363200080557184099981297973131474162726162702100801286272369936804115495884253294461516474669720679814589413435886037217316442819394887771064544403082731103017753329245029914134449644936030588683287531841145837854991285729002438770936273950581448806325917430471788807125520376911318207804589209880044475242499535650880595533217121971700017609095236840239972462494224844306935722086609790039005511155129343090759,46087021424176955701869355610345311165067463332586529804058621609977613368877390148100309130698631245910724436606314477268516483796437170345791740101864902920982497779914482715521042396775590997616447308691381574775095594855583967966569498756736906260969332551198350588862205761364911047282351483456718552018168006200670230826645692516607441007397043960080987704586838035350139397395986595982050973558396265056945182672403157455536924791647009494419992065993354970214366575723706547058602273637715344912618660508803336756692463786927623856632187742102343572355358843209)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411Row17 : Array (ℕ × ℕ × ℕ × ℕ) := #[(323,343,302262394271531309351983045527359042741053471187601391170313471417149118710074399609183891393786101421744773225963910789222125631480580938931364390390228411002893378484869418195272902909772595030231207307787835464952014206530022763680574163273311929857020342566471029721955010442926124509209648083698905438098263802133348569134252506283779109237229239662365439158791074742500425958750843682547471546262572826367604464122263401576877105502628961666353306853652961959885429308975332452201269913175724803016874697372720695582622770618694324656370818610586373596706161654957164,251841320585350316084323734329445947541188752031641702539280290526690449767911783765627927321405555156777018864253156660327456426406369948531239289426250999841027086446144432525835983091863836254035381238079604696626120759151191475434598526153577029984113928017753031277238901131041903330882651853990562984327995062536171573190088353267266167966414699939803733185503255368224970738950746079608927830593587727350066541873802859028203560272740359680542200837726004139879866224503398416668967299921649188527357604936988411172850514363065500861731909967769797116602262769229529),(6376,3881,2363615558345427852369675545313888259101687334147709859326272541851438778364537776446448532357600025613978987137876750309405554600215074723803160899985839935969032435672666770816020020389463630467655187086015539153233452580129396267014604715754481870215392739309546607711026789085390173819825660501026588245515508506771862140899925276842808289127233076685465084455761347527909689239372683833546478381552864745835963350215422316471848977498785575351578550001398149894736529221994460626352442892860971665894696608089642620004030594866617957169054082143446799739502921221420277382,5224298282917279194727401288936267715755030656008224928520487487340750425920538825691253883245271500956515483544712435392077910243302857655535278597060787990507734032051017693325620223968273224714072363718316441823950476657518400195449058997846048265626103835256670040193199184936616024946647659215406666751675412485055372779032589935364070423603165489648954643056032190672734697410452622030988885870998045144278994482088049045763494487913012485604462973270536815781865097718141198167954874485608545544556287517083287999966270368079995403293969211591455599560182111870414804483),(1237,6103,55515043024574655963350100688953228344564109032055837507266618601869189996360592034799119485892265388022663644850625738712073157141155296222883184409664565697536154346180447194856265875602276829002764792145014301297176250153467252293093384677076713778568407351321994390014473481744951941895544607986999674839570110085812508844515835681760533755561928907184198454919815149156058686980018555726952459844219760757969827116646191042042347349142794577383405541413195706545765744400197535369062290810199336794141136857421210821328780392746260353141578776829407483954215562121568622385116,158298296438158221102065891608767251439661371688915794163652769025806780632339775549606326017228876552120336304302038568790464299445780943480882820070666004703389308766841333741441880079855340051879400787505088244525384010103673342015813765923559934759944366474965674923170299710514088692344714811726469509283714440115069539035964320917019653855427905609840162676464730622776944207819480459727408937650636901514584608328281802667531066547862127124992567078759468694615867697420823691194432194021953211981947705892980933899396376917093851875349028858770112676067476771361520431712201)]
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411InverseRows : Array (ℕ × ℕ × ℕ × ℕ) := pmP411Row0 ++ pmP411Row1 ++ pmP411Row2 ++ pmP411Row3 ++ pmP411Row4 ++ pmP411Row5 ++ pmP411Row6 ++ pmP411Row7 ++ pmP411Row8 ++ pmP411Row9 ++ pmP411Row10 ++ pmP411Row11 ++ pmP411Row12 ++ pmP411Row13 ++ pmP411Row14 ++ pmP411Row15 ++ pmP411Row16 ++ pmP411Row17
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411LiftFromRows (a b c ae be ce : ℕ) : ℕ :=
+  let F:=1296*(a-1)*(b-1)
+  let B:=1295*a*b
+  let m:=c-1
+  let A:=F*m
+  let bI:=pmP411ComputeInverse B F
+  let err:=(B*bI-1)/F
+  let u:=pmP411InverseRows[ce]!
+  let q:=(u.1*((u.2.2.1 >>> (14*ae))%16384)*((u.2.2.1 >>> (14*be))%16384))%c
+  let p:=(u.2.1*((u.2.2.2 >>> (14*ae))%16384)*((u.2.2.2 >>> (14*be))%16384))%m
+  let s:=(p*((m-Nat.mod err m)%m))%m
+  let U:=bI+F*s
+  let V:=(1+A*q)/c
+  (U*V)%A
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandCCheckPacked (ae be ce : ℕ) : Bool :=
+  let a:=pmP411BandArray[ae]!
+  let b:=pmP411BandArray[be]!
+  let c:=pmP411BandArray[ce]!
+  let A := 1296*(a-1)*(b-1)*(c-1)
+  let B := 1295*a*b*c
+  if A*(c+1)*(c+3)*(c+5)>B*(c+2)*(c+4)*(c+6)+1 then true else
+  let I := pmP411LiftFromRows a b c ae be ce
+  let r := Nat.mod (A-Nat.mod I A) A
+  decide (Nat.mod (B*I) A=1) &&
+    (if r>9567*12395*107578 ∨ r<(c+1)*(c+2)*(c+3) ∨ Nat.mod (a*b*c*r) 82944≠22033
+      ∨ ([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47].any (fun p => Nat.mod r p==0)) = true
+      then true else pmP411BandDCheck a b c r)
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+def pmP411BandACheckPacked (ae : ℕ) : Bool :=
+  (List.range pmP411BandArray.size).all fun be =>
+    if ae < be ∧ pmP411BandArray[be]!≤8081 then
+      (List.range pmP411BandArray.size).all fun ce =>
+        if be<ce ∧ pmP411BandArray[ce]!≤8584 then pmP411BandCCheckPacked ae be ce else true
+    else true
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandAllToPaper (L H : ℕ)
+    (allRows : ∀ i, i<80 → L≤getElem! pmP411BandE i → getElem! pmP411BandE i<H →
+      pmP411BandACheckPacked i = true)
+    (a b c d x y : ℕ) (hlo : 6481≤a) (hhi : a<7650)
+    (haL : L≤a) (haH : a<H)
+    (hab : a<b) (hbc : b<c) (hcd : c<d) (hdx : d<x) (hxy : x<y)
+    (haP : pmP411WideAllowed a) (hbP : pmP411WideAllowed b)
+    (hcP : pmP411WideAllowed c) (hdP : pmP411WideAllowed d)
+    (hxP : pmP411WideAllowed x) (hyP : pmP411WideAllowed y)
+    (heq : 1296*((a-1)*(b-1)*(c-1)*(d-1)*(x-1)*(y-1)) =
+      1295*(a*b*c*d*x*y)+1)
+    (hmod : Nat.mod (a*b*c*d*x*y) 82944=22033) : False := by
+  obtain ⟨haU,hbU,hcU,hdU,hxU,hyU⟩ :=
+    pmP411WideRank a b c d x y hlo hab hbc hcd hdx hxy haP hbP hcP hdP hxP heq
+  have had := pmP411BandMember a hlo (by omega) haP
+  have hbd := pmP411BandMember b (by omega) (by omega) hbP
+  have hcd' := pmP411BandMember c (by omega) (by omega) hcP
+  have hdd := pmP411BandMember d (by omega) (by omega) hdP
+  obtain ⟨ai,hAi,hAiv⟩ := pmP411BandIndex a had
+  obtain ⟨bi,hBi,hBiv⟩ := pmP411BandIndex b hbd
+  obtain ⟨ci,hCi,hCiv⟩ := pmP411BandIndex c hcd'
+  have ha80 : ai<80 := by
+    apply (pmP411BandIndex_lt ai 80 hAi (by decide +kernel)).mpr
+    rw [hAiv]
+    have hE80 : getElem! pmP411BandE 80 = 7669 := by decide +kernel
+    rw [hE80]
+    omega
+  have habi := (pmP411BandIndex_lt ai bi hAi hBi).mpr (by rwa [hAiv,hBiv])
+  have hbci := (pmP411BandIndex_lt bi ci hBi hCi).mpr (by rwa [hBiv,hCiv])
+  have hAiv' : getElem! pmP411BandArray ai = a :=
+    List.getElem!_toArray.trans hAiv
+  have hBiv' : getElem! pmP411BandArray bi = b :=
+    List.getElem!_toArray.trans hBiv
+  have hCiv' : getElem! pmP411BandArray ci = c :=
+    List.getElem!_toArray.trans hCiv
+  have hbmem : bi∈List.range pmP411BandArray.size :=
+    List.mem_range.mpr (List.size_toArray.symm ▸ hBi)
+  have hcmem : ci∈List.range pmP411BandArray.size :=
+    List.mem_range.mpr (List.size_toArray.symm ▸ hCi)
+  have hrow := allRows ai ha80 (by rwa [hAiv]) (by rwa [hAiv])
+  unfold pmP411BandACheckPacked at hrow
+  have hrow' := List.all_eq_true.mp hrow bi hbmem
+  simp only [ite_eq_left (show ai<bi ∧ getElem! pmP411BandArray bi≤8081 from
+      ⟨habi,hBiv'.symm ▸ hbU⟩)] at hrow'
+  have hcell := List.all_eq_true.mp hrow' ci hcmem
+  simp only [ite_eq_left (show bi<ci ∧ getElem! pmP411BandArray ci≤8584 from
+      ⟨hbci,hCiv'.symm ▸ hcU⟩)] at hcell
+  have hg := pmP411_odd_tail_guard a b c d x y hlo hab hbc hcd hdx hxy
+    (hcP.1.odd_of_ne_two (by omega)) (hdP.1.odd_of_ne_two (by omega))
+    (hxP.1.odd_of_ne_two (by omega)) (hyP.1.odd_of_ne_two (by omega)) heq
+  unfold pmP411BandCCheckPacked at hcell
+  dsimp only at hcell
+  rw [hAiv',hBiv',hCiv',ite_eq_right (not_lt.mpr hg)] at hcell
+  exact pmP411BandCompleteC (pmP411LiftFromRows a b c ai bi ci) a b c d x y
+    hlo hab hbc hcd hdx hxy hdP.1 hxP.1 hyP.1 hdU hxU hyU hdd hcell heq hmod
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+private theorem pmP411BandListLengthSix (L : List ℕ) (h : L.length = 6) :
+    ∃ a b c d e f, L = [a,b,c,d,e,f] := by
+  rcases L with _ | ⟨a,L⟩
+  · simp at h
+  rcases L with _ | ⟨b,L⟩
+  · simp at h
+  rcases L with _ | ⟨c,L⟩
+  · simp at h
+  rcases L with _ | ⟨d,L⟩
+  · simp at h
+  rcases L with _ | ⟨e,L⟩
+  · simp at h
+  rcases L with _ | ⟨f,L⟩
+  · simp at h
+  rcases L with _ | ⟨g,L⟩
+  · exact ⟨a,b,c,d,e,f,rfl⟩
+  · simp at h
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandFinsetSixPackage (R : Finset ℕ) (hc : R.card = 6) :
+    ∃ a b c d e f : ℕ, a<b ∧ b<c ∧ c<d ∧ d<e ∧ e<f ∧
+      a ∈ R ∧ b ∈ R ∧ c ∈ R ∧ d ∈ R ∧ e ∈ R ∧ f ∈ R ∧
+      (∀ r ∈ R, a ≤ r) ∧ (∀ w : ℕ → ℕ, (∏ r ∈ R, w r) = w a*w b*w c*w d*w e*w f) := by
+  let L := R.sort (· ≤ ·)
+  have hlen : L.length = 6 := (Finset.length_sort _).trans hc
+  obtain ⟨a,b,c,d,e,f,hL⟩ := pmP411BandListLengthSix L hlen
+  have hs : List.Pairwise (· ≤ ·) [a,b,c,d,e,f] := by
+    rw [← hL]
+    exact Finset.pairwise_sort R (· ≤ ·)
+  have hn : [a,b,c,d,e,f].Nodup := by
+    rw [← hL]
+    exact Finset.sort_nodup R (· ≤ ·)
+  have hSet : [a,b,c,d,e,f].toFinset = R := by
+    rw [← hL]
+    exact Finset.sort_toFinset R (· ≤ ·)
+  have step {x y : ℕ} {ls : List ℕ} (hS : List.Pairwise (· ≤ ·) (x::y::ls))
+      (hN : (x::y::ls).Nodup) : x < y := by
+    apply lt_of_le_of_ne ((List.pairwise_cons.mp hS).1 y (by simp))
+    intro hEq
+    subst y
+    exact (List.nodup_cons.mp hN).1 (by simp)
+  have hmem (x : ℕ) (hx : x ∈ [a,b,c,d,e,f]) : x ∈ R := by
+    rw [← hSet]
+    exact List.mem_toFinset.mpr hx
+  refine ⟨a,b,c,d,e,f,step hs hn,step hs.tail hn.tail,
+    step hs.tail.tail hn.tail.tail,step hs.tail.tail.tail hn.tail.tail.tail,
+    step hs.tail.tail.tail.tail hn.tail.tail.tail.tail, hmem _ (by simp), hmem _ (by simp),
+    hmem _ (by simp), hmem _ (by simp), hmem _ (by simp), hmem _ (by simp),?_,?_⟩
+  · intro q hq
+    rw [← hSet, List.mem_toFinset] at hq
+    rcases List.mem_cons.mp hq with hh | hh
+    · omega
+    · exact (List.pairwise_cons.mp hs).1 q hh
+  intro w
+  rw [← hSet,List.prod_toFinset _ hn]
+  simp only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,mul_assoc]
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandFinsetFromRows (L H : ℕ)
+    (allRows : ∀ i, i<80 → L≤getElem! pmP411BandE i → getElem! pmP411BandE i<H →
+      pmP411BandACheckPacked i = true)
+    (R : Finset ℕ) (hc : R.card = 6)
+    (hP : ∀ q ∈ R, q.Prime ∧ 6481 ≤ q ∧ L≤q)
+    (hT : ∀ r ∈ R, ¬ 5 ∣ r-1 ∧ ¬ 7 ∣ r-1 ∧ ¬ 37 ∣ r-1)
+    (hMin : ∃ a ∈ R, a < 7650 ∧ a<H)
+    (he : 1296*(∏ r ∈ R, (r-1)) = 1295*(∏ r ∈ R, r) + 1)
+    (hMod : (∏ r ∈ R, r) % 82944 = 22033) : False := by
+  obtain ⟨a,b,c,d,e,f,hab,hbc,hcd,hde,hef,haM,hbM,hcM,hdM,heM,hfM,haMin,hprod⟩ :=
+    pmP411BandFinsetSixPackage R hc
+  obtain ⟨w,hw,hw'⟩ := hMin
+  have haHi := lt_of_le_of_lt (haMin w hw) hw'.1
+  have haH := lt_of_le_of_lt (haMin w hw) hw'.2
+  have hA (q : ℕ) (hq : q∈R) : pmP411WideAllowed q := ⟨(hP q hq).1,hT q hq⟩
+  exact pmP411BandAllToPaper L H allRows _ _ _ _ _ _
+    (hP a haM).2.1 haHi (hP a haM).2.2 haH hab hbc hcd hde hef
+    (hA a haM) (hA b hbM) (hA c hcM) (hA d hdM) (hA e heM) (hA f hfM)
+    (by simpa only [hprod (fun r=>r-1),hprod (fun r : ℕ => r)] using he)
+    (by
+      change Nat.mod (∏ r ∈ R, r) 82944 = 22033 at hMod
+      simpa only [hprod (fun r : ℕ => r)] using hMod)
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandExhausted1
+    (rows : ∀ j, 0≤j → j<20 → pmP411BandACheckPacked j = true)
+    (R : Finset ℕ) (hc : R.card = 6)
+    (hP : ∀ q ∈ R, q.Prime ∧ 6481≤q)
+    (hT : ∀ r ∈ R, ¬ 5 ∣ r-1 ∧ ¬ 7 ∣ r-1 ∧ ¬ 37 ∣ r-1)
+    (hMin : ∃ a ∈ R, a<6823)
+    (he : 1296*(∏ r ∈ R, (r-1)) = 1295*(∏ r ∈ R, r) + 1)
+    (hMod : (∏ r ∈ R, r) % 82944 = 22033) : False := by
+  apply pmP411BandFinsetFromRows 6481 6823 _ R hc _ hT _ he hMod
+  · intro j hj hjL hjH
+    have hj' : j < pmP411BandE.length := by
+      have hsize : pmP411BandE.length = 203 := by decide +kernel
+      omega
+    apply rows j
+    · omega
+    · apply (pmP411BandIndex_lt j 20 hj' (by decide +kernel)).mpr
+      have kv : getElem! pmP411BandE 20 = 6823 := by decide +kernel
+      rw [kv]
+      exact hjH
+  · intro q hq
+    exact ⟨(hP q hq).1, (by have h := (hP q hq).2; omega), (hP q hq).2⟩
+  · obtain ⟨w,hw,hw'⟩ := hMin
+    exact ⟨w,hw,(by omega),hw'⟩
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandExhausted2
+    (rows : ∀ j, 20≤j → j<45 → pmP411BandACheckPacked j = true)
+    (R : Finset ℕ) (hc : R.card = 6)
+    (hP : ∀ q ∈ R, q.Prime ∧ 6823≤q)
+    (hT : ∀ r ∈ R, ¬ 5 ∣ r-1 ∧ ¬ 7 ∣ r-1 ∧ ¬ 37 ∣ r-1)
+    (hMin : ∃ a ∈ R, a<7187)
+    (he : 1296*(∏ r ∈ R, (r-1)) = 1295*(∏ r ∈ R, r) + 1)
+    (hMod : (∏ r ∈ R, r) % 82944 = 22033) : False := by
+  apply pmP411BandFinsetFromRows 6823 7187 _ R hc _ hT _ he hMod
+  · intro j hj hjL hjH
+    have hj' : j < pmP411BandE.length := by
+      have hsize : pmP411BandE.length = 203 := by decide +kernel
+      omega
+    apply rows j
+    · by_contra! h
+      have key := (pmP411BandIndex_lt j 20 hj' (by decide +kernel)).mp h
+      have kv : getElem! pmP411BandE 20 = 6823 := by decide +kernel
+      rw [kv] at key
+      omega
+    · apply (pmP411BandIndex_lt j 45 hj' (by decide +kernel)).mpr
+      have kv : getElem! pmP411BandE 45 = 7187 := by decide +kernel
+      rw [kv]
+      exact hjH
+  · intro q hq
+    exact ⟨(hP q hq).1, (by have h := (hP q hq).2; omega), (hP q hq).2⟩
+  · obtain ⟨w,hw,hw'⟩ := hMin
+    exact ⟨w,hw,(by omega),hw'⟩
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandExhausted3
+    (rows : ∀ j, 45≤j → j<80 → pmP411BandACheckPacked j = true)
+    (R : Finset ℕ) (hc : R.card = 6)
+    (hP : ∀ q ∈ R, q.Prime ∧ 7187≤q)
+    (hT : ∀ r ∈ R, ¬ 5 ∣ r-1 ∧ ¬ 7 ∣ r-1 ∧ ¬ 37 ∣ r-1)
+    (hMin : ∃ a ∈ R, a<7650)
+    (he : 1296*(∏ r ∈ R, (r-1)) = 1295*(∏ r ∈ R, r) + 1)
+    (hMod : (∏ r ∈ R, r) % 82944 = 22033) : False := by
+  apply pmP411BandFinsetFromRows 7187 7650 _ R hc _ hT _ he hMod
+  · intro j hj hjL hjH
+    have hj' : j < pmP411BandE.length := by
+      have hsize : pmP411BandE.length = 203 := by decide +kernel
+      omega
+    apply rows j
+    · by_contra! h
+      have key := (pmP411BandIndex_lt j 45 hj' (by decide +kernel)).mp h
+      have kv : getElem! pmP411BandE 45 = 7187 := by decide +kernel
+      rw [kv] at key
+      omega
+    · exact hj
+  · intro q hq
+    exact ⟨(hP q hq).1, (by have h := (hP q hq).2; omega), (hP q hq).2⟩
+  · obtain ⟨w,hw,hw'⟩ := hMin
+    exact ⟨w,hw,(by omega),hw'⟩
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase0 : pmP411BandACheckPacked 0 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase1 : pmP411BandACheckPacked 1 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase2 : pmP411BandACheckPacked 2 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase3 : pmP411BandACheckPacked 3 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase4 : pmP411BandACheckPacked 4 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase5 : pmP411BandACheckPacked 5 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase6 : pmP411BandACheckPacked 6 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase7 : pmP411BandACheckPacked 7 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase8 : pmP411BandACheckPacked 8 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase9 : pmP411BandACheckPacked 9 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase10 : pmP411BandACheckPacked 10 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase11 : pmP411BandACheckPacked 11 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase12 : pmP411BandACheckPacked 12 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase13 : pmP411BandACheckPacked 13 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase14 : pmP411BandACheckPacked 14 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase15 : pmP411BandACheckPacked 15 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase16 : pmP411BandACheckPacked 16 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase17 : pmP411BandACheckPacked 17 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase18 : pmP411BandACheckPacked 18 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandACase19 : pmP411BandACheckPacked 19 = true := by decide +kernel
+
+set_option maxHeartbeats 400000 in
+set_option maxRecDepth 4096 in
+theorem pmP411BandLocalRows1 (i : ℕ) (_hlo : 0≤i) (hhi : i<20) :
+    pmP411BandACheckPacked i = true := by
+  interval_cases i
+  · exact pmP411BandACase0
+  · exact pmP411BandACase1
+  · exact pmP411BandACase2
+  · exact pmP411BandACase3
+  · exact pmP411BandACase4
+  · exact pmP411BandACase5
+  · exact pmP411BandACase6
+  · exact pmP411BandACase7
+  · exact pmP411BandACase8
+  · exact pmP411BandACase9
+  · exact pmP411BandACase10
+  · exact pmP411BandACase11
+  · exact pmP411BandACase12
+  · exact pmP411BandACase13
+  · exact pmP411BandACase14
+  · exact pmP411BandACase15
+  · exact pmP411BandACase16
+  · exact pmP411BandACase17
+  · exact pmP411BandACase18
+  · exact pmP411BandACase19
+
+-- Final frozen declaration
+theorem blue_p411_no1297_band6481_6823_empty : ∀ R : Finset ℕ, R.card = 6 →
+    (∀ q ∈ R, q.Prime ∧ 6481 ≤ q) →
+    (∀ r ∈ R, ¬ 5 ∣ r-1 ∧ ¬ 7 ∣ r-1 ∧ ¬ 37 ∣ r-1) →
+    (∃ a ∈ R, a < 6823) →
+    1296*(∏ r ∈ R, (r-1)) = 1295*(∏ r ∈ R, r) + 1 →
+    (∏ r ∈ R, r) % 82944 = 22033 →
+    False := by
+  exact pmP411BandExhausted1 pmP411BandLocalRows1

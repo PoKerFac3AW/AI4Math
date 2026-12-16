@@ -1,0 +1,5 @@
+'BlueRHTriangle.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHTriangle.uniform_of_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHTriangle.maximal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHTriangle.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHTriangle.density' depends on axioms: [propext, Classical.choice, Quot.sound]

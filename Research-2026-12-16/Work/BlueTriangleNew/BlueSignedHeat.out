@@ -1,0 +1,3 @@
+'BlueSignedHeat.kernel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSignedHeat.band_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSignedHeat.triangle_heat' depends on axioms: [propext, Classical.choice, Quot.sound]

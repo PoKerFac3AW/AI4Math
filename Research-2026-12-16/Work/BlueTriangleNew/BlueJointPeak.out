@@ -1,0 +1,4 @@
+'BlueJointPeak.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJointPeak.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJointPeak.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJointPeak.point_test' depends on axioms: [propext, Classical.choice, Quot.sound]

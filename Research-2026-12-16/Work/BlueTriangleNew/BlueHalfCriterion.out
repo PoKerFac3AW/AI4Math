@@ -1,0 +1,2 @@
+'BlueDiscreteHalf.uniform_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueDiscreteHalf.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'BlueComplexResolvent.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueComplexResolvent.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueComplexResolvent.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

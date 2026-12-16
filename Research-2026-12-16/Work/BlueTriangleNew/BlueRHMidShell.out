@@ -1,0 +1,3 @@
+'BlueRHMidShell.mid_two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHMidShell.mid_two_centers_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHMidShell.mid_either' depends on axioms: [propext, Classical.choice, Quot.sound]

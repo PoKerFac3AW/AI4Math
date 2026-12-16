@@ -1,0 +1,3 @@
+'BlueThreePhases.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueThreePhases.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueThreePhases.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

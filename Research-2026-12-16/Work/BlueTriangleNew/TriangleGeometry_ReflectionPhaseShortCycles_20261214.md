@@ -1,0 +1,28 @@
+# Internal note: genuine reflected-prime phase cycles and finite-frequency limit
+
+Paper arithmetic and harmonic facts; no Lean check, not a bound for the full sharp triangle. This note corrects and does not assert an earlier false no-cycle claim.
+
+## Multiplicative valuation graph
+
+Fix integer N large, and consider primes p∈(√N,N), p∤N, with phase ratio R_p=p/(N−p)>0. Each denominator N−p has at most one prime factor in (√N,N), with exponent one. If that prime q is also among the selected primes, put a directed edge p→q and write N=p+k_p q. Otherwise put a terminal. For valuation arguments, include an extra row for each genuine unselected large prime reached as a denominator; these are sink rows with no column. If the factor has no retained large row (e.g. it divides N), the p-column has only +e_p in the retained rows, and is viewed as leaving to an uncounted terminal. In either case balance at selected rows forces the same conclusion. There can be at most one prime p>√N dividing N; it is excluded from the graph and in the true sharp f-sum its row/column can be removed at O(√N log³N) by RH centered prefixes.
+
+On the retained prime rows the valuation is e_p−e_q for an internal edge, or e_p (possibly with a −1 on an added terminal row). In an integer multiplicative relation Π_p R_p^{c_p}=1 the selected-row balances imply c_p=0 at every node without incoming edges, followed by their recursively exposed successors. All nonzero remaining coefficients are therefore constant along directed cycles; vertices in terminal-ended trees disappear. Direct multiplication around a cycle C gives Π_(p∈C) R_p=1/K_C with K_C=Π_(p∈C) k_p. Thus any whole rational relation is exactly an assignment of constant exponents c_C to cycles with Π_C K_C^{c_C}=1. No claim that these K_C are mutually independent.
+
+## Correct short-cycle exclusion and low-order exact zero modes
+
+By substitution in p_i+k_i p_(i+1)=N around a distinct-prime cycle of length ℓ, (1−(−1)^ℓ K_C)p_i is an integer multiple of N. Since p_i∤N and p_i is prime, this says N divides 1−(−1)^ℓK_C. It emphatically does not say p_i divides this latter integer. Example N=193 with cycle p=(29,41,19), k=(4,8,6) gives K=192 and 1+K=193; these are actual primes in (√N,N/2).
+
+If all selected p>N^(2/3), then k_p<N^(1/3)−1. For ℓ≤3, |1−(−1)^ℓ K_C|<N. The only possible short cycles must therefore have K_C=1 and even ℓ, so every k=1 and this is a reciprocal Goldbach two-cycle p+q=N. With only p>√N the same argument excludes nontrivial cycles of length ≤2. After retaining a single representative from each reciprocal pair, all cycles in the central graph have length ≥4. Any nonzero multiplicative relation must involve at least two such cycles with opposite signs of exponent (every K_C>1), hence has ℓ¹ integer coefficient mass ≥8. In particular balanced fourth and sixth moments of a finite sum of these phases have only diagonal zero modes. With threshold √N the corresponding minimum mass is ≥6, which suffices for fourth moments. If both representatives are kept, treat their exactly reciprocal phases as a single paired variable; no other relation of these low degrees appears.
+
+More generally for fixed even total degree m, any nondiagonal balanced zero-mode configuration supported on c≥2 nontrivial central cycles uses at least 4c slots before adding cancelling plus/minus pairs. With P selected prime labels, cycle choices are at most P^c, and free cancelling pairs add at most P^((m−4c)/2), with a degree-dependent multiplicity. Thus nondiagonal balanced ordered configurations are O_m(P^(m/2−2)). The claim concerns exact zero modes; it is not a quantitative near-correlation bound.
+
+## Finite hard limitation and one real tail bound
+
+For a product of phases with total absolute exponent m, its reduced nonunit rational before cancellation has numerator and denominator ≤N^m. If m is even they are congruent mod N because (N−p)≡−p; hence a nonzero logarithmic gap is at least N^(1−m). For fourth and sixth modes this only gives N^(-3) and N^(-5), inadequate to isolate diagonal at time ~N.
+
+Indeed actual primes in [N/4,N/3] give P≈N/log N phase labels u_p=log R_p in a fixed bounded interval. Bucket the P² ordered pair sums into O(N) bins of width c/N; Cauchy forces ≫P⁴/N quadruples at separation ≤c/N. For the positive prime sum, its fourth moment under a centered length-N Fejér time weight of integral 1 is therefore ≫N³ after log weights: its Fourier transform is nonnegative and bounded below at these gaps. This overwhelms the exact diagonal scale N²log²N. It is a genuine finite-frequency coherence fact, not a counterexample for the centered f, because the uncancelled prime mass near time zero contributes. Any application to the target must control the *centered signed* near-zero spectrum rather than invoke zero-mode independence.
+
+For the actual hard determinant D_J=Σ_(x<y∈J)[f(x)f(N−y)−f(y)f(N−x)], the phase coordinate u_x=log[x/(N−x)] is strictly increasing. The exact sign formula (termwise on a finite sum) is sgn(y−x)=(2/π)∫₀^∞ sin(t(u_y−u_x))dt/t, giving D_J. The derivative u'≥4/N strongly separates single phases. At T≥N integrate twice by parts:
+∫_T^∞ sin(tΔ)dt/t = cos(TΔ)/(TΔ)+O(1/(T²Δ²)) for Δ≠0.
+Montgomery–Vaughan separated Hilbert inequality on u_x bounds the first bilinear term by O((N/T)||f_J||₂||Rf_J||₂); Schur's summable off-diagonal 1/(x−y)² bounds the second by O((N/T)²||f_J||₂||Rf_J||₂). The true Λ second moment makes the entire t≥N tail O(N log N). Even without the Hilbert inequality, a row geometric harmonic sum gives O(N log²N) here. This leaves the actual finite t≤N signed main term open. No low-order zero-mode claim controls the near-collision terms in that band.
+

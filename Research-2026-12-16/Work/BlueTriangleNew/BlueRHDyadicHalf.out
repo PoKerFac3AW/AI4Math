@@ -1,0 +1,11 @@
+BlueRHDyadicHalf.lean:36:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlueRHDyadicHalf.lean:36:36: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlueRHDyadicHalf.lean:36:40: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'BlueRHMicro.rh_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueRHMicro.dyadic_half' depends on axioms: [propext, Classical.choice, Quot.sound]

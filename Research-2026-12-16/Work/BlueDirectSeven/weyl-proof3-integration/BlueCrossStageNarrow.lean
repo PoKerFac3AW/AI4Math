@@ -1,0 +1,5 @@
+import PetrowYoungBluePowerfulBurgess
+import Parallel3.PetrowAudit
+#check Parallel3.Weyl.frozen_weyl_from_size
+#check PetrowYoungCRT.powerful_induced
+#print axioms Parallel3.Weyl.frozen_weyl_from_size

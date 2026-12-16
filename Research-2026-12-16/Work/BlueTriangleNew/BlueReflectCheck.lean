@@ -1,0 +1,23 @@
+import BlueGaussianLattice
+open Finset MeasureTheory
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_fiberwise
+#check Finset.sum_fiberwise_of_maps_to'
+#check Finset.sum_fiberwise_eq_sum_filter
+#check Finset.sum_fiberwise_eq_sum_filter
+#check Finset.sum_card_fiberwise_eq_card_filter
+#check Real.integral_comp_mul_left
+#check MeasureTheory.integral_comp_mul_left
+#check MeasureTheory.integral_comp_mul_left'
+#check Set.indicator_le_self
+#check Finset.card_le_card_of_injOn
+#check Nat.card_Icc
+#check Real.log_two_gt_d9
+#check Real.log_two_lt_d9
+#check Real.integral_comp_mul_left
+#check Real.integral_comp_mul_right
+#check Real.integrable_comp_mul_left_iff
+#check integrable_comp_mul_left_iff
+#check integrable_exp_neg_mul_sq
+#check integral_add_right_eq_self
+#check integrable_add_right_iff

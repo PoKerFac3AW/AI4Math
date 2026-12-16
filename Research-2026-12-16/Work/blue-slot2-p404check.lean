@@ -1,0 +1,15 @@
+import Init
+#check Nat.testBit_or
+#check Nat.testBit_shiftLeft
+#check Nat.testBit_shiftRight
+#check Nat.testBit_and
+#check Nat.testBit_two_pow_sub_one
+#check List.Sublist.append
+#check List.range_add
+#check List.Sublist.cons
+#check List.Sublist.cons₂
+#check Nat.testBit_two_pow_sub_one_eq
+#check Nat.shiftLeft_eq
+#check List.foldr_cons
+#check Nat.testBit_shiftLeft_of_le
+#check Nat.testBit_shiftLeft_of_lt

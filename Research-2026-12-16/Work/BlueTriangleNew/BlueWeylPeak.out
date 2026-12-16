@@ -1,0 +1,4 @@
+'BlueWeylPeak.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueWeylPeak.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueWeylPeak.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueWeylPeak.point_test' depends on axioms: [propext, Classical.choice, Quot.sound]

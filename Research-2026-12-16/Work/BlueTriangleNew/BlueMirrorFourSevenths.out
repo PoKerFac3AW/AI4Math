@@ -1,0 +1,2 @@
+'BlueMirrorFourSevenths.hb_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorFourSevenths.four_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]

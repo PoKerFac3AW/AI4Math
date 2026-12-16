@@ -1,0 +1,5 @@
+'BlueJoint.prime_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJoint.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJoint.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJoint.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueJoint.collision_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

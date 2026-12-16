@@ -1,0 +1,152 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{xeCJK,fontspec,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Times New Roman}
+\definecolor{nav}{HTML}{15304B}\definecolor{sea}{HTML}{006E75}\definecolor{warn}{HTML}{AC431C}
+\definecolor{mist}{HTML}{EAF4F4}
+\hypersetup{pdftitle={跨领域新工具与 Goldbach 三角和}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}AI4MATH\quad / \quad GOLDBACH}\fancyhead[R]{\small\color{nav}跨领域方法复核 \quad 2026.12.13}
+\fancyfoot[L]{\footnotesize\color{nav}普通 RH 下的研究路线与数值检验}\fancyfoot[R]{\color{sea}\thepage\quad/\quad 6}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\renewcommand{\arraystretch}{1.22}\linespread{1.19}
+\newcommand{\titlep}[2]{\noindent{\color{sea}\bfseries #1}\par{\color{nav}\fontsize{20}{26}\selectfont\bfseries #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\color{sea}\bfseries\large #1}\par}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{nav}#1}}\endgroup\par}
+\newcommand{\capn}[1]{{\small\color{nav}#1}\par}
+\newcommand{\e}{\mathrm e}
+\begin{document}\color{nav}
+\titlep{01 \quad 选题结论}{跨领域探索后，哪些新工具值得留下？}
+\key{\textbf{首选小波提升与有向面积。} 它把真实素数的三角和拆成相邻三个位置的行列式，能精确区分同一尺度内的抵消和不同尺度间的抵消。对 Montgomery，我选相邻窗口的相位同步检验。它能定位零点贡献在哪次窗口加倍时放大。}
+\sect{筛选原则}
+只保留能写出明确算子、能直接接触真实素数或真实零点、还能用对照实验检验的跨领域方法。以下的“新”指两段聊天从其他领域转用的思路，未作学术优先权认定。传统数论只作为估计输入和目标接口。
+\begin{center}\small
+\begin{tabular}{p{34mm}p{62mm}p{49mm}}
+\toprule
+工具来源 & 实际带来的能力 & 证据与定位\\\midrule
+曲线细分、小波提升 & 把大三角形变成局部三点的带符号面积 & 精确恒等式。主攻对数节省\\
+神经振荡、阵列信号 & 测量相邻窗口的相位同步，跟踪能量逐层放大 & 精确递推。主攻零点统计\\
+地震干涉、音频编码 & 保留互谱虚部，去除随机选分块起点的要求 & RH 下纸面误差界。局部分析工具\\
+雷达调频、纠错码 & 生成能欺骗频带能量或有限线性检查的测试序列 & 筛选假设。模型不等同于素数\\
+信息压缩、整数采样 & 只存每隔若干个素数的位置，缩小组合问题 & 误差可达目标量级。适合探索\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{这次重新做的两项检验}
+第一，绕过素数采样，直接对原始 $\Lambda-1$ 做多尺度三点分解。在三个区间逐个扫描 21,504 个整数中心，另在更大的区间取指定中心核验。第二，固定零点位置，只改变相位，在 182 组高度与频率上检验窗口加倍公式。
+\par
+\textbf{结论边界。} 恒等式本身可逐项核查。实验用于决定先研究哪一项。原题所需的统一节省与 Montgomery 猜想仍待证明，本报告没有新增 Lean 认证。
+\newpage
+\titlep{02 \quad 曲线细分与小波提升}{把三角和变成相邻三点的有向面积}
+设 $X=2^j$，$X\le N<2X$，$f(i)=\Lambda(i)-1$（正整数外补零）。取平面向量 $z_i=(f(i),f(N-i))$。两个坐标分别读取正向和反向的同一列数据。对 $h=1,2,4,\ldots,X$，作三角形加权
+\[
+ Z_{h,r}=\sum_i(1-|i-rh|/h)_+z_i=(x_{h,r},y_{h,r}).
+\]
+从细网格变到粗网格时，每个偶点保留原位置，每个奇点各分一半给左右邻点。因而，若 $a=Z_{h,2r-1},\,v=Z_{h,2r},\,d=Z_{h,2r+1}$，则
+\[
+ Z_{2h,r}=v+(a+d)/2,\qquad
+ D_{h,r}=\tfrac1{16}\det(a-d,4v+a+d).
+\]
+$D_{h,r}$ 的符号取决于两个向量的相对转向。这个版本直接读取真实素数幂权重，完全避开了压缩取整误差。
+\sect{为什么得到精确公式}
+定义 $A_h=\sum_{r<s}x_{h,r}y_{h,s}+\frac12\sum_r x_{h,r}y_{h,r}$。两点合到一个位置时，原来正、反两个方向的权重从 $1,0$ 变成各 $1/2$。相邻点合并的概率权重为 $1/2$，隔一个位置的两个奇点为 $1/4$。其余点对保序。故每个偶点负责
+\[
+ \tfrac14\det(a,v)+\tfrac14\det(v,d)+\tfrac18\det(a,d)=D_{h,r}.
+\]
+由 $A_h-A_{2h}=\sum_r D_{h,r}$ 逐层相加，得到
+\key{\[
+ S(N)=\tfrac12\sum_i f(i)f(N-i)+A_X+
+                   \sum_{h<X}\sum_r D_{h,r}.
+\]
+这里 $S(N)$ 保留 $a+b=N$ 的全权。每一层只需相邻三点。}
+\sect{还差哪一步}
+对角项由平方和得 $O(X\log X)$。根层只有常数个有效结点，用前缀均方可得 $O(X)$。短窗均方与 Jensen 给每层绝对面积 $O(X\log^2 X)$，逐层相加会多出一个对数。下一页检验能否先在每层内部省下来。
+\newpage
+\titlep{03 \quad 有向面积实验}{实际抵消发生在什么位置？}
+分别记 $M=\sum_{h,r}|D_{h,r}|/X$，$A=\sum_h|\sum_rD_{h,r}|/X$，$B=|\sum_{h,r}D_{h,r}|/X$。$A/M$ 衡量同层先合并位置后还剩多少；$B/A$ 衡量跨层合并后还剩多少。以下均为原始权重。
+\includegraphics[width=\linewidth]{fig/area.pdf}
+\capn{图 1\quad $X=2^{20}$，$N=2046330$。横轴为 $\log_2 h$。绿色为该层绝对面积和，橙色为该层净面积的绝对值，均除以 $X$。浅黄色标出 $h=256$ 至 $2048$。}
+\key{这个中心在此前全区间扫描中使 $|S|$ 最大。$M=25.34893$，$A=B=1.70224$。同层合并消去了 $93.28\%$，跨层没有进一步抵消。对角项为 $3.26463X$，根项约为 $-0.00025X$。三者合计 $S/X=4.96662$。}
+\sect{检查其他中心，避免只挑一个样本}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$X$ & $A/M$ 中位数 & 95\% 分位数 & 最大值 & 最大 $A$\\\midrule
+1,024&23.22\%&39.37\%&49.08\%&2.7704\\
+4,096&17.03\%&28.07\%&41.75\%&3.6318\\
+16,384&12.75\%&21.09\%&33.01\%&3.3942\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行遍历 $[X,2X)$ 全体整数。用前缀积分直接求三角帽，与第 2 页恒等式的最大数值差除以 $X$ 小于 $2.3\times10^{-13}$。三个区间的下降趋势还不足以确定渐近速度。
+
+\textbf{优先试验的证明目标。} 令 $M_h=\sum_r|D_{h,r}|$。若能对主要尺度证明 $|\sum_rD_{h,r}|\ll M_h/\log X+X\log X$，总和即达标。可先把相邻正负面积配对，研究剩余的大面积是否集中于特定素数同余结构。直接比较绝对值会失去这一信息。
+
+\newpage
+\titlep{04 \quad 脑电同步与阵列信号}{Montgomery 新切口：每次把窗口加倍}
+脑电分析比较两个通道的相位是否持续同向。这里把零点纵坐标轴上的两个相邻窗口作为通道。令 $T=2^t$，在 $(T,2T]$ 内取 $m$ 个零点纵坐标，按重数计，空段略去。取 $X=2^j$，赋每个零点一个相位 $\exp(\mathrm i\gamma\log X)$。定义
+\[
+ Z_a(u)=\sum_{u<\gamma\le u+a}\exp(\mathrm i\gamma\log X),\quad
+ E(a)=\frac1{ma}\int_{\mathbb R}|Z_a(u)|^2\,du .
+\]
+求和始终限于选定的高度段。每对零点同时被窗口覆盖的长度为 $(a-|\gamma-\gamma'|)_+$，所以
+\[
+ E(a)=\frac1m\sum_{\gamma,\gamma'}(1-|\gamma-\gamma'|/a)_+
+ \cos((\gamma-\gamma')\log X).
+\]
+\sect{把整体问题拆成相邻通道之间的相关}
+定义 $\rho_a$ 为 $\int\operatorname{Re}(Z_a(u)\overline{Z_a(u+a)})\,du$ 除以 $\int |Z_a(u)|^2du$。由 $Z_{2a}(u)=Z_a(u)+Z_a(u+a)$，精确有
+\[
+ E(2a)=E(a)(1+\rho_a),\quad
+ E(1)=E(2^{-d})\prod_{\ell=1}^{d}(1+\rho_{2^{-\ell}}).
+\]
+取 $d=\lceil\log_2\log(2T)\rceil$。在普通 RH 下，Montgomery 已证的近距对数界给 $E(2^{-d})\ll1$，因为窗口宽度不超过 $1/\log(2T)$，且大高度时 $m\asymp T\log T$。
+\key{\textbf{值得挑战的充分条件。} 对 $\exp(L^{2/3})<T\le X$，$L=\log(2X)$，$\alpha=\log X/\log(2T)$，若有固定 $p<2$、$p\ge0$ 使
+\[
+ \sum_{\ell=1}^d\max(0,\rho_{2^{-\ell}})\le C+p\log(1+\alpha),
+\]
+则 $E(1)\ll(1+\alpha)^p$。这允许少数相邻窗口同步。}
+乘 $m/T$ 后对二进高度求和，右边至多为常数乘 $\sum_{t\le j}(t+1)(1+j/(t+1))^p=O(L^2)$。由随包零点窗口推导可得三角和目标。该充分条件仍未证明，完整 Montgomery 猜想还要求更精确的渐近信息。
+\newpage
+\titlep{05 \quad 相位同步实验}{固定零点位置，改变相位会怎样？}
+实验对每一组 $X,T$ 做两次计算。一次使用真实相位，一次令所有相位为 1，保持零点位置不动。后者用来测量完全同向时的放大量。下图取 $X=2^{20}$，$T=2^{15}$，窗口内共有 46,654 个零点。
+\includegraphics[width=\linewidth]{fig/phase.pdf}
+\capn{图 2\quad 横轴为窗口宽度 $a$，纵轴为 $E(a)$。绿色为真实相位，橙色为同向对照。两条曲线使用完全相同的零点间距。}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$T$ & 真实 $E(1)$ & 对照 $E(1)$ & 真实 $\sum\rho_a^+$ & 对照 $\sum\rho_a^+$\\\midrule
+512&0.99489&1.14165&0.00160&0.14009\\
+1,024&1.00648&1.21739&0.00737&0.21198\\
+4,096&0.99285&1.38878&0.00034&0.36996\\
+16,384&0.99706&1.57628&0.01300&0.52969\\
+32,768&0.99787&1.67204&0.02316&0.60563\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{什么值得继续查}
+表中最后一行的四次加倍，真实相关系数依次为 $0.00077,-0.00844,-0.01665,0.02239$。正增量主要来自最后一次。整体 $E(1)$ 接近 1 也可能由正负增量相消造成，逐层读数能区分这两种情况。
+
+全部 182 组真实参数的正相关和中位数为 0.01215，最大值为 0.09416 以下。逐对间距展开和扫描事件端点计算积分，两种算法的递推核对误差小于 $5\times10^{-13}$。
+
+\key{证据限制。样本最多只有 4 次加倍，$\alpha$ 最大为 2.9375。真正需要处理的是加倍次数和移动频率都能继续增长的区间。这批结果只说明该量值得测量，尚未验证一致上界。}
+\newpage
+\titlep{06 \quad 其余工具的去留}{什么能帮忙，什么应当暂停？}
+\sect{保留地震互谱和音频重叠窗}
+将素数序列与镜像序列相乘前，给两个通道加相同的正弦窗。步长 $H$、窗长 $2H$，相邻窗的平方和恒为 1。这个性质使对角线上的误差严格消失。结合短窗均方，项目纸面推导把起点平均升级为对每个起点都适用的带内公式，允许每窗独立选择频率网格。它适合追踪第 3 页里哪类局部面积贡献最大。
+
+9 个截距的完整重建核对中，逐窗最大误差除以 $X$ 小于 $1.8\times10^{-14}$。简化后的带内公式还有 $O(X\log^2 X)$ 误差，这个实验只核对精确公式。
+
+\sect{用雷达与纠错码检验假设}
+雷达调频实验在 $N=2^{22}$ 时，两种模拟波的中频绝对值预算除以 $N$ 分别为 9.904 和 9.902，带符号结果为 9.530 与 $-0.872$。如果某种推理只观察频带能量，这就是有用的压力测试。纠错码与 Lévy 曲线实验对 22,528 个素数位置改权，通过五项指定检查，二次项精确等于 1,081,344。两组实验都改变了输入，不能据此推断真实素数必然达到三次对数。
+
+\sect{降级为辅助工具}
+每隔 $b$ 个素数抽样的整数压缩能缩小数据规模。最大旧样本上总误差除以 $X$ 达 10.79，原始最大值除以 $X$ 只有 5.16。优先用未经压缩的面积公式检验抵消。量子旋转和随机特征主要改变表示形式，拟共形映射主要扩大可控制的平均范围。现阶段不优先投入新的等价改写。
+
+\sect{代码与出处}
+{\small
+小波合并参考 \href{https://github.com/gt1/LiftingWaveletTransform}{LiftingWaveletTransform}。相位量参考 \href{https://github.com/mne-tools/mne-connectivity}{MNE Connectivity} 区分带符号与绝对贡献的做法。这里的相邻窗口实部相关由本报告直接定义。音频与地震代码见 \href{https://github.com/Tim-Zemljina/mdct_audio_comp}{MDCT} 和 \href{https://github.com/shujuanmao/dt-wavelet}{dt-wavelet}。零点近距估计的输入见 \href{https://arxiv.org/pdf/2110.14250}{Goldston--Suriajaya 第 5 页式 (23)}。随包提供公式推导、数据、作图脚本和数值核对。}
+\end{document}

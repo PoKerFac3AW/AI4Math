@@ -1,0 +1,3 @@
+'BlueMidShell.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMidShell.fixed_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMidShell.uniform_pair_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]

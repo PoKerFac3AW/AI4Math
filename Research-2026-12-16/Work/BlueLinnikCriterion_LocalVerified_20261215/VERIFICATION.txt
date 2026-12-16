@@ -1,0 +1,5 @@
+Strict local Lean 4.36.0 Mathlib check, not a ProofMesh verdict.
+Upstream: lsernau/grh-lean, pinned commit 72fead102f663d5c7a407964a13dc0cf9d977207. Attribution and changes are also in the source. Apache-2.0 original LICENSE included unmodified. Source uses only import Mathlib. No statement strengthening assumptions or sorry.
+Exported theorem: pmLinnikOfficialShortEvenPrimeCriterion.
+
+'pmLinnikOfficialShortEvenPrimeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]

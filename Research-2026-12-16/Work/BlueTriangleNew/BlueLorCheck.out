@@ -1,0 +1,49 @@
+integral_exp_mul_complex_Ioi {a : ℂ} (ha : a.re < 0) (c : ℝ) :
+  ∫ (x : ℝ) in Ioi c, Complex.exp (a * ↑x) = -Complex.exp (a * ↑c) / a
+integral_exp_mul_complex_Iic {a : ℂ} (ha : 0 < a.re) (c : ℝ) :
+  ∫ (x : ℝ) in Iic c, Complex.exp (a * ↑x) = Complex.exp (a * ↑c) / a
+integrableOn_exp_mul_complex_Ioi {a : ℂ} (ha : a.re < 0) (c : ℝ) :
+  IntegrableOn (fun x => Complex.exp (a * ↑x)) (Ioi c) volume
+integrableOn_exp_mul_complex_Iic {a : ℂ} (ha : 0 < a.re) (c : ℝ) :
+  IntegrableOn (fun x => Complex.exp (a * ↑x)) (Iic c) volume
+MeasureTheory.IntegrableOn.congr_fun.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f g : α → ε}
+  {s : Set α} {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] (h : IntegrableOn f s μ) (hst : EqOn f g s)
+  (hs : MeasurableSet s) : IntegrableOn g s μ
+MeasureTheory.IntegrableOn.union.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f : α → ε}
+  {s t : Set α} {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] [TopologicalSpace.PseudoMetrizableSpace ε]
+  (hs : IntegrableOn f s μ) (ht : IntegrableOn f t μ) : IntegrableOn f (s ∪ t) μ
+BlueLorCheck.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `integral_union`
+MeasureTheory.setIntegral_congr_fun.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s)
+  (h : EqOn f g s) : ∫ (x : X) in s, f x ∂μ = ∫ (x : X) in s, g x ∂μ
+integral_re.{u_1, u_6} {X : Type u_1} [MeasurableSpace X] {μ : Measure X} {𝕜 : Type u_6} [RCLike 𝕜] {f : X → 𝕜}
+  (hf : Integrable f μ) : ∫ (x : X), RCLike.re (f x) ∂μ = RCLike.re (∫ (x : X), f x ∂μ)
+Complex.exp_re (x : ℂ) : (Complex.exp x).re = Real.exp x.re * Real.cos x.im
+BlueLorCheck.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `Integral`
+MeasureTheory.integral_sub_left_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [AddGroup G] [MeasurableAdd G] [MeasurableNeg G] (f : G → E) (μ : Measure G)
+  [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (x' : G) : ∫ (x : G), f (x' - x) ∂μ = ∫ (x : G), f x ∂μ
+MeasureTheory.integral_add_left_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure G} [AddGroup G] [MeasurableAdd G] [μ.IsAddLeftInvariant]
+  (f : G → E) (g : G) : ∫ (x : G), f (g + x) ∂μ = ∫ (x : G), f x ∂μ
+MeasureTheory.integral_add_right_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure G} [AddGroup G] [MeasurableAdd G] [μ.IsAddRightInvariant]
+  (f : G → E) (g : G) : ∫ (x : G), f (x + g) ∂μ = ∫ (x : G), f x ∂μ
+MeasureTheory.Integrable.comp_sub_right.{u_2, u_4} {G : Type u_2} {F : Type u_4} [MeasurableSpace G]
+  [NormedAddCommGroup F] {μ : Measure G} [AddGroup G] [MeasurableAdd G] {f : G → F} [μ.IsAddRightInvariant]
+  (hf : Integrable f μ) (g : G) : Integrable (fun t => f (t - g)) μ
+MeasureTheory.Integrable.comp_sub_left.{u_2, u_4} {G : Type u_2} {F : Type u_4} [MeasurableSpace G]
+  [NormedAddCommGroup F] {μ : Measure G} [AddGroup G] [MeasurableAdd G] [MeasurableNeg G] {f : G → F} [μ.IsNegInvariant]
+  [μ.IsAddLeftInvariant] (hf : Integrable f μ) (g : G) : Integrable (fun t => f (g - t)) μ
+MeasureTheory.Integrable.comp_add_right.{u_2, u_4} {G : Type u_2} {F : Type u_4} [MeasurableSpace G]
+  [NormedAddCommGroup F] {μ : Measure G} [AddGroup G] [MeasurableAdd G] {f : G → F} [μ.IsAddRightInvariant]
+  (hf : Integrable f μ) (g : G) : Integrable (fun t => f (t + g)) μ
+MeasureTheory.Integrable.re.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7} [RCLike 𝕜]
+  {f : α → 𝕜} (hf : Integrable f μ) : Integrable (fun x => RCLike.re (f x)) μ
+MeasureTheory.integrableOn_univ.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f : α → ε}
+  {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] : IntegrableOn f univ μ ↔ Integrable f μ
+BlueLorCheck.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `integral_mono_set`
+MeasureTheory.setIntegral_le_integral.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] {μ : Measure X}
+  {f : X → E} {s : Set X} [OrderClosedTopology E] (hfi : Integrable f μ) (hf : 0 ≤ᵐ[μ] f) :
+  ∫ (x : X) in s, f x ∂μ ≤ ∫ (x : X), f x ∂μ

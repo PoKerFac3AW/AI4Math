@@ -1,0 +1,3 @@
+'BlueSignedCRT.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSignedCRT.lift_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSignedCRT.coincident' depends on axioms: [propext, Classical.choice, Quot.sound]

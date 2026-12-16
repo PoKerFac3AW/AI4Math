@@ -28,3 +28,5 @@ lake env python /path/to/AI4Math/AI4Math/blue-direct-seven/verify.py RoughFifthB
 ## 参考代码
 
 蓝队使用的 Goldbach 参考模块取自 `95b327d42a5fd2fde1c70fb682a54cbf5703e097`。PaperLib 使用 `49b5d41e2a5d1ccbb67c171160a8a5edeb37b275`，TauCeti 使用 `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`。随源码保留相应许可证。[Goldbach](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/95b327d42a5fd2fde1c70fb682a54cbf5703e097) · [Google DeepMind formal-papers](https://github.com/google-deepmind/formal-papers/tree/49b5d41e2a5d1ccbb67c171160a8a5edeb37b275) · [本机 Anthropic formal-math 版本](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b) · [本机 OpenAI math 版本](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68)
+
+[2026-12-16 研究索引及新增证明稿](Research-2026-12-16/README.md)

@@ -1,0 +1,11 @@
+BlueStopKernel.lean:35:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlueStopKernel.lean:35:63: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlueStopKernel.lean:35:67: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'BlueStopKernel.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueStopKernel.kill' depends on axioms: [propext, Classical.choice, Quot.sound]

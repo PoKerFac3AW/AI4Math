@@ -1,0 +1,4 @@
+'BlueActualZeroBudget.rh_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.partial_linear_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.partial_tendsto_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.partial_unbounded_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]

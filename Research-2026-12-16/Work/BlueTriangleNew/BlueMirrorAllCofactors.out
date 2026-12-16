@@ -1,0 +1,3 @@
+'BlueMirrorAllCofactors.short_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorAllCofactors.after_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorAllCofactors.margins' depends on axioms: [propext, Classical.choice, Quot.sound]

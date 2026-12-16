@@ -1,0 +1,2 @@
+'BlueEndpointBudget.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueEndpointBudget.full_layers' depends on axioms: [propext, Classical.choice, Quot.sound]

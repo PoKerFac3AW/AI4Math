@@ -1,0 +1,3 @@
+'BlueActualZeroBudget.budget_adjacent_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.budget_linear_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.budget_tendsto_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]

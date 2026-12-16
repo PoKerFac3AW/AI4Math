@@ -1,0 +1,2 @@
+'BlueShellEnumeration.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueShellEnumeration.grows' depends on axioms: [propext, Classical.choice, Quot.sound]

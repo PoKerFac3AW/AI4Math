@@ -1,0 +1,14 @@
+BlueDiscreteHalf.lean:74:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [seq]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+BlueDiscreteHalf.lean:75:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlueDiscreteHalf.lean:75:68: warning: Unused tactic linter: `simp` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'BlueDiscreteHalf.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueDiscreteHalf.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]

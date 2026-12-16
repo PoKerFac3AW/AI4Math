@@ -1,0 +1,5 @@
+'BlueCoprimeParity.mob_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueCoprimeParity.bare_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueCoprimeParity.marked_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueCoprimeParity.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueCoprimeParity.veto' depends on axioms: [propext, Classical.choice, Quot.sound]

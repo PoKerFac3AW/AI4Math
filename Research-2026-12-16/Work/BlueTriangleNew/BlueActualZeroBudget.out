@@ -1,0 +1,3 @@
+'BlueActualZeroBudget.strip_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueActualZeroBudget.not_summable_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]

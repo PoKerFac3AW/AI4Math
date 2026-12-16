@@ -1,0 +1,4 @@
+'BlueMainBlock.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMainBlock.floorX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMainBlock.floorJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMainBlock.low' depends on axioms: [propext, Classical.choice, Quot.sound]

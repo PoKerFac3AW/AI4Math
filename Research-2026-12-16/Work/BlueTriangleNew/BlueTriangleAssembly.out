@@ -1,0 +1,3 @@
+'BlueTriangleAssembly.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueTriangleAssembly.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueTriangleAssembly.count' depends on axioms: [propext, Classical.choice, Quot.sound]

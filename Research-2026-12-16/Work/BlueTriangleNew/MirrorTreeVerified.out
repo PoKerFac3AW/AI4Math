@@ -1,0 +1,4 @@
+def MirrorTree.hit : ℝ → ℝ → Tree → ℝ → ℝ → ℝ :=
+fun b v x x_1 x_2 => Tree.brecOn (motive := fun x => ℝ → ℝ → ℝ) x (hit._f b v) x_1 x_2
+MirrorTree.tail (t : Tree) (b v : ℝ) (hb : 0 ≤ b) (hv : 0 < v) : hit b v t 0 0 ≤ rexp (-b ^ 2 / (2 * v))
+'MirrorTree.tail' depends on axioms: [propext, Classical.choice, Quot.sound]

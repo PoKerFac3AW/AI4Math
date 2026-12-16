@@ -1,0 +1,16 @@
+BlueSeparatedRows.lean:53:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BlueSeparatedRows.lean:53:52: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlueSeparatedRows.lean:89:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BlueSeparatedRows.lean:89:79: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BlueSeparatedRows.lean:89:83: warning: Unused tactic linter: `grind` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'BlueSeparatedRows.stitch' depends on axioms: [propext, Classical.choice, Quot.sound]

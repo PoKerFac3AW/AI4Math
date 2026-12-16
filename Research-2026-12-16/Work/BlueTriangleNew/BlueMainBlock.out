@@ -1,0 +1,5 @@
+BlueMainBlock.lean:17:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰p痰o痰s痰i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+'BlueMainBlock.main' depends on axioms: [propext, Classical.choice, Quot.sound]

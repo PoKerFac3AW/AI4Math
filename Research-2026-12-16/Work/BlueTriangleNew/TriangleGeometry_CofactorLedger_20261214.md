@@ -1,0 +1,18 @@
+# Arithmetic cutoff ledger: compatible dilation, CRT, and a polarized obstruction
+
+Paper-level, not Lean checked. Let F_u(X)=sum_(n<=X)u(n) for X a nonnegative integer, F_u(0)=0, and D_dF(X)=F(floor(X/d)). Define L=Σ_(d>=1)D_d, locally finite on such states. D_d D_e=D_de, and L F_u(X)=Σ_n u(n)floor(X/n). The log-divisor identity Λ*1=log gives L F_Λ(X)=log(X!), and L F_(Λ−1)(X)=log(X!)−Σ_(d<=X)floor(X/d). These are single aggregated signatures per X, not requests for individual Λ coefficients.
+
+## Compatible local operations
+
+A weighted triangle state records (α,β,N;q,r;s,t) and u,v. Its domain is αa+βb<=N, a≡r mod q, b≡t mod s. Pushing one coordinate by a' = d a changes α to αd and pulls the residue restriction back to d a≡r mod q. If g=gcd(d,q) and g∤r the state is empty; otherwise the new restriction is a≡(d/g)^(-1)(r/g) mod q/g. The same rule applies in the other coordinate. Refining either residue into a sum of child residues commutes with pushforward, including empty branches: both orders partition the same preimage set. Successive dilations compose by multiplication because both describe the preimage of the same cutoff and congruences. This makes the additive cutoff exact rather than applying a dilation on the wrong fixed shape.
+
+If Q is squarefree, form E_Q=∏_(p|Q)(I−D_p). The exact compressed wheel ledger E_Q L=Σ_(gcd(d,Q)=1)D_d follows since each d contributes Σ_(k|gcd(d,Q)) μ(k). Thus composition of apparently signed filters yields a positive sum of allowed cofactor moves. Nesting adds a local deletion: E_(Qp)L=(I−D_p)E_Q L. On the actual sequence, the rotated ledger is E_Q log(X!), a finite product of explicit dilations of a known source. This differs from centering the input on residue classes: the new restriction is on the dilation cofactor d. Filtering both coordinates acts as independent products on weighted cutoff states, by the compatible pullback described above.
+
+## Genuine-prime polarization is seen
+
+For an alternating signed perturbation of equal mass on an even prime AP, beginning with positive A at p₀, every prefix F_u is nonnegative, and F_u(p₀)=A. Consequently L F_u(2p₀)>=A from d=2 alone, whereas physical prefix F_u(2p₀) can already be zero. More locally, for any d coprime to Q, E_Q L F_u(d p₀)>=A. Thus such a perturbation cannot be added to actual Λ without breaking a true-prime aggregate constraint. Its ambient support may be sparse; this is not a counterexample to the Goldbach estimate. General principle: if F_u>=0 then any admissible dilation contributes without cancellation, so E_Q L F_u(X) >= F_u(floor(X/d)) whenever gcd(d,Q)=1.
+
+## Unrestricted stability obstruction
+
+On general mixed-sign states, exact inversion is L^(-1)=Σ_d μ(d)D_d. For large X, set H(floor(X/d))=sgn μ(d) at 1<=d<floor(sqrt X), and H=0 elsewhere. These quotient arguments are distinct and no later d hits them: the successive quotient differences up to the cutoff exceed one before taking floors. Then norm∞(H)<=1 but (L^(-1)H)(X)=Σ_(d<floor(sqrt X))|μ(d)| >> sqrt X. The latter uses only the positive density lower bound for squarefrees (e.g. union bound Σ_(p prime) p^(-2)<=Σ_(n>=2)n^(-2)<1). Therefore a uniform small error on this compressed ledger cannot be inverted stably without additional geometric information about the true states. The polarized cone is stable precisely because the cofactor eraser has nonnegative output weights. What remains open is ruling out mixed-sign synchronized modes in the true weighted triangle; imposing the full source identity at every X trivially reconstructs Λ and is not claimed as an analytic estimate.
+

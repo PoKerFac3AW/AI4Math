@@ -1,0 +1,2 @@
+'BlueSignedHalf.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSignedHalf.half' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'BlueExplicitMatrix.row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueExplicitMatrix.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]

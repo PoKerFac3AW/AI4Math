@@ -1,0 +1,2 @@
+'BlueDiscreteHalf.smooth_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueDiscreteHalf.wave_eval' depends on axioms: [propext, Classical.choice, Quot.sound]

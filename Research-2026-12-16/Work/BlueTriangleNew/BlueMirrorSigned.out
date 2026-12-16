@@ -1,0 +1,3 @@
+'BlueMirrorSigned.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorSigned.lift_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueMirrorSigned.oriented_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

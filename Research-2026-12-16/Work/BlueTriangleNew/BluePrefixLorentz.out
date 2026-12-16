@@ -1,0 +1,2 @@
+'BlueLorentz.shell_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueLorentz.component_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]

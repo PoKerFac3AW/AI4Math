@@ -1,0 +1,16 @@
+# AI4Math manual research checkpoint
+
+- `L-goldbach-r32-s0-le-four` was worth 164 points in the manual catalogue. Exact frozen statement and template are in `prepared-r32-four.json`.
+- Lean 4.36.0 checked `GoldbachFourFromTernary.lean` with both auto-implicit options disabled. Its conclusion is the frozen statement. It requires ternary Goldbach for odd n > 5 and uses only `propext`, `Classical.choice`, and `Quot.sound`.
+- The vendored `TernaryGoldbach.ternary_goldbach_of_hypotheses` needs `PlattGRH` and `BinaryGoldbachInput`. The former's existing adapter assumes global GRH and the latter's adapter requires a finite binary Goldbach certificate, up to 4 × 10^18. No unconditional checked input was found on official main at 8ee22292d. Nothing was committed or submitted.
+- The comparative search used `tasks-manual-1058.json` (342 open tasks, 94 at 500 points or below). `L-goldbach-kc-deviation-first-prime-place-v2` and `L-goldbach-kc-deviation-short-interval-exceptions-v2` already merged at f1f4b1e5f and 98b20431c, respectively. The adjacent R32 prime graph statement had no counterexample in an exploratory check through n=500.
+
+- Scheduled follow-up: 168 points, no new tasks at or below 500 in the refreshed catalogue. Lean now verifies the result unconditionally through 128 using a kernel-reduced finite certificate, and reduces the complete result to ternary Goldbach for odd n > 125. The numerical prerequisites for the complete statement still require formal proofs. No submission.
+
+- User chose to finish this task before switching, and asked for independently derived proofs using related materials only. The twin-prime draft was paused without submission. GoldbachFourCounting.lean independently proves the four-prime conclusion for any n where twice the number of even non-pair-sums through n is below the odd-prime count through n. Lean 4.36.0 verified all four exported implications with only standard axioms. The remaining gap is a uniform estimate and a checked finite range that overlaps its explicit threshold; the existing unconditional initial certificate reaches 128. No official submission.
+
+- 2026-12-09 12:01:44 +08:00. Full target still open and unsubmitted. GoldbachFourFinitePilot.lean (atMostFourThrough511) and GoldbachFourPrimeCounting.lean (oddPrimeCount_lower and exceptionThreshold) checked locally, standard axioms only. The assembly interface typechecked with a supplied finite proof. Finite verification up to 4,095 is running in Lean at PIDs 28420, 15780 and 20200 (exec sessions 52316, 96793 and 42671); these are alternative methods for the same finite interval. Do not relaunch while any is active. On success wire the accepted finite module into GoldbachFourAssembly.lean. The gap remains an unconditional effective exceptional-even-count bound with an overlap between its threshold and the checked prefix.
+
+- User changed scope to strictly below 100 points, preferring small tasks that reuse current work. Four-prime task shelved; last confirmed unconditional cover through 511. No proof submitted.
+
+- FqQuadraticResidueCancellation.lean was fully checked in Lean 4.36.0, with standard axioms only. The authorized desk returned task_closed, so nothing was submitted. The half-hour follow-up now selects strictly below 100 points, with small scope and an identifiable proof path.

@@ -1,0 +1,3 @@
+'BlueAdjacentDefect.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueAdjacentDefect.adjacent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueAdjacentDefect.not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
