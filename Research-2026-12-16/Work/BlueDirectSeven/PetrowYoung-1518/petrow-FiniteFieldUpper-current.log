@@ -1,0 +1,22 @@
+PetrowYoungBlueFiniteFieldUpper.lean:8:0: warning: automatically included section variable(s) unused in theorem `PetrowYoungField.unit_character_norm`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PetrowYoungBlueFiniteFieldUpper.lean:40:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PetrowYoungBlueFiniteFieldUpper.lean:41:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PetrowYoungBlueFiniteFieldUpper.lean:37:69: warning: This simp argument is unused:
+  c.isUnit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MulChar.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetrowYoungField.from_upper_twists' depends on axioms: [propext, Classical.choice, Quot.sound]

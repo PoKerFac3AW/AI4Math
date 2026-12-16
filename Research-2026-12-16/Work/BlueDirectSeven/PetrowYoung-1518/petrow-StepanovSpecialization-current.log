@@ -1,0 +1,11 @@
+PetrowYoungBlueStepanovSpecialization.lean:54:65: warning: This simp argument is unused:
+  eval_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [constraintTerm, map_mul, map_pow, psC, psX, psf, psh, base, eval_C, eval_X, us, mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PetrowYoungBlueStepanovSpecialization.lean:40:12: warning: Unused tactic linter: `change _ = ι _ * t` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PetrowYoungStepanov.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]

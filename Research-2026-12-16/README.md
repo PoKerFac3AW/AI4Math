@@ -23,3 +23,5 @@
 ## 历史回执
 
 [回执摘要](Receipts.md) 中 Goldbach 的 Hardy 前缀 Gram 反驳记录为 ACCEPTED，27 分。[对应源码](Goldbach-Relay/completed/L-goldbach-alpoge-li-liu-hardy-prefix-gram__refute__v2.lean)
+
+[Petrow–Young 1518 批次](Work/BlueDirectSeven/PetrowYoung-1518/) 包含同一压缩包中的 114 份 Lean 源文件和 90 份历史日志，保留模块名以便复核。

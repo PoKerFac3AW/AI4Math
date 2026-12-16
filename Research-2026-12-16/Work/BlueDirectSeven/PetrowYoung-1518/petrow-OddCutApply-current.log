@@ -1,0 +1,2 @@
+'PetrowYoungCoalesced.coalesced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetrowYoungCoalesced.crude' depends on axioms: [propext, Classical.choice, Quot.sound]

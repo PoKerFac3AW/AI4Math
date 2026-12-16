@@ -1,0 +1,14 @@
+PetrowYoungBlueDirichletPoly.lean:12:0: warning: automatically included section variable(s) unused in theorem `PetrowYoungDirichletPoly.fold`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PetrowYoungBlueDirichletPoly.lean:42:0: warning: automatically included section variable(s) unused in theorem `PetrowYoungDirichletPoly.product_formula`:
+  [NeZero d]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'PetrowYoungDirichletPoly.fourth_le' depends on axioms: [propext, Classical.choice, Quot.sound]

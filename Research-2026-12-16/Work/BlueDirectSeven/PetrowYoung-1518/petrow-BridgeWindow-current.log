@@ -1,0 +1,13 @@
+PetrowYoungBlueBridgeWindow.lean:32:52: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PetrowYoungBlueBridgeWindow.lean:32:61: warning: Variable name `hsq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PetrowYoungBridge.burgess_from_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
