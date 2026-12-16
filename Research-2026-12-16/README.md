@@ -19,3 +19,7 @@
 
 - [Pythagoras-Prover-4B.q4_k_m.gguf](https://huggingface.co/tinyopsec/Pythagoras-Prover-4B-GGUF/resolve/main/model_q4_k_m.gguf)  `2e2ef65b9c91528ed60cd629c03e70217b5c9c41785b7e3c17f2693866a16023`
 - [Kimina-Prover-RL-1.7B.Q4_K_M.gguf](https://huggingface.co/mradermacher/Kimina-Prover-RL-1.7B-GGUF/resolve/main/Kimina-Prover-RL-1.7B.Q4_K_M.gguf)  `b6e1aa7ddde981c06a2eb44b18febeaaba62db41ae557198c4503dbb7f9a723b`
+
+## 历史回执
+
+[回执摘要](Receipts.md) 中 Goldbach 的 Hardy 前缀 Gram 反驳记录为 ACCEPTED，27 分。[对应源码](Goldbach-Relay/completed/L-goldbach-alpoge-li-liu-hardy-prefix-gram__refute__v2.lean)
